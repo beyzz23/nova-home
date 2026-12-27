@@ -1,0 +1,25 @@
+---
+/* Etiket, giriş ve hata metni birlikte. Hata metni aria-describedby ile alana bağlıdır. */
+import Ikon from './Ikon.astro';
+interface Props { ad: string; etiket: string; tip?: 'text' | 'tel' | 'email' | 'liste' | 'metin'; ornek?: string; tamamla?: string; zorunlu?: boolean; secenekler?: string[] }
+const { ad, etiket, tip = 'text', ornek, tamamla, zorunlu, secenekler = [] } = Astro.props;
+const ortak = { id: ad, name: ad, required: zorunlu, 'aria-describedby': `${ad}-hata` };
+---
+<div class="alan">
+  <label for={ad}>{etiket}</label>
+  {tip === 'liste' ? <div class="liste"><select {...ortak}>{secenekler.map((s) => <option>{s}</option>)}</select><Ikon ad="chevron-down" /></div>
+    : tip === 'metin' ? <textarea {...ortak} placeholder={ornek} rows="4"></textarea>
+    : <input type={tip} {...ortak} placeholder={ornek} autocomplete={tamamla as 'name'} />}
+  <p class="hata" id={`${ad}-hata`}></p>
+</div>
+<style>
+  label { display: block; margin-bottom: 6px; font: var(--kucuk); font-weight: 700; }
+  input, select, textarea { display: block; width: 100%; height: 52px; padding: 0 16px; border: 1.5px solid var(--alan-kenar); border-radius: var(--kose-alan); background: #fff; font-size: 16px; transition: border-color 0.2s; }
+  textarea { height: 132px; padding: 12px 16px; resize: vertical; }
+  ::placeholder { color: var(--ikinci-metin); opacity: 1; }
+  :is(input, select, textarea):hover { border-color: var(--murdum); }
+  :is(input, select, textarea):focus-visible { outline: 3px solid var(--murdum); outline-offset: 1px; border-radius: var(--kose-alan); }
+  [aria-invalid='true'] { border: 2px solid var(--hata); }
+  .liste { position: relative; } select { appearance: none; padding-right: 48px; cursor: pointer; } .liste :global(svg) { position: absolute; right: 16px; top: 14px; pointer-events: none; }
+  .hata { font: var(--kucuk); font-weight: 700; color: var(--hata); } .hata:not(:empty) { margin-top: 6px; }
+</style>
