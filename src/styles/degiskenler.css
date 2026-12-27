@@ -1,0 +1,73 @@
+/* Stil rehberi: sitedeki bütün renk, yazı, boşluk ve köşe değerleri burada tanımlanır. */
+:root {
+  /* Renkler (stil_rehberi.psd) */
+  --murdum: #5a2a3e;
+  --lamba: #f3a65b;
+  --pudra: #f6e3d7;
+  --koyu-murdum: #431d2d;
+  --metin: #2b1a21;
+  --ikinci-metin: #6f5f64;
+  --cizgi: #e0d5cf;
+  --pasif: #ede6e2;
+  --zemin: #ffffff;
+
+  /* Yardımcı tonlar (web.psd ve mobil.psd) */
+  --acik-pudra: #faf1eb;
+  --lamba-acik: #ffd9a8;
+  --pasif-metin: #8e7f84;
+  --alan-kenar: #a8989d;
+  --secenek-kenar: #cdbfc2;
+  --kiremit: #b4553f;
+  --ada-yesili: #4f6f55;
+  --hata: #b3372f;
+  --murdum-ustu: #f1dde0;
+  --altlik-metin: #d9c8cc;
+  --anahtar-kapali: #b9aaae;
+  --set-cizgi: #7d5163;
+  --altlik-cizgi: #5b444d;
+  --kucuk-metin: #5f4f55;
+  --gok-sabah: #b87365;
+  --gok-gece: #2a1622;
+
+  /* Yazı tipleri */
+  --baslik: 'Bricolage Grotesque', 'Instrument Sans', sans-serif;
+  --govde: 'Instrument Sans', system-ui, sans-serif;
+
+  /* Punto / satır aralığı, önce mobil */
+  --h1: 700 28px/34px var(--baslik);
+  --h2: 700 24px/30px var(--baslik);
+  --h3: 700 20px/26px var(--baslik);
+  --p: 400 16px/24px var(--govde);
+  --kucuk: 400 14px/22px var(--govde);
+  --dugme: 700 16px/24px var(--govde);
+
+  /* Köşe yarıçapları */
+  --kose-alan: 12px;
+  --kose-dugme: 14px;
+  --kose-kart: 20px;
+  --kose-kart-buyuk: 24px;
+  --kose-panel: 32px;
+  --kose-hero: 40px;
+
+  /* Boşluklar */
+  --kolon-arasi: 24px;
+  --kenar: 24px;
+  --bolum: 72px;
+  --baslik-alti: 28px;
+
+  /* Hareket */
+  --yumusak: cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --h1: 700 clamp(46px, 4.45vw, 64px) / 1.0625 var(--baslik);
+    --h1-ic: 700 clamp(44px, 3.9vw, 56px) / 1.107 var(--baslik);
+    --h2: 700 40px/46px var(--baslik);
+    --h3: 700 24px/30px var(--baslik);
+    --p: 400 17px/28px var(--govde);
+    --kenar: 40px;
+    --bolum: 112px;
+    --baslik-alti: 44px;
+  }
+}
