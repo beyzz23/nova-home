@@ -156,6 +156,13 @@ const akislar = {
     await s.goto(ADRES + 'evde-kim-var/', { waitUntil: 'networkidle0' });
     await s.click('[data-kisi-ac]'); await s.type('#kisi-ad', '<b>Can'); await s.keyboard.press('Enter');
     bak('Kişi eklenir, HTML çalışmaz', (await s.$eval('[data-kisiler] li:last-child b', (e) => e.textContent)) === '<b>Can');
+    await s.click('[data-ad-degistir=eklenen]'); await s.click('[data-kisi-cikar]'); bak('Eklenen kişi çıkarılır', (await s.$$('[data-kisiler] li')).length === 3);
+    await s.click('[data-ad-degistir=elif]'); bak('Pencerede eski ad yazar', (await s.$eval('#kisi-ad', (e) => e.value)) === 'Elif');
+    await s.type('#kisi-ad', 'Deniz'); await s.keyboard.press('Enter');
+    await s.click('[data-ad-degistir=deniz]'); await s.type('#kisi-ad', 'Mert'); await s.keyboard.press('Enter');
+    bak('Yeni adlar karışmaz', (await s.$$eval('[data-kisiler] b', (b) => b.map((x) => x.textContent).join())) === 'Deniz,Ada,Mert');
+    bak('Yeni ad özet ve düğmede geçer', await s.evaluate(() => document.querySelector('.dis').textContent.startsWith('Mert') && document.querySelector('[data-haber]').textContent.startsWith('Mert')));
+    await s.goto(ADRES + 'en/', { waitUntil: 'networkidle0' }); bak('Yeni ad ana sayfada selamlanır', (await s.$eval('[data-selam]', (e) => e.textContent)) === 'Good evening, Deniz');
     await s.goto(ADRES, { waitUntil: 'networkidle0' });
     await s.click('[data-pencere=set-kiraci]'); await s.click('#set-kiraci [data-sepete]'); bak('Set sepete eklenir', (await s.$eval('[data-sepet-toplam] output', (e) => e.textContent)) === '5.890 TL');
     await s.browserContext().close();

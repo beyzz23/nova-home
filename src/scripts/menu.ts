@@ -1,4 +1,5 @@
 import { sec, hepsi, pencere } from './ortak';
+import './adlar';
 
 // Mobil menü
 const menu = pencere(sec<HTMLDialogElement>('#mobil-menu')!);

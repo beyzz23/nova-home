@@ -1,4 +1,5 @@
 /* Örnek evin tek durumu. Ana sayfadaki kart, cihazlar ve ürün detayı aynı kaydı okur. */
+import { adla } from './adlar';
 import { t, sec, hepsi, oku, yaz, doldur } from './ortak';
 
 type Oda = keyof typeof t.ev.odalar;
@@ -69,7 +70,7 @@ if (panel) {
     hepsi('[data-oda-dugme]', panel).forEach((d) => d.setAttribute('aria-pressed', String(odalar.includes(d.dataset.odaDugme as Oda))));
     hepsi('[data-senaryo]').forEach((d) => d.setAttribute('aria-pressed', String(d.dataset.senaryo === senaryo)));
     const yaziDegis = (s: string, m: string) => hepsi(s).forEach((e) => { if (e.textContent !== m) e.textContent = m; });
-    yaziDegis('[data-selam]', t.ev.selam[senaryo]);
+    yaziDegis('[data-selam]', adla(t.ev.selam[senaryo]));
     yaziDegis('[data-ev-durum]', `${odalar.length ? doldur(t.ev.isikAcik, { n: odalar.length }) : t.ev.isikYok}, ${cihaz.kilit ? t.ev.kapiKilitli : t.ev.kapiAcik}`.replace(/^./, (h) => h.toLocaleUpperCase(t.dil)));
     yaziDegis('[data-ev-isi]', doldur(t.ev.isi, { n: isi }));
     yaziDegis('[data-salon]', doldur(sarkitAcik() ? t.ev.salonDurum.acik : t.ev.salonDurum.kapali, { n: isi }));

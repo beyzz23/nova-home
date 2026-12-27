@@ -186,6 +186,7 @@ export const en: Metin = {
   },
 
   kisiler: {
+    adDegistir: 'change name', degistirBaslik: 'Change the name', degistirKaydet: 'Save name', degisti: 'Name changed to {ad}.', cikar: 'Take off the list', cikarildi: '{ad} is off the list.',
     gun: { baslik: 'Watch the day', metin: 'Move the time and see who is home and who is out.', saat: 'Time', ic: 'Home', dis: 'Out', bos: 'Empty, door locked, 17°', dolu: '{n} home, 21°', oynat: 'Play the day', durdur: 'Pause' },
     baslik: 'Who’s home?', ekleAc: 'Add a person', sayi: '{n} people home', disarida: '{ad} is out', herkesEvde: 'Everyone is home', bugun: 'Today',
     evde: 'Home', dista: 'Out', henuz: 'No entry recorded yet',
@@ -197,7 +198,7 @@ export const en: Metin = {
     bos: 'The house was empty 08:40 – 17:00', bosMetin: 'Heating waited at 17 degrees',
     haber: 'Tell me when Deniz is back', haberVar: 'Remove alert', haberTamam: 'You will get a notification when Deniz is home.', haberKalkti: 'Alert for Deniz removed.',
     ekleBaslik: 'Add a person', ekleAd: 'Name', ekleKaydet: 'Add to the list', ekleHata: 'Enter the name of the person you want to add.', eklendi: '{ad} added to the list.', kapat: 'Close window',
-    ornek: 'People and times are samples. Names you add stay in this browser only.',
+    ornek: 'People and times are samples. Names you type stay in this browser only.',
   },
 
   iletisim: {

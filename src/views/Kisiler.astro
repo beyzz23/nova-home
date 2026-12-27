@@ -20,22 +20,22 @@ const dista = k.liste.filter((x) => x.donus === null);
     <div class="baslik"><h1>{k.baslik}</h1><button type="button" class="ikon-dugme" data-kisi-ac aria-haspopup="dialog" aria-label={k.ekleAc}><Ikon ad="user-plus" /></button></div>
     <div class="grid">
       <div class="sol">
-        <div class="ozet"><p><span class="sayi">{doldur(k.sayi, { n: evde.length })}</span><span class="dis">{doldur(k.disarida, { ad: dista[0].ad })}</span></p><div class="yuzler">{evde.map((x) => <Avatar kisi={x.id} boy={56} halka />)}</div></div>
+        <div class="ozet"><p><span class="sayi">{doldur(k.sayi, { n: evde.length })}</span><span class="dis" data-adli>{doldur(k.disarida, { ad: dista[0].ad })}</span></p><div class="yuzler">{evde.map((x) => <Avatar kisi={x.id} boy={56} halka />)}</div></div>
         <div class="bos"><Ikon ad="thermometer" /><p><b>{k.bos}</b><span class="kucuk">{k.bosMetin}</span></p></div>
         <Dugme genis data-haber>{k.haber}</Dugme>
         <p class="kucuk gri">{k.ornek}</p>
       </div>
       <section class="bugun" aria-labelledby="bugun"><h2 class="h3" id="bugun">{k.bugun}</h2>
         <ul data-kisiler>{k.liste.map((x) => (
-          <li class:list={{ evde: x.donus !== null }}><Avatar kisi={x.id} /><p><b>{x.ad}</b><span class="kucuk">{x.saat}</span></p><strong>{x.donus !== null ? k.evde : k.dista}</strong>
+          <li class:list={{ evde: x.donus !== null }}><Avatar kisi={x.id} /><p><button type="button" class="ad" data-ad-degistir={x.id}><b data-adli>{x.ad}</b><Ikon ad="pencil" boy={16} /><span class="gizli-metin">, {k.adDegistir}</span></button><span class="kucuk">{x.saat}</span></p><strong>{x.donus !== null ? k.evde : k.dista}</strong>
             <div class="cizgi" aria-hidden="true" style={`--r:${renk[x.id]}`}><i style={`left:0;width:${yuzde(x.cikis)}%`}></i>{x.donus !== null && <i style={`left:${yuzde(x.donus)}%;width:${Math.max(2.5, yuzde(SIMDI) - yuzde(x.donus))}%`}></i>}</div></li>
         ))}</ul>
       </section>
     </div>
     <GunAkisi t={t} simdi={SIMDI} />
   </div>
-  <dialog class="kisi-pencere" id="kisi-ekle" aria-labelledby="kisi-baslik"><form novalidate><div class="ust"><h2 class="h3" id="kisi-baslik">{k.ekleBaslik}</h2><button type="button" class="ikon-dugme" data-kapat aria-label={k.kapat}><Ikon ad="x" /></button></div><Alan ad="kisi-ad" etiket={k.ekleAd} tamamla="off" zorunlu /><Dugme type="submit">{k.ekleKaydet}</Dugme></form></dialog>
-  <template id="kisi-kalip"><li><Avatar kisi="yeni" /><p><b></b><span class="kucuk">{k.henuz}</span></p><strong>{k.dista}</strong><div class="cizgi" aria-hidden="true"></div></li></template>
+  <dialog class="kisi-pencere" id="kisi-ekle" aria-labelledby="kisi-baslik"><form novalidate><div class="ust"><h2 class="h3" id="kisi-baslik">{k.ekleBaslik}</h2><button type="button" class="ikon-dugme" data-kapat aria-label={k.kapat}><Ikon ad="x" /></button></div><Alan ad="kisi-ad" etiket={k.ekleAd} tamamla="off" zorunlu /><div class="islem"><Dugme type="submit" data-kaydet>{k.ekleKaydet}</Dugme><Dugme tur="ikincil" data-kisi-cikar hidden>{k.cikar}</Dugme></div></form></dialog>
+  <template id="kisi-kalip"><li><Avatar kisi="yeni" /><p><button type="button" class="ad" data-ad-degistir="eklenen"><b></b><Ikon ad="pencil" boy={16} /><span class="gizli-metin">, {k.adDegistir}</span></button><span class="kucuk">{k.henuz}</span></p><strong>{k.dista}</strong><div class="cizgi" aria-hidden="true"></div></li></template>
 </Sablon>
 <style>
   .govde { padding: 4px 0 var(--bolum); }
@@ -48,7 +48,9 @@ const dista = k.liste.filter((x) => x.donus === null);
   .bugun ul { display: grid; gap: 10px; margin-top: 12px; }
   .bugun li { display: grid; grid-template-columns: 48px 1fr auto; column-gap: 12px; padding: 12px 14px 14px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); }
   .bugun li.evde { background: var(--pudra); border-color: var(--pudra); }
-  li b, li p span { display: block; } li b { line-height: 24px; } li p span { color: var(--kucuk-metin); }
+  .ad { position: relative; display: flex; align-items: center; gap: 8px; max-width: 100%; text-align: left; border-radius: 6px; } .ad::after { content: ''; position: absolute; inset: -12px -8px; height: 44px; margin-block: auto; } .ad :global(svg) { flex: none; color: var(--vurgu); opacity: 0.75; transition: rotate 0.25s; } .ad:hover :global(svg) { opacity: 1; rotate: -12deg; } .ad b { overflow-wrap: anywhere; }
+  .islem { display: flex; flex-wrap: wrap; gap: 12px; }
+  li b, li p > span { display: block; } li b { line-height: 24px; } li p > span { color: var(--kucuk-metin); }
   li strong { color: var(--kiremit); line-height: 24px; } li.evde strong { color: var(--evde-yazi); }
   .cizgi { position: relative; grid-column: 1 / -1; height: 8px; margin-top: 14px; border-radius: 4px; background: var(--pasif); overflow: hidden; } .evde .cizgi { background: var(--yuzey); }
   .cizgi i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--r); animation: uza 0.8s var(--yumusak) backwards; transform-origin: left; } @keyframes uza { from { transform: scaleX(0); } }

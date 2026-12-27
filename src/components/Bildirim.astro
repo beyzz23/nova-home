@@ -6,7 +6,7 @@ const { t } = Astro.props as { t: Metin };
 <button type="button" class="ikon-dugme mobil-ekran" popovertarget="bildirimler" aria-label={t.bildirim.ac}><Ikon ad="bell" /></button>
 <div id="bildirimler" popover class="bildirimler" role="dialog" aria-labelledby="bildirim-baslik">
   <div class="ust"><h2 class="h3" id="bildirim-baslik">{t.bildirim.baslik}</h2><button type="button" class="ikon-dugme" popovertarget="bildirimler" popovertargetaction="hide" aria-label={t.bildirim.kapat}><Ikon ad="x" /></button></div>
-  <ul>{t.bildirim.liste.map((b) => <li><Ikon ad={b.ikon} /><p><b>{b.baslik}</b><span class="kucuk">{b.metin}</span></p></li>)}</ul>
+  <ul>{t.bildirim.liste.map((b) => <li><Ikon ad={b.ikon} /><p><b>{b.baslik}</b><span class="kucuk" data-adli>{b.metin}</span></p></li>)}</ul>
 </div>
 <style>
   .bildirimler { position: fixed; inset: 68px var(--kenar) auto auto; width: min(342px, 100vw - 2 * var(--kenar)); border: 0; border-radius: var(--kose-kart-buyuk); padding: 16px 20px 20px; background: var(--yuzey); color: var(--metin); box-shadow: 0 18px 48px rgb(43 26 33 / 0.28); }

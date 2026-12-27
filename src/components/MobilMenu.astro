@@ -24,7 +24,7 @@ const dil = t.dil as Dil;
         })}
       </ul>
     </nav>
-    <div class="hesap"><Avatar kisi="elif" /><p><b>{t.menu.hesapAdi}</b><span class="kucuk">{t.menu.hesapEv}</span></p><TemaDugmesi t={t} class="menu-tema" /></div>
+    <div class="hesap"><Avatar kisi="elif" /><p><b data-adli>{t.menu.hesapAdi}</b><span class="kucuk">{t.menu.hesapEv}</span></p><TemaDugmesi t={t} class="menu-tema" /></div>
     <div class="alt"><Dugme href={yol('urunler', dil)}>{t.menu.cihazEkle}</Dugme><DilSecici t={t} sayfa={sayfa} class="dil-dugme" /></div>
   </div>
 </dialog>
@@ -44,7 +44,7 @@ const dil = t.dil as Dil;
   li a[aria-current] { background: var(--pudra); font-weight: 700; }
   li a[aria-current] :global(svg) { color: var(--vurgu); }
   .hesap { display: flex; align-items: center; gap: 14px; margin: 16px 4px 0 12px; padding-top: 21px; border-top: 1px solid var(--cizgi); }
-  .hesap b, .hesap span { display: block; }
+  .hesap b, .hesap span { display: block; overflow-wrap: anywhere; }
   .hesap span { color: var(--kucuk-metin); }
   .hesap :global(.menu-tema) { margin-left: auto; background: var(--pudra); color: var(--vurgu); }
   .alt { display: flex; gap: 12px; margin: 32px 0 0 12px; }

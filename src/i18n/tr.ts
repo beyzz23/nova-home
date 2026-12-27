@@ -184,6 +184,7 @@ export const tr = {
   },
 
   kisiler: {
+    adDegistir: 'adı değiştirin', degistirBaslik: 'Adı değiştirin', degistirKaydet: 'Adı kaydedin', degisti: 'Ad {ad} olarak değişti.', cikar: 'Listeden çıkarın', cikarildi: '{ad} listeden çıkarıldı.',
     gun: { baslik: 'Günü izleyin', metin: 'Saati kaydırın, kimin evde kimin dışarıda olduğu değişsin.', saat: 'Saat', ic: 'Evde', dis: 'Dışarıda', bos: 'Ev boş, kapı kilitli, ısı 17°', dolu: '{n} kişi evde, ısı 21°', oynat: 'Günü oynatın', durdur: 'Durdurun' },
     baslik: 'Evde kim var?', ekleAc: 'Kişi ekleyin', sayi: '{n} kişi evde', disarida: '{ad} dışarıda', herkesEvde: 'Herkes evde', bugun: 'Bugün',
     evde: 'Evde', dista: 'Dışarıda', henuz: 'Henüz giriş kaydı yok',
@@ -195,7 +196,7 @@ export const tr = {
     bos: 'Ev 08.40 – 17.00 arasında boştu', bosMetin: 'Isı 17 derecede bekledi',
     haber: 'Deniz dönünce haber verin', haberVar: 'Bildirimi kaldırın', haberTamam: 'Deniz eve dönünce bildirim alacaksınız.', haberKalkti: 'Deniz için bildirim kaldırıldı.',
     ekleBaslik: 'Kişi ekleyin', ekleAd: 'Ad', ekleKaydet: 'Listeye ekleyin', ekleHata: 'Eklemek istediğiniz kişinin adını yazın.', eklendi: '{ad} listeye eklendi.', kapat: 'Pencereyi kapatın',
-    ornek: 'Kişiler ve saatler örnektir. Eklediğiniz adlar yalnızca bu tarayıcıda durur.',
+    ornek: 'Kişiler ve saatler örnektir. Yazdığınız adlar yalnızca bu tarayıcıda durur.',
   },
 
   iletisim: {
