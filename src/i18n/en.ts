@@ -185,6 +185,7 @@ export const en: Metin = {
   },
 
   kisiler: {
+    gun: { baslik: 'Watch the day', metin: 'Move the time and see who is home and who is out.', saat: 'Time', ic: 'Home', dis: 'Out', bos: 'Empty, door locked, 17°', dolu: '{n} home, 21°', oynat: 'Play the day', durdur: 'Pause' },
     baslik: 'Who’s home?', ekleAc: 'Add a person', sayi: '{n} people home', disarida: '{ad} is out', herkesEvde: 'Everyone is home', bugun: 'Today',
     evde: 'Home', dista: 'Out', henuz: 'No entry recorded yet',
     liste: [

@@ -1,0 +1,44 @@
+---
+/* Evde kim var: saat kaydırıldıkça kişiler ev ile dışarısı arasında yer değiştirir. */
+import Avatar from './Avatar.astro';
+import Ikon from './Ikon.astro';
+import type { Metin } from '../i18n';
+interface Props { t: Metin; simdi: number }
+const { t, simdi } = Astro.props;
+const k = t.kisiler, g = k.gun;
+---
+<section class="gun-akisi" aria-labelledby="gun-baslik" data-gun>
+  <div class="ust"><div><h2 class="h3" id="gun-baslik">{g.baslik}</h2><p class="gri">{g.metin}</p></div><p class="saat" data-gun-saat>18.42</p></div>
+  <div class="yerler">
+    <div class="yer ev"><h3>{g.ic}</h3><ul data-yer="ic">{k.liste.filter((x) => x.donus !== null).map((x) => <li data-kisi={x.id}><Avatar kisi={x.id} boy={64} /><span>{x.ad}</span></li>)}</ul></div>
+    <div class="yer"><h3>{g.dis}</h3><ul data-yer="dis">{k.liste.filter((x) => x.donus === null).map((x) => <li data-kisi={x.id}><Avatar kisi={x.id} boy={64} /><span>{x.ad}</span></li>)}</ul></div>
+  </div>
+  <div class="kumanda">
+    <button type="button" class="ikon-dugme" data-gun-oynat aria-label={g.oynat}><Ikon ad="play" /><Ikon ad="pause" /></button>
+    <input type="range" min="6" max={simdi} step="0.05" value={simdi} aria-label={g.saat} data-gun-cubuk />
+  </div>
+  <p class="durum" role="status" data-gun-durum></p>
+</section>
+<style>
+  .gun-akisi { margin-top: 32px; padding: 20px; border-radius: var(--kose-kart-buyuk); background: var(--acik-pudra); }
+  .ust { display: flex; justify-content: space-between; gap: 16px; }
+  .ust .gri { margin-top: 4px; font-size: 16px; }
+  .saat { font: 700 28px/34px var(--baslik); font-variant-numeric: tabular-nums; }
+  .yerler { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .yer { min-height: 236px; padding: 14px; border-radius: var(--kose-kart); background: #fff; transition: background 0.5s; }
+  .ev { background: var(--lamba-acik); }
+  .gun-akisi[data-bos] .ev { background: var(--pasif); }
+  .yer h3 { font: 700 16px/24px var(--govde); }
+  .yer ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .yer li { width: 64px; text-align: center; font-size: 14px; line-height: 20px; }
+  .kumanda { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+  .kumanda :global(.ikon-dugme svg + svg), .kumanda [data-caliyor] :global(svg) { display: none; } .kumanda [data-caliyor] :global(svg + svg) { display: block; }
+  input { flex: 1; min-width: 0; height: 44px; cursor: pointer; }
+  .durum { margin-top: 4px; font-weight: 700; min-height: 28px; }
+  @media (min-width: 1024px) {
+    .gun-akisi { margin-top: 64px; padding: 40px; border-radius: var(--kose-panel); }
+    .yerler { gap: 24px; } .yer { min-height: 164px; padding: 20px 24px; } .yer ul { gap: 20px; }
+    .saat { font-size: 40px; line-height: 46px; }
+  }
+</style>
+<script>import '../scripts/gun';</script>

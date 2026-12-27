@@ -183,6 +183,7 @@ export const tr = {
   },
 
   kisiler: {
+    gun: { baslik: 'Günü izleyin', metin: 'Saati kaydırın, kimin evde kimin dışarıda olduğu değişsin.', saat: 'Saat', ic: 'Evde', dis: 'Dışarıda', bos: 'Ev boş, kapı kilitli, ısı 17°', dolu: '{n} kişi evde, ısı 21°', oynat: 'Günü oynatın', durdur: 'Durdurun' },
     baslik: 'Evde kim var?', ekleAc: 'Kişi ekleyin', sayi: '{n} kişi evde', disarida: '{ad} dışarıda', herkesEvde: 'Herkes evde', bugun: 'Bugün',
     evde: 'Evde', dista: 'Dışarıda', henuz: 'Henüz giriş kaydı yok',
     liste: [

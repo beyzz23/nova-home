@@ -4,6 +4,7 @@ import Sablon from '../layouts/Sablon.astro';
 import Ikon from '../components/Ikon.astro';
 import Avatar from '../components/Avatar.astro';
 import Dugme from '../components/Dugme.astro';
+import GunAkisi from '../components/GunAkisi.astro';
 import Alan from '../components/Alan.astro';
 import { doldur, type Metin } from '../i18n';
 const { t } = Astro.props as { t: Metin };
@@ -31,6 +32,7 @@ const dista = k.liste.filter((x) => x.donus === null);
         ))}</ul>
       </section>
     </div>
+    <GunAkisi t={t} simdi={SIMDI} />
   </div>
   <dialog class="kisi-pencere" id="kisi-ekle" aria-labelledby="kisi-baslik"><form novalidate><div class="ust"><h2 class="h3" id="kisi-baslik">{k.ekleBaslik}</h2><button type="button" class="ikon-dugme" data-kapat aria-label={k.kapat}><Ikon ad="x" /></button></div><Alan ad="kisi-ad" etiket={k.ekleAd} tamamla="off" zorunlu /><Dugme type="submit">{k.ekleKaydet}</Dugme></form></dialog>
   <template id="kisi-kalip"><li><Avatar kisi="yeni" /><p><b></b><span class="kucuk">{k.henuz}</span></p><strong>{k.dista}</strong><div class="cizgi" aria-hidden="true"></div></li></template>
