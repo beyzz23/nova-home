@@ -135,8 +135,10 @@ const akislar = {
     const s = await ac('');
     await s.click('[data-gun-oynat]'); bak('Günü oynat sabahla başlar', await s.$eval('[data-ev-panel]', (e) => e.dataset.zaman === 'sabah'));
     await s.waitForSelector('[data-zaman=gece]', { timeout: 8000 }).catch(() => 0); bak('Gün geceyle biter', await s.$eval('[data-ev-panel]', (e) => e.dataset.zaman === 'gece'));
+    await s.emulateMediaFeatures([]); await s.goto(ADRES, { waitUntil: 'networkidle0' });
     await s.$eval('#evde', (e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await s.waitForSelector('#evde [data-caliyor]', { timeout: 3000 }).catch(() => 0); bak('Ana sayfada evde kim var kendiliğinden oynar', !!(await s.$('#evde [data-caliyor]')));
+    await s.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     await s.goto(ADRES + 'evde-kim-var/', { waitUntil: 'networkidle0' });
     await s.focus('[data-gun-cubuk]'); await s.keyboard.press('Home'); bak('06.00: herkes evde', (await s.$$('[data-yer=ic] li')).length === 3);
     await s.$eval('[data-gun-cubuk]', (e) => { e.value = 12; e.dispatchEvent(new Event('input')); }); bak('12.00: ev boş', (await s.$$('[data-yer=dis] li')).length === 3);
@@ -171,7 +173,10 @@ const akislar = {
   },
 };
 
-const linkler = new Set((await Promise.all([...[...TR, ...EN].map(sayfaKontrol), ...Object.values(akislar).map((f) => f())])).flat().filter(Boolean));
+// Aynı anda en çok 6 sayfa: fazlası yavaş bilgisayarda ölçümleri şaşırtıyor
+const isler = [...[...TR, ...EN].map((y) => () => sayfaKontrol(y)), ...Object.values(akislar)], sonuclar = [];
+await Promise.all(Array.from({ length: 6 }, async () => { while (isler.length) sonuclar.push(await isler.shift()()); }));
+const linkler = new Set(sonuclar.flat().filter(Boolean));
 const onbellek = {};
 for (const l of linkler) {
   const u = new URL(l), id = decodeURIComponent(u.hash.slice(1)); u.hash = '';
