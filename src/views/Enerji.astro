@@ -1,0 +1,53 @@
+---
+/* mobil.psd "mobil_enerji" ekranı; masaüstünde aynı parçalar 12 kolona yayılır. */
+import Sablon from '../layouts/Sablon.astro';
+import Ikon from '../components/Ikon.astro';
+import Dugme from '../components/Dugme.astro';
+import EnerjiGrafik from '../components/EnerjiGrafik.astro';
+import { sayi, type Metin, type Dil } from '../i18n';
+const { t } = Astro.props as { t: Metin };
+const e = t.enerji;
+const h = e.donemler.hafta;
+---
+<Sablon t={t} sayfa="enerji">
+  <div class="kap govde">
+    <h1>{e.baslik}</h1>
+    <div class="grid">
+      <section class="tuketim" aria-label={e.grafik}>
+        <div class="donem" role="group" aria-label={e.donemEtiketi}>{Object.entries(e.donemler).map(([ad, d]) => <button type="button" data-donem={ad} aria-pressed={ad === 'hafta' ? 'true' : 'false'}>{d.ad}</button>)}</div>
+        <div role="status"><p class="toplam" data-toplam>{h.toplam} kWh</p><p class="gri" data-not>{h.not}</p></div>
+        <EnerjiGrafik cubuklar={h.cubuk} dil={t.dil as Dil} etiket={e.grafik} enYuksek={115} />
+      </section>
+      <div class="yan">
+        <section aria-labelledby="oda-baslik"><h2 class="h3" id="oda-baslik">{e.odalarBaslik}</h2>
+          <ul class="odalar">{e.odalar.map((o, i) => <li><span>{o}</span><b data-oda-deger>{sayi(h.oda[i], t.dil as Dil)} kWh</b><i style={`--pay:${h.oda[i] / h.toplam}`}></i></li>)}</ul>
+        </section>
+        <section class="oneri" data-oneri><div class="kart"><Ikon ad="plug" /><p role="status"><b data-oneri-baslik>{e.oneri}</b><span class="kucuk" data-oneri-metin>{e.oneriMetin}</span></p></div><Dugme genis data-oneri-dugme>{e.oneriDugme}</Dugme></section>
+        <p class="kucuk gri ornek">{e.ornek}</p>
+      </div>
+    </div>
+  </div>
+</Sablon>
+<style>
+  .govde { padding: 4px 0 var(--bolum); }
+  .grid { margin-top: 16px; }
+  .donem { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--acik-pudra); border-radius: 16px; }
+  .donem button { min-height: 48px; border-radius: 16px; transition: background 0.25s, color 0.25s; } .donem button:hover { background: var(--pudra); }
+  .donem [aria-pressed='true'] { background: var(--murdum); color: #fff; font-weight: 700; }
+  .toplam { font: 700 40px/46px var(--baslik); margin-top: 20px; } .toplam + p { margin-top: 2px; }
+  .tuketim :global(.grafik) { margin-top: 24px; }
+  .odalar { margin-top: 10px; }
+  .odalar li { display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 10px; line-height: 24px; }
+  .odalar i { flex: 0 0 100%; height: 8px; margin-top: 4px; border-radius: 4px; background: var(--pudra); overflow: hidden; } .odalar i::after { content: ''; display: block; height: 100%; width: calc(var(--pay) * 100%); border-radius: 4px; background: var(--murdum); transition: width 0.6s var(--yumusak); }
+  .oneri { display: grid; gap: 16px; margin-top: 20px; justify-items: start; }
+  .kart { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 10px 16px; border-radius: 18px; background: var(--pudra); } .kart :global(svg) { color: var(--murdum); flex: none; } .kart b, .kart span { display: block; } .kart span { color: var(--kucuk-metin); }
+  .ornek { margin-top: 14px; }
+  @media (min-width: 640px) and (max-width: 1023.98px) { .grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+  @media (min-width: 1024px) {
+    .govde { padding-top: 32px; } h1 { font: var(--h1-ic); } .grid { margin-top: 36px; }
+    .tuketim { grid-column: 1 / 8; padding: 40px 48px; border-radius: var(--kose-panel); background: var(--acik-pudra); }
+    .donem { background: #fff; } .tuketim :global(.grafik) { --tepe: 260px !important; margin-top: 44px; gap: 20px; }
+    .yan { grid-column: 8 / -1; padding-left: 54px; align-self: center; } .odalar { margin-top: 18px; } .odalar li { margin-bottom: 18px; } .oneri { margin-top: 36px; }
+  }
+</style>
+<script>import '../scripts/enerji';</script>
