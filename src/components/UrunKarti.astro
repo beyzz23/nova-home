@@ -20,6 +20,14 @@ const href = id === 'sarkit' ? yol('sarkit', dil) : yol('urunler', dil, 'nova-' 
   .cizim { height: 180px; display: grid; place-items: center; background: var(--pudra); border-radius: var(--kose-kart); }
   .cizim :global(svg) { transition: transform 0.5s var(--yumusak); }
   .urun:hover .cizim :global(svg) { transform: translateY(-6px) scale(1.04); }
+  /* Üzerine gelince cihaz çalışır: lamba parlar, priz ışığı yanar, kilit döner, termostat ısınır */
+  .cizim :global(:is(.c-cam, .c-led, .c-don)) { transition: filter 0.4s, transform 0.5s var(--yumusak); }
+  .cizim :global(:is(.c-led, .c-don)) { transform-box: fill-box; transform-origin: center; }
+  .urun:hover .cizim :global(.c-cam) { filter: drop-shadow(0 0 14px var(--lamba)); }
+  .urun:hover .cizim :global(.c-led) { transform: scale(1.7); }
+  .urun:hover .cizim :global(.c-don) { transform: rotate(90deg); }
+  .urun:hover .cizim :global(.c-yay) { stroke-dasharray: 1; animation: yay-dol 0.9s var(--yumusak); }
+  @keyframes yay-dol { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   .urun:target .cizim { background: var(--lamba-acik); }
   h3 { margin-top: 20px; }
   h3 a { text-decoration: none; }

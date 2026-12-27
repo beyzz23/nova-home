@@ -150,5 +150,12 @@ const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', ya
     .bant .yazi { padding: 62px 24px 40px 64px; }
     .bant button { margin-top: 14px; }
   }
+  /* Fotoğraflar kaydırıldıkça yerine oturur. Kaydırmaya bağlı animasyonu bilmeyen tarayıcıda sabit kalır. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .gun :global(.an-foto img), .guvenlik :global(.veranda img), .bant :global(.koltuk img) { animation: foto-yaklas linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
+      @keyframes foto-yaklas { from { scale: 1.16; } to { scale: 1; } }
+    }
+  }
 </style>
 <script>import '../scripts/slider';</script>
