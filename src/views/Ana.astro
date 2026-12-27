@@ -150,11 +150,13 @@ const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', ya
     .bant .yazi { padding: 62px 24px 40px 64px; }
     .bant button { margin-top: 14px; }
   }
-  /* Fotoğraflar kaydırıldıkça yerine oturur. Kaydırmaya bağlı animasyonu bilmeyen tarayıcıda sabit kalır. */
+  /* Fotoğraflar karanlıktan çıkar, ekrana girdikçe ışığı yanar. Kaydırmaya bağlı animasyonu bilmeyen tarayıcıda sabit kalır. */
   @media (prefers-reduced-motion: no-preference) {
+    .hero h1 { animation: isik-yan 0.9s 0.1s var(--yumusak) backwards; }
+    @keyframes isik-yan { from { transform: translateY(18px); color: var(--lamba); } }
     @supports (animation-timeline: view()) {
-      .gun :global(.an-foto img), .guvenlik :global(.veranda img), .bant :global(.koltuk img) { animation: foto-yaklas linear both; animation-timeline: view(); animation-range: entry 0% cover 55%; }
-      @keyframes foto-yaklas { from { scale: 1.16; } to { scale: 1; } }
+      .gun :global(.an-foto img), .guvenlik :global(.veranda img), .bant :global(.koltuk img) { animation: foto-yaklas linear both; animation-timeline: view(); animation-range: entry 10% cover 42%; }
+      @keyframes foto-yaklas { from { scale: 1.2; filter: brightness(0.18) saturate(0.6); } to { scale: 1; filter: none; } }
     }
   }
 </style>

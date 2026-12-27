@@ -10,7 +10,7 @@ const dil = t.dil as Dil;
 const m = t.set[set.id];
 const ayri = tekTekTutar(set.icerik);
 ---
-<article class:list={['set', { koyu: set.koyu }]}>
+<article class:list={['set', { koyu: set.koyu }]} data-derinlik>
   <h3>{m.ad}</h3><p class="metin">{m.metin}</p>
   <dl>{set.icerik.map(([id, n]) => <div><dt>{t.urun[id].ad}</dt><dd>{n}</dd></div>)}</dl>
   <div class="alt">
@@ -26,6 +26,12 @@ const ayri = tekTekTutar(set.icerik);
 </dialog>
 <style>
   .set { display: flex; flex-direction: column; padding: 28px 24px; border-radius: var(--kose-kart-buyuk); background: var(--acik-pudra); }
+  /* Kart fareye doğru eğilir, imlecin altında lamba ışığı gezer */
+  .set { position: relative; transition: transform 0.45s var(--yumusak), box-shadow 0.45s; }
+  .set[data-fare] { transform: perspective(900px) rotateX(calc(var(--dy, 0) * -5deg)) rotateY(calc(var(--dx, 0) * 6deg)) translateY(-6px); box-shadow: 0 26px 50px -22px rgb(43 26 33 / 0.45); }
+  .set::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.4s; background: radial-gradient(260px circle at var(--fx, 50%) var(--fy, 50%), rgb(243 166 91 / 0.34), rgb(243 166 91 / 0) 70%); }
+  .set[data-fare]::before { opacity: 1; }
+  .set > * { position: relative; }
   .metin { font-size: 16px; line-height: 25px; margin-top: 4px; color: var(--ikinci-metin); }
   .kucuk.metin { font: var(--kucuk); margin: 2px 0 18px; }
   .koyu { background: var(--murdum); color: #fff; }
@@ -50,6 +56,7 @@ const ayri = tekTekTutar(set.icerik);
   @media (min-width: 1024px) { .set { padding: 32px; min-height: 492px; } .alt { padding-top: 12px; } .set-pencere { padding: 32px; } }
 </style>
 <script>
+  import '../scripts/derinlik';
   import { hepsi, sec, pencere } from '../scripts/ortak';
   hepsi('[data-pencere]').forEach((d) => {
     const p = pencere(sec<HTMLDialogElement>('#' + d.dataset.pencere)!);
