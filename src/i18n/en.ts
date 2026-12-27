@@ -21,6 +21,7 @@ export const en: Metin = {
   paylasimAlt: 'Nova Home: cutaway drawing of a house with its evening lights on',
 
   menu: {
+    koyuMod: 'Dark mode',
     ana: 'Main menu', yol: 'Breadcrumb', urunler: 'Products', setler: 'Sets', nasil: 'How it works', destek: 'Support',
     yazin: 'Write to us', hesap: 'Home and people', sepet: 'Open basket', ac: 'Open menu', kapat: 'Close menu', geri: 'Go back', logo: 'Nova Home, home page',
     kategoriler: [

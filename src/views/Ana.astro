@@ -74,7 +74,7 @@ const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', ya
   .dugmeler { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
   .gun .grid, .setler .grid { margin-top: var(--baslik-alti); }
   .gun :global(.an-foto) { height: 230px; border-radius: var(--kose-kart); }
-  .saat { color: var(--murdum); margin-top: 20px; }
+  .saat { color: var(--vurgu); margin-top: 20px; }
   .gun h3 { font: 700 18px/28px var(--govde); margin-top: 4px; }
   .gun h3 + p { margin-top: 4px; font-size: 16px; line-height: 26px; }
   .enerji, .guvenlik, .kiraci { margin-top: var(--bolum); }
@@ -82,7 +82,7 @@ const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', ya
   .kutu { background: var(--acik-pudra); border-radius: var(--kose-panel); padding: 32px 16px 16px; }
   .kutu .yazi { padding-inline: 8px; }
   .kutu .yazi p { margin: 14px 0 24px; max-width: 420px; }
-  .kart { margin-top: 32px; padding: 24px 20px; background: #fff; border-radius: var(--kose-kart-buyuk); }
+  .kart { margin-top: 32px; padding: 24px 20px; background: var(--yuzey); border-radius: var(--kose-kart-buyuk); }
   .ust { display: flex; justify-content: space-between; }
   .kart :global(.grafik) { margin-top: 24px; }
   dl { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; }
@@ -90,11 +90,11 @@ const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', ya
   .guvenlik :global(.veranda) { height: 280px; border-radius: var(--kose-panel); }
   .guvenlik ul { display: grid; gap: 22px; margin-top: 28px; }
   .guvenlik li { display: flex; gap: 18px; }
-  .guvenlik li :global(svg) { color: var(--murdum); flex: none; margin-top: 2px; }
+  .guvenlik li :global(svg) { color: var(--vurgu); flex: none; margin-top: 2px; }
   .guvenlik h3 { font: 700 18px/28px var(--govde); }
   .guvenlik li p { font-size: 16px; line-height: 26px; max-width: 380px; }
   .baslik-satiri { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .tumu { display: flex; align-items: center; gap: 6px; flex: none; min-height: 44px; font-weight: 700; color: var(--murdum); text-decoration: none; }
+  .tumu { display: flex; align-items: center; gap: 6px; flex: none; min-height: 44px; font-weight: 700; color: var(--vurgu); text-decoration: none; }
   .tumu:hover { text-decoration: underline; text-underline-offset: 5px; }
   .tumu :global(svg) { transition: transform 0.25s var(--yumusak); }
   .tumu:hover :global(svg) { transform: translateX(4px); }
@@ -126,8 +126,8 @@ const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', ya
     .dugmeler { gap: 16px; margin-top: 0; flex-wrap: nowrap; }
     .noktalar { position: absolute; top: 542px; left: max(var(--kenar), (100vw - 1200px) / 2); display: flex; margin-left: -8px; }
     .noktalar button { height: 44px; padding: 0 8px; min-width: 24px; }
-    .noktalar i { display: block; width: 8px; height: 8px; border-radius: 4px; background: #c9babd; transition: width 0.35s var(--yumusak), background 0.35s; }
-    .noktalar [aria-pressed='true'] i { width: 28px; background: var(--murdum); }
+    .noktalar i { display: block; width: 8px; height: 8px; border-radius: 4px; background: var(--nokta); transition: width 0.35s var(--yumusak), background 0.35s; }
+    .noktalar [aria-pressed='true'] i { width: 28px; background: var(--vurgu); }
     .hero-gorsel { grid-area: 1 / 2; order: 0; position: relative; }
     .lamba { position: absolute; inset: 0; border-radius: var(--kose-hero) 0 0 var(--kose-hero); overflow: hidden; animation: perde 0.6s var(--yumusak); }
     .lamba :global(.foto) { height: 100%; }

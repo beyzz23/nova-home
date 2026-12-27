@@ -19,6 +19,7 @@ export const tr = {
   paylasimAlt: 'Nova Home: akşam ışıkları yanan bir evin kesit çizimi',
 
   menu: {
+    koyuMod: 'Koyu mod',
     ana: 'Ana menü', yol: 'Sayfa yolu', urunler: 'Ürünler', setler: 'Setler', nasil: 'Nasıl çalışır', destek: 'Destek',
     yazin: 'Bize yazın', hesap: 'Ev ve kişiler', sepet: 'Sepeti açın', ac: 'Menüyü açın', kapat: 'Menüyü kapatın', geri: 'Geri dönün', logo: 'Nova Home ana sayfa',
     kategoriler: [

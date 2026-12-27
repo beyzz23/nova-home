@@ -14,11 +14,11 @@ const ortak = { id: ad, name: ad, required: zorunlu, 'aria-describedby': `${ad}-
 </div>
 <style>
   label { display: block; margin-bottom: 6px; font: var(--kucuk); font-weight: 700; }
-  input, select, textarea { display: block; width: 100%; height: 52px; padding: 0 16px; border: 1.5px solid var(--alan-kenar); border-radius: var(--kose-alan); background: #fff; font-size: 16px; transition: border-color 0.2s; }
+  input, select, textarea { display: block; width: 100%; height: 52px; padding: 0 16px; border: 1.5px solid var(--alan-kenar); border-radius: var(--kose-alan); background: var(--yuzey); font-size: 16px; transition: border-color 0.2s; }
   textarea { height: 132px; padding: 12px 16px; resize: vertical; }
   ::placeholder { color: var(--ikinci-metin); opacity: 1; }
-  :is(input, select, textarea):hover { border-color: var(--murdum); }
-  :is(input, select, textarea):focus-visible { outline: 3px solid var(--murdum); outline-offset: 1px; border-radius: var(--kose-alan); }
+  :is(input, select, textarea):hover { border-color: var(--vurgu); }
+  :is(input, select, textarea):focus-visible { outline: 3px solid var(--vurgu); outline-offset: 1px; border-radius: var(--kose-alan); }
   [aria-invalid='true'] { border: 2px solid var(--hata); }
   .liste { position: relative; } select { appearance: none; padding-right: 48px; cursor: pointer; } .liste :global(svg) { position: absolute; right: 16px; top: 14px; pointer-events: none; }
   .hata { font: var(--kucuk); font-weight: 700; color: var(--hata); } .hata:not(:empty) { margin-top: 6px; }

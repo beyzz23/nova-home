@@ -46,6 +46,7 @@ const guvenli = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
       <link rel="alternate" hreflang="en" href={adres.en} />
       <link rel="alternate" hreflang="x-default" href={adres.tr} />
     </>}
+    <script is:inline>try { if (localStorage.getItem('nova-tema') === 'koyu') document.documentElement.dataset.tema = 'koyu'; } catch { /* tercih okunamadı */ }</script>
     <meta name="theme-color" content="#5a2a3e" />
     <link rel="icon" href={dosya('simge.svg')} type="image/svg+xml" />
     <meta property="og:type" content="website" />
@@ -72,6 +73,7 @@ const guvenli = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
     <AltBolum t={t} sayfa={sayfa} />
     <Sepet t={t} />
     <script is:inline type="application/json" id="metinler" set:html={guvenli(istemci)} />
+    <div class="imlec-isigi" data-imlec-isigi aria-hidden="true"></div>
     <KolonIzgarasi />
   </body>
 </html>

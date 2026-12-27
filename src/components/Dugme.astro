@@ -7,12 +7,12 @@ const Etiket = href ? 'a' : 'button';
 <Etiket class:list={['dugme', tur, { genis }, sinif]} href={href} type={href ? undefined : diger.type ?? 'button'} {...diger}><slot /></Etiket>
 <style is:global>
   /* 184 × 52 px, köşe 14 px, yazı 16 px kalın (stil rehberi) */
-  .dugme { display: inline-flex; align-items: center; justify-content: center; min-width: 184px; min-height: 52px; padding: 0 20px; border: 2px solid var(--murdum); border-radius: var(--kose-dugme); font: var(--dugme); text-align: center; text-decoration: none; cursor: pointer; transition: background 0.2s, border-color 0.2s, scale 0.2s var(--yumusak); }
+  .dugme { display: inline-flex; align-items: center; justify-content: center; min-width: 184px; min-height: 52px; padding: 0 20px; border: 2px solid var(--dugme-zemin); border-radius: var(--kose-dugme); font: var(--dugme); text-align: center; text-decoration: none; cursor: pointer; transition: background 0.2s, border-color 0.2s, scale 0.2s var(--yumusak); }
   .dugme:active { scale: 0.97; }
   .dugme:focus-visible { border-radius: var(--kose-dugme); }
-  .dugme.birincil { background: var(--murdum); color: #fff; }
-  .dugme.birincil:hover { background: var(--koyu-murdum); border-color: var(--koyu-murdum); }
-  .dugme.ikincil { background: #fff; color: var(--murdum); }
+  .dugme.birincil { background: var(--dugme-zemin); color: var(--dugme-yazi); }
+  .dugme.birincil:hover { background: var(--dugme-ustu); border-color: var(--dugme-ustu); }
+  .dugme.ikincil { background: var(--dugme-bos); border-color: var(--vurgu); color: var(--vurgu); }
   .dugme.ikincil:hover { background: var(--pudra); }
   .dugme:disabled, .dugme:disabled:hover { background: var(--pasif); border-color: var(--pasif); color: var(--pasif-metin); cursor: not-allowed; scale: 1; }
   @media (max-width: 767.98px) { .dugme.genis { width: 100%; } }

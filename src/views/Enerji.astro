@@ -33,20 +33,20 @@ const h = e.donemler.hafta;
   .grid { margin-top: 16px; }
   .donem { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--acik-pudra); border-radius: 16px; }
   .donem button { min-height: 48px; border-radius: 16px; transition: background 0.25s, color 0.25s; } .donem button:hover { background: var(--pudra); }
-  .donem [aria-pressed='true'] { background: var(--murdum); color: #fff; font-weight: 700; }
+  .donem [aria-pressed='true'] { background: var(--dugme-zemin); color: var(--dugme-yazi); font-weight: 700; }
   .toplam { font: 700 40px/46px var(--baslik); margin-top: 20px; } .toplam + p { margin-top: 2px; }
   .tuketim :global(.grafik) { margin-top: 24px; }
   .odalar { margin-top: 10px; }
   .odalar li { display: flex; flex-wrap: wrap; justify-content: space-between; margin-bottom: 10px; line-height: 24px; }
-  .odalar i { flex: 0 0 100%; height: 8px; margin-top: 4px; border-radius: 4px; background: var(--pudra); overflow: hidden; } .odalar i::after { content: ''; display: block; height: 100%; width: calc(var(--pay) * 100%); border-radius: 4px; background: var(--murdum); transition: width 0.6s var(--yumusak); }
+  .odalar i { flex: 0 0 100%; height: 8px; margin-top: 4px; border-radius: 4px; background: var(--pudra); overflow: hidden; } .odalar i::after { content: ''; display: block; height: 100%; width: calc(var(--pay) * 100%); border-radius: 4px; background: var(--cubuk); transition: width 0.6s var(--yumusak); }
   .oneri { display: grid; gap: 16px; margin-top: 20px; justify-items: start; }
-  .kart { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 10px 16px; border-radius: 18px; background: var(--pudra); } .kart :global(svg) { color: var(--murdum); flex: none; } .kart b, .kart span { display: block; } .kart span { color: var(--kucuk-metin); }
+  .kart { width: 100%; display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 10px 16px; border-radius: 18px; background: var(--pudra); } .kart :global(svg) { color: var(--vurgu); flex: none; } .kart b, .kart span { display: block; } .kart span { color: var(--kucuk-metin); }
   .ornek { margin-top: 14px; }
   @media (min-width: 640px) and (max-width: 1023.98px) { .grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
   @media (min-width: 1024px) {
     .govde { padding-top: 32px; } h1 { font: var(--h1-ic); } .grid { margin-top: 36px; }
     .tuketim { grid-column: 1 / 8; padding: 40px 48px; border-radius: var(--kose-panel); background: var(--acik-pudra); }
-    .donem { background: #fff; } .tuketim :global(.grafik) { --tepe: 260px !important; margin-top: 44px; gap: 20px; }
+    .donem { background: var(--yuzey); } .tuketim :global(.grafik) { --tepe: 260px !important; margin-top: 44px; gap: 20px; }
     .yan { grid-column: 8 / -1; padding-left: 54px; align-self: center; } .odalar { margin-top: 18px; } .odalar li { margin-bottom: 18px; } .oneri { margin-top: 36px; }
   }
 </style>

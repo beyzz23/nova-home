@@ -1,0 +1,16 @@
+---
+/* Koyu mod düğmesi. Tercih bu tarayıcıda saklanır (scripts/tema.ts). */
+import Ikon from './Ikon.astro';
+import type { Metin } from '../i18n';
+interface Props { t: Metin; class?: string }
+const { t, class: sinif } = Astro.props;
+---
+<button type="button" class:list={['tema', sinif]} data-tema-dugme aria-pressed="false" aria-label={t.menu.koyuMod} title={t.menu.koyuMod}><Ikon ad="moon" /><Ikon ad="sun" /></button>
+<style>
+  .tema { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: var(--kose-dugme); }
+  .tema:hover { background: var(--pudra); }
+  .tema :global(svg) { grid-area: 1 / 1; transition: transform 0.5s var(--yumusak), opacity 0.3s; }
+  .tema :global(svg + svg), :global([data-tema='koyu']) .tema :global(svg) { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+  :global([data-tema='koyu']) .tema :global(svg + svg) { opacity: 1; transform: none; }
+</style>
+<script>import '../scripts/tema';</script>

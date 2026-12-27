@@ -18,9 +18,9 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { color-scheme: light; -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; accent-color: var(--murdum); }
+html { background: var(--zemin); -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; accent-color: var(--vurgu); }
 body { background: var(--zemin); color: var(--metin); font: var(--p); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
-::selection { background: var(--lamba-acik); color: var(--metin); }
+::selection { background: var(--lamba-acik); color: var(--koyu-yazi); }
 img, svg { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
@@ -47,7 +47,7 @@ strong, b { font-weight: 700; }
 }
 
 /* Odak halkası her zeminde görünsün diye iki renkli */
-:focus-visible { outline: 3px solid var(--murdum); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; border-radius: 8px; }
+:focus-visible { outline: 3px solid var(--vurgu); outline-offset: 2px; box-shadow: 0 0 0 2px var(--zemin); border-radius: 8px; }
 
 .gizli-metin { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .atla { position: fixed; left: 16px; top: -80px; z-index: 50; background: var(--murdum); color: #fff; padding: 12px 20px; border-radius: var(--kose-dugme); font: var(--dugme); }
@@ -56,8 +56,8 @@ strong, b { font-weight: 700; }
 @media (min-width: 1024px) { .mobil-ekran { display: none !important; } }
 
 /* Aralık girişi (parlaklık) dışındaki tüm dokunma alanları en az 44 px */
-.ikon-dugme { width: 44px; height: 44px; flex: none; display: grid; place-items: center; position: relative; border-radius: var(--kose-dugme); background: var(--pudra); color: var(--murdum); text-decoration: none; transition: background 0.2s; }
-.ikon-dugme:hover { background: var(--lamba-acik); }
+.ikon-dugme { width: 44px; height: 44px; flex: none; display: grid; place-items: center; position: relative; border-radius: var(--kose-dugme); background: var(--pudra); color: var(--vurgu); text-decoration: none; transition: background 0.2s; }
+.ikon-dugme:hover { background: var(--parlak-zemin); }
 
 /* Yan panel ve pencere */
 dialog { border: 0; color: inherit; }
@@ -69,6 +69,16 @@ dialog::backdrop { background: rgb(43 26 33 / 0.45); }
 ::view-transition-new(root) { animation: sayfa-gel 0.32s var(--yumusak) both; }
 @keyframes sayfa-git { to { opacity: 0; } }
 @keyframes sayfa-gel { from { opacity: 0; transform: translateY(10px); } }
+
+/* Tema değişimi: yeni görünüm düğmeden daire biçiminde yayılır */
+.tema-gecis .ust-bolum { view-transition-name: none; }
+.tema-gecis::view-transition-old(root) { animation: none; }
+.tema-gecis::view-transition-new(root) { animation: tema-yayil 0.75s cubic-bezier(0.6, 0, 0.3, 1) both; mix-blend-mode: normal; }
+@keyframes tema-yayil { from { clip-path: circle(0 at var(--tema-x) var(--tema-y)); } to { clip-path: circle(var(--tema-r) at var(--tema-x) var(--tema-y)); } }
+
+/* Koyu modda imleç yumuşak bir lamba ışığı taşır */
+.imlec-isigi { display: none; position: fixed; left: -320px; top: -320px; z-index: 45; width: 640px; height: 640px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgb(243 166 91 / 0.17), rgb(243 166 91 / 0) 68%); }
+[data-tema='koyu'] .imlec-isigi[data-gorundu] { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }

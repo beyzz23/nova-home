@@ -60,6 +60,12 @@ async function sayfaKontrol(yol) {
     const v = await s.evaluate(async () => (await axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((x) => `${x.id}: ${x.nodes.slice(0, 3).map((n) => n.target).join(' | ')}`));
     bak(`${yol} axe ${en}px`, v.length === 0, v.join('\n     '));
   }
+  await s.evaluate(() => { document.documentElement.dataset.tema = 'koyu'; });
+  for (const en of [390, 1440]) {
+    await boyut(s, en); await new Promise((r) => setTimeout(r, 700));
+    const v = await s.evaluate(async () => (await axe.run({ runOnly: ['wcag2aa', 'wcag21aa'] })).violations.map((x) => `${x.id}: ${x.nodes.slice(0, 4).map((n) => n.target + ' ' + (n.any[0]?.data?.contrastRatio ?? '')).join(' | ')}`));
+    bak(`${yol} koyu mod axe ${en}px`, v.length === 0, v.join('\n     '));
+  }
   // Site içi bütün linkler ve #bölümler var mı?
   const linkler = await s.evaluate(() => [...new Set([...document.querySelectorAll('a[href]')].filter((a) => a.origin === location.origin).map((a) => a.href))]);
   await s.browserContext().close();
@@ -113,6 +119,16 @@ const akislar = {
     await Promise.all([s.waitForNavigation(), s.click('.sag [data-dil]')]); bak('Dil aynı sayfada değişir', s.url().endsWith('/en/contact/'), s.url());
     await Promise.all([s.waitForNavigation(), s.click('.sag [data-dil]')]); bak('Türkçeye geri döner', s.url().endsWith('/iletisim/'));
     await s.goto(ADRES + 'en/olmayan/'); for (let i = 0; i < 40 && !s.url().endsWith('/en/404/'); i++) await new Promise((r) => setTimeout(r, 100)); bak('İngilizce adreste İngilizce 404', s.url().endsWith('/en/404/'), s.url());
+    await s.browserContext().close();
+  },
+  async koyuMod() {
+    const s = await ac('');
+    await s.click('.ust-tema'); await s.waitForFunction(() => document.documentElement.dataset.tema === 'koyu');
+    bak('Koyu mod düğmesi seçili', (await s.$eval('.ust-tema', (e) => e.ariaPressed)) === 'true');
+    bak('Koyu modda örnek ev uyur', await s.$eval('[data-ev-panel]', (e) => e.dataset.zaman === 'gece'));
+    await s.goto(ADRES + 'en/contact/', { waitUntil: 'networkidle0' }); bak('Koyu mod sayfalar arasında korunur', await s.evaluate(() => getComputedStyle(document.body).backgroundColor === 'rgb(29, 17, 24)'));
+    await boyut(s, 390, 844); await s.click('[data-menu-ac]'); await s.click('.menu-tema'); await s.waitForFunction(() => !document.documentElement.dataset.tema, { timeout: 3000 }).catch(() => 0);
+    bak('Telefon menüsünden açık moda dönülür', await s.evaluate(() => !document.documentElement.dataset.tema));
     await s.browserContext().close();
   },
   async animasyonlar() {

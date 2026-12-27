@@ -40,6 +40,9 @@ if (panel) {
     kaydet();
   };
 
+  // Koyu mod açılınca ev de uyur, kapanınca akşama döner
+  addEventListener('nova-tema', (e) => senaryoSec((e as CustomEvent<boolean>).detail ? 'gece' : 'aksam'));
+
   // Günü oynat: sabah, akşam ve gece art arda gelir
   const oynat = sec('[data-gun-oynat]');
   let sayac = 0;

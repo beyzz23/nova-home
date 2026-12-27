@@ -1,5 +1,6 @@
 /* Stil rehberi: sitedeki bütün renk, yazı, boşluk ve köşe değerleri burada tanımlanır. */
 :root {
+  color-scheme: light;
   /* Renkler (stil_rehberi.psd) */
   --murdum: #5a2a3e;
   --lamba: #f3a65b;
@@ -29,6 +30,25 @@
   --gok-sabah: #b87365;
   --gok-gece: #2a1622;
 
+  /* Roller: açık temada tasarımdaki renklere, koyu temada karşılıklarına bağlanır */
+  --vurgu: var(--murdum);
+  --yuzey: #ffffff;
+  --vitrin: var(--pudra);
+  --parlak-zemin: var(--lamba-acik);
+  --koyu-yazi: #2b1a21;
+  --dugme-zemin: var(--murdum);
+  --dugme-ustu: var(--koyu-murdum);
+  --dugme-yazi: #ffffff;
+  --dugme-bos: #ffffff;
+  --anahtar-top: var(--lamba-acik);
+  --cubuk: var(--murdum);
+  --logo: var(--murdum);
+  --nokta: #c9babd;
+  --altlik-zemin: #2b1a21;
+  --ters-zemin: #2b1a21;
+  --ters-yazi: #ffffff;
+  --evde-yazi: #456149;
+
   /* Yazı tipleri */
   --baslik: 'Bricolage Grotesque', 'Instrument Sans', sans-serif;
   --govde: 'Instrument Sans', system-ui, sans-serif;
@@ -57,6 +77,41 @@
 
   /* Hareket */
   --yumusak: cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+/* Koyu mod: evin ışıkları sönünce kalan akşam. Düğmeler lamba rengine döner. */
+:root[data-tema='koyu'] {
+  color-scheme: dark;
+  --zemin: #1d1118;
+  --yuzey: #38242e;
+  --acik-pudra: #2a1922;
+  --pudra: #452d39;
+  --metin: #f8ebe2;
+  --ikinci-metin: #cbb6bd;
+  --kucuk-metin: #d5c3c9;
+  --cizgi: #4b3540;
+  --pasif: #3f2b35;
+  --pasif-metin: #a8949b;
+  --alan-kenar: #8d747e;
+  --secenek-kenar: #6d5560;
+  --kiremit: #f7a084;
+  --hata: #ffa79b;
+  --anahtar-kapali: #7a636c;
+  --vurgu: #ffd9a8;
+  --vitrin: #dfbda6;
+  --parlak-zemin: #6b4438;
+  --dugme-zemin: #f3a65b;
+  --dugme-ustu: #ffd9a8;
+  --dugme-yazi: #2b1a21;
+  --dugme-bos: transparent;
+  --anahtar-top: #2b1a21;
+  --cubuk: #b0708a;
+  --logo: #fbf1ea;
+  --nokta: #6d5560;
+  --altlik-zemin: #120a0e;
+  --ters-zemin: #f8ebe2;
+  --ters-yazi: #2b1a21;
+  --evde-yazi: #a9d3af;
 }
 
 @media (min-width: 1024px) {

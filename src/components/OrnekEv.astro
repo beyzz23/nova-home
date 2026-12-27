@@ -54,7 +54,7 @@ const buyukHarf = (s: string) => s.charAt(0).toLocaleUpperCase(t.dil) + s.slice(
   .cizim, .gok { position: absolute; left: calc(50% - var(--en) / 2); width: var(--en); top: var(--ust); }
   .gok { top: 0; }
   .gok svg { overflow: visible; }
-  .gunes { fill: var(--lamba-acik); } .ay { fill: var(--pudra); } .yildiz { fill: #ffe9c9; }
+  .gunes { fill: var(--lamba-acik); } .ay { fill: #f6e3d7; } .yildiz { fill: #ffe9c9; }
   .gunes, .ay, .yildiz { opacity: 0; transition: opacity 0.6s, transform 0.9s var(--yumusak); }
   .gunes, .ay { transform: translateY(70px); }
   [data-zaman='sabah'] .gunes, [data-zaman='gece'] .ay, [data-zaman='gece'] .yildiz { opacity: 1; transform: none; }
@@ -65,19 +65,19 @@ const buyukHarf = (s: string) => s.charAt(0).toLocaleUpperCase(t.dil) + s.slice(
   .uclu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .uclu button { min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; background: var(--acik-pudra); color: var(--metin); font: var(--dugme); transition: background 0.25s; }
   .uclu button:hover { background: var(--pudra); }
-  .uclu button[aria-pressed='true'] { background: var(--lamba); }
+  .uclu button[aria-pressed='true'] { background: var(--lamba); color: var(--koyu-yazi); }
   .oynat :global(svg + svg), .oynat[data-caliyor] :global(svg) { display: none; }
   .oynat[data-caliyor] :global(svg + svg) { display: block; }
   .cihazlar { scroll-margin-top: 70px; }
   .cihazlar ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
   .cihaz { position: relative; min-height: 104px; padding: 12.5px 12.5px 8px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); transition: background 0.25s, border-color 0.25s; }
   .cihaz.acik { background: var(--pudra); border-color: var(--pudra); }
-  .cihaz > :global(svg) { color: var(--murdum); }
+  .cihaz > :global(svg) { color: var(--vurgu); }
   .cihaz :global(.anahtar) { position: absolute; right: 10.5px; top: 2.5px; z-index: 1; }
   .cihaz a { display: block; margin-top: 12px; font-weight: 700; font-size: 16px; line-height: 22px; text-decoration: none; }
   .cihaz a::after { content: ''; position: absolute; inset: 0; border-radius: var(--kose-kart); }
   .cihaz a:focus-visible { outline: none; box-shadow: none; }
-  .cihaz a:focus-visible::after { outline: 3px solid var(--murdum); outline-offset: 2px; }
+  .cihaz a:focus-visible::after { outline: 3px solid var(--vurgu); outline-offset: 2px; }
   .cihaz span { color: var(--kucuk-metin); }
   .not { margin-top: 14px; }
   @media (min-width: 640px) and (max-width: 1023.98px) {
@@ -90,8 +90,8 @@ const buyukHarf = (s: string) => s.charAt(0).toLocaleUpperCase(t.dil) + s.slice(
     .panel { --en: min(640px, 100% - 60px); --en: clamp(480px, 44.5vw, 640px); --ust: 44px; height: 100%; border-radius: var(--kose-hero) 0 0 var(--kose-hero); }
     .cizim, .gok { left: calc(50% - var(--en) / 2 - 14px); }
     .zemin { top: calc(var(--ust) + var(--en) * 0.8); }
-    .etiket { position: absolute; display: flex; width: max-content; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: var(--kose-dugme); background: #fff; pointer-events: none; }
-    .etiket :global(svg) { color: var(--murdum); }
+    .etiket { position: absolute; display: flex; width: max-content; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: var(--kose-dugme); background: var(--yuzey); pointer-events: none; }
+    .etiket :global(svg) { color: var(--vurgu); }
     .etiket span, .etiket b { display: block; font-size: 14px; line-height: 18px; }
     .etiket b { line-height: 20px; }
     .salon { left: -26px; top: 426px; }

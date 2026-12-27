@@ -20,17 +20,17 @@ const { t } = Astro.props as { t: Metin };
 </div>
 <div class="golge" hidden></div>
 <style>
-  .mega { position: absolute; left: 0; right: 0; top: 100%; background: #fff; padding: 40px 0; min-height: 372px; animation: ac 0.28s var(--yumusak); }
+  .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--zemin); padding: 40px 0; min-height: 372px; animation: ac 0.28s var(--yumusak); }
   .golge { position: fixed; inset: 88px 0 0; z-index: -1; background: rgb(43 26 33 / 0.45); animation: belir 0.28s; }
   @keyframes ac { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
   @keyframes belir { from { opacity: 0; } }
   ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
   li { position: relative; }
-  .cizim { height: 188px; display: grid; place-items: center; background: var(--pudra); border-radius: var(--kose-kart); transition: background 0.2s; }
+  .cizim { height: 188px; display: grid; place-items: center; background: var(--vitrin); border-radius: var(--kose-kart); transition: background 0.2s; }
   li:hover .cizim { background: var(--lamba-acik); }
   a { display: block; margin-top: 18px; text-decoration: none; }
   a::after { content: ''; position: absolute; inset: 0; border-radius: var(--kose-kart); }
   a:focus-visible { outline: none; box-shadow: none; }
-  a:focus-visible::after { outline: 3px solid var(--murdum); outline-offset: 4px; }
+  a:focus-visible::after { outline: 3px solid var(--vurgu); outline-offset: 4px; }
   p { margin-top: 2px; }
 </style>

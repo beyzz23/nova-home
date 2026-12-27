@@ -17,7 +17,7 @@ const href = id === 'sarkit' ? yol('sarkit', dil) : yol('urunler', dil, 'nova-' 
 </article>
 <style>
   .urun { position: relative; scroll-margin-top: 100px; }
-  .cizim { height: 180px; display: grid; place-items: center; background: var(--pudra); border-radius: var(--kose-kart); }
+  .cizim { height: 180px; display: grid; place-items: center; background: var(--vitrin); border-radius: var(--kose-kart); }
   .cizim :global(svg) { transition: transform 0.5s var(--yumusak); }
   .urun:hover .cizim :global(svg) { transform: translateY(-6px) scale(1.04); }
   /* Üzerine gelince cihaz çalışır: lamba parlar, priz ışığı yanar, kilit döner, termostat ısınır */
@@ -34,7 +34,7 @@ const href = id === 'sarkit' ? yol('sarkit', dil) : yol('urunler', dil, 'nova-' 
   h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--kose-kart); }
   h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
   h3 a:focus-visible { outline: none; box-shadow: none; }
-  h3 a:focus-visible::after { outline: 3px solid var(--murdum); outline-offset: 4px; }
+  h3 a:focus-visible::after { outline: 3px solid var(--vurgu); outline-offset: 4px; }
   .aciklama { margin-top: 4px; font-size: 16px; line-height: 25px; }
   .fiyat { margin-top: 10px; font-weight: 700; }
   .ekle { margin-top: 16px; position: relative; z-index: 1; }

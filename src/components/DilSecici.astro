@@ -9,7 +9,7 @@ const diger = (t.dil === 'tr' ? 'en' : 'tr') as Dil;
   {tur === 'kisa' ? <><span aria-hidden="true">{t.digerDil.kod}</span><span class="gizli-metin" lang={diger}>{t.digerDil.etiket}</span></> : <span lang={diger}>{t.digerDil.ad}</span>}
 </a>
 <style>
-  .dil { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; position: relative; font: var(--dugme); color: var(--murdum); border-radius: var(--kose-dugme); text-decoration: none; }
+  .dil { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; position: relative; font: var(--dugme); color: var(--vurgu); border-radius: var(--kose-dugme); text-decoration: none; }
   .kisa:hover { background: var(--pudra); }
   .uzun { color: var(--altlik-metin); font: var(--kucuk); text-decoration: underline; text-underline-offset: 4px; }
   .uzun:hover { color: #fff; }

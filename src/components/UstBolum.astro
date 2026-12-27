@@ -3,6 +3,7 @@ import Ikon from './Ikon.astro';
 import Logo from './Logo.astro';
 import Dugme from './Dugme.astro';
 import DilSecici from './DilSecici.astro';
+import TemaDugmesi from './TemaDugmesi.astro';
 import MegaMenu from './MegaMenu.astro';
 import MobilMenu from './MobilMenu.astro';
 import Bildirim from './Bildirim.astro';
@@ -30,6 +31,7 @@ const aktif = { urunler: sayfa === 'urunler' || sayfa === 'sarkit', nasil: sayfa
       </ul>
     </nav>
     <div class="sag">
+      <TemaDugmesi t={t} class="ust-tema" />
       <DilSecici t={t} sayfa={sayfa} class="ust-dil" />
       <a class="duz-ikon genis-ekran" href={yol('kisiler', dil)} aria-label={t.menu.hesap} aria-current={aktif.hesap ? 'page' : undefined}><Ikon ad="user" /></a>
       <button type="button" class:list={['duz-ikon', { 'genis-ekran': sayfa === 'ana' || geriSayfa === 'ana' }]} data-sepet-ac aria-haspopup="dialog" aria-label={t.menu.sepet}><Ikon ad="shopping-bag" /><span class="sepet-sayi" data-sepet-sayi hidden></span></button>
@@ -42,17 +44,20 @@ const aktif = { urunler: sayfa === 'urunler' || sayfa === 'sarkit', nasil: sayfa
 </header>
 <MobilMenu t={t} sayfa={sayfa} />
 <style>
-  .ust-bolum { position: sticky; top: 0; z-index: 20; background: #fff; view-transition-name: ust-bolum; }
+  .ust-bolum { position: sticky; top: 0; z-index: 20; background: var(--zemin); view-transition-name: ust-bolum; }
   .kap { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
   .logo-link { padding-block: 6px; margin-inline: 8px auto; }
   .sag { display: flex; align-items: center; gap: 8px; }
-  .duz-ikon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; position: relative; border-radius: var(--kose-dugme); background: var(--pudra); color: var(--murdum); }
-  .sepet-sayi { position: absolute; right: -2px; top: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--lamba); color: var(--metin); font: 700 13px/20px var(--govde); text-align: center; }
+  .duz-ikon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; position: relative; border-radius: var(--kose-dugme); background: var(--pudra); color: var(--vurgu); }
+  .sepet-sayi { position: absolute; right: -2px; top: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--lamba); color: var(--koyu-yazi); font: 700 13px/20px var(--govde); text-align: center; }
+  /* Telefonda düğme hamburger menünün içindedir */
+  @media (max-width: 479.98px) { .sag :global(.ust-tema) { display: none; } }
   @media (max-width: 379.98px) { .logo-link { width: 32px; overflow: hidden; } }
   @media (max-width: 1023.98px) {
     /* Ürün detayında başlık çubuğu fotoğrafın üstünde durur (mobil-ekran3) */
     .kaplama { position: absolute; inset: 0 0 auto; background: none; }
-    .kaplama :global(.ikon-dugme), .kaplama .duz-ikon, .kaplama :global(.ust-dil) { background: #fff; }
+    .kaplama :global(.ikon-dugme), .kaplama .duz-ikon, .kaplama :global(.ust-dil) { background: var(--zemin); }
+    .kaplama :global(.ust-tema) { background: var(--zemin); }
   }
   @media (min-width: 1024px) {
     .kap { min-height: 88px; }
