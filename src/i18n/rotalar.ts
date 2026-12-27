@@ -6,6 +6,7 @@ export const rotalar = {
   ana: { tr: '', en: '' },
   urunler: { tr: 'urunler', en: 'products' },
   sarkit: { tr: 'urunler/nova-sarkit', en: 'products/nova-pendant' },
+  tur: { tr: 'ev-turu', en: 'house-tour' },
   enerji: { tr: 'enerji', en: 'energy' },
   kisiler: { tr: 'evde-kim-var', en: 'whos-home' },
   iletisim: { tr: 'iletisim', en: 'contact' },

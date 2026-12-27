@@ -20,7 +20,7 @@ const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', ya
     <div class="hero-metin">
       <div class="slayt" data-slayt="0"><h1 class="satirli">{a.baslik}</h1><p class="gri satirli">{a.metin}</p></div>
       <div class="slayt genis-ekran" data-slayt="1" hidden><h2 class="h1 satirli">{a.baslik2}</h2><p class="gri satirli">{a.metin2}</p></div>
-      <div class="dugmeler"><Dugme href="#setler" genis>{a.setleriInceleyin}</Dugme><Dugme tur="ikincil" href="#nasil-calisir" genis>{a.nasilCalisir}</Dugme></div>
+      <div class="dugmeler"><Dugme href="#setler" genis>{a.setleriInceleyin}</Dugme><Dugme tur="ikincil" href={yol('tur', dil)} genis>{a.nasilCalisir}</Dugme></div>
       <div class="noktalar genis-ekran">{[0, 1].map((i) => <button type="button" data-nokta={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={doldur(a.slayt, { n: i + 1 })}><i /></button>)}</div>
     </div>
     <div class="hero-gorsel">

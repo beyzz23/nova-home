@@ -27,9 +27,9 @@ const grafik = {
   ],
 };
 // Tarayıcıdaki kodun ihtiyaç duyduğu metinler
-const { dil, ev, sarkit, enerji, kisiler, iletisim, sepet, urun, set, hakkinda, yok } = t;
+const { dil, ev, tur, sarkit, enerji, kisiler, iletisim, sepet, urun, set, hakkinda, yok } = t;
 const istemci = { dil, ev, sepet, urun, set,
-  sarkit: sayfa === 'sarkit' ? sarkit : undefined, enerji: sayfa === 'enerji' ? enerji : undefined, kisiler: sayfa === 'kisiler' ? kisiler : undefined,
+  tur: sayfa === 'tur' ? { evIsi: tur.evIsi, durdur: tur.durdur, oynat: tur.oynat } : undefined, sarkit: sayfa === 'sarkit' ? sarkit : undefined, enerji: sayfa === 'enerji' ? enerji : undefined, kisiler: sayfa === 'kisiler' ? kisiler : undefined,
   iletisim: sayfa === 'iletisim' ? { form: iletisim.form } : undefined, hakkinda: sayfa === 'hakkinda' ? { silindi: hakkinda.silindi } : undefined, yok: sayfa === 'yok' ? yok : undefined };
 const guvenli = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
 ---

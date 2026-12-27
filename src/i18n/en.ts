@@ -11,6 +11,7 @@ export const en: Metin = {
     ana: { baslik: 'Nova Home: Your home is ready before you are', aciklama: 'Smart home sets that bring lights, heating and the door lock into one app. No drilling, and everything moves with you.' },
     urunler: { baslik: 'Smart home products: bulb, plug, lock, thermostat | Nova Home', aciklama: 'Nova Bulb, Nova Plug, Nova Lock, Nova Thermostat and Nova Pendant. Compare prices and start with a single device.' },
     sarkit: { baslik: 'Nova Pendant smart pendant lamp | Nova Home', aciklama: 'A pendant lamp that switches on at sunset, with adjustable brightness and light colour. Fits your existing ceiling rose in ten minutes.' },
+    tur: { baslik: 'House tour: from evening to night | Nova Home', aciklama: 'Scroll to walk through the house and see what the lights, the plug and the thermostat do over one evening.' },
     enerji: { baslik: 'Energy use, room by room | Nova Home', aciklama: 'See daily, weekly and monthly electricity use for every room, and switch off devices on standby with one tap.' },
     kisiler: { baslik: 'Who’s home? | Nova Home', aciklama: 'See who has left, who is back and when the house was empty. The heating turns itself down while nobody is in.' },
     iletisim: { baslik: 'Contact and common questions | Nova Home', aciklama: 'Write to Nova Home support about setup, orders or returns, or read answers to the most common questions.' },
@@ -57,7 +58,7 @@ export const en: Metin = {
         { ad: 'Lighting', sayfa: 'sarkit', bolum: '' }, { ad: 'Plugs and energy', sayfa: 'urunler', bolum: 'nova-priz' },
         { ad: 'Doors and security', sayfa: 'urunler', bolum: 'nova-kilit' }, { ad: 'Heating', sayfa: 'urunler', bolum: 'nova-termostat' }] },
       { ad: 'Support', linkler: [
-        { ad: 'Setup guide', sayfa: 'sarkit', bolum: 'kurulum' }, { ad: 'Returns and warranty', sayfa: 'hakkinda', bolum: 'iade' },
+        { ad: 'House tour', sayfa: 'tur', bolum: '' }, { ad: 'Setup guide', sayfa: 'sarkit', bolum: 'kurulum' }, { ad: 'Returns and warranty', sayfa: 'hakkinda', bolum: 'iade' },
         { ad: 'Common questions', sayfa: 'iletisim', bolum: 'sorular' }, { ad: 'Contact', sayfa: 'iletisim', bolum: '' }] },
       { ad: 'Nova Home', linkler: [
         { ad: 'About us', sayfa: 'hakkinda', bolum: '' }, { ad: 'Stores', sayfa: 'hakkinda', bolum: 'magazalar' },
@@ -155,6 +156,19 @@ export const en: Metin = {
       { baslik: 'Pick the room in the app', metin: 'The lamp finds itself. Add it to a room and set your evening time.' } ] },
     teknik: { baslik: 'Technical\ndetails', satirlar: [['Power', '9 W, 806 lumens'], ['Colour temperature', '2200 K – 6500 K'], ['Size', 'Ø 32 cm, 24 cm high'], ['Connection', '2.4 GHz Wi-Fi, Matter'], ['Voice assistant', 'Google Assistant, Siri, Alexa']] },
     birlikte: 'What goes with it?',
+  },
+
+  tur: {
+    etiket: 'House tour', evIsi: 'Home {n}°', duraklar: 'Tour stops', durdur: 'Pause motion', oynat: 'Resume motion',
+    dur: [
+      { yer: 'Outside', baslik: 'Step inside', metin: 'Scroll to walk through the rooms, from evening to night.', link: { ad: 'Skip the tour, see the sets', sayfa: 'ana', bolum: 'setler' }, dugme: 'Start the tour' },
+      { yer: 'Living room', baslik: 'The living room lights up for you', metin: 'Your phone gets close to home and the light comes on. No feeling for a switch in the dark.', link: { ad: 'See Nova Pendant', sayfa: 'sarkit', bolum: '' }, dugme: 'Living room light' },
+      { yer: 'Kitchen', baslik: 'The kitchen tells you what it uses', metin: 'Nova Plug measures consumption, so you can keep your eyes on the stove.', link: { ad: 'See the energy screen', sayfa: 'enerji', bolum: '' }, dugme: 'Kitchen light' },
+      { yer: 'Kids’ room', baslik: 'The kids’ room dims slowly', metin: 'Nova Bulb fades at bedtime and leaves a starry night light on the wall.', link: { ad: 'See Nova Bulb', sayfa: 'urunler', bolum: 'nova-ampul' }, dugme: 'Kids’ room light' },
+      { yer: 'Attic', baslik: 'No light forgotten in the attic', metin: 'If a light stays on where nobody is, the app tells you and you switch it off from there.', link: { ad: 'Try the sample home', sayfa: 'ana', bolum: 'odalar' }, dugme: 'Attic light' },
+      { yer: 'Bedroom', baslik: 'The bedroom stays cool', metin: 'Nova Thermostat lowers the heating to 18 degrees at night and raises it before you wake.', link: { ad: 'See Nova Thermostat', sayfa: 'urunler', bolum: 'nova-termostat' }, dugme: 'Change the heating' },
+      { yer: 'Night', baslik: 'One tap and the house sleeps', metin: 'Lights go off and the door locks. It is snowing outside and safe inside.', link: { ad: 'Choose a set for your home', sayfa: 'ana', bolum: 'setler' }, dugme: '' },
+    ],
   },
 
   enerji: {

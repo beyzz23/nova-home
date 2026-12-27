@@ -1,0 +1,124 @@
+---
+/* Evin içinde tur: sayfa kaydırıldıkça kamera odaları gezer. Hareketi azalt açıksa duraklar düğmelerle değişir. */
+import Sablon from '../layouts/Sablon.astro';
+import Haleler from '../components/Haleler.astro';
+import Oda from '../components/Oda.astro';
+import Dugme from '../components/Dugme.astro';
+import Ikon from '../components/Ikon.astro';
+import { yol, doldur, type Metin, type Dil, type Sayfa } from '../i18n';
+import type { OdaAdi } from '../veri/odalar';
+const { t } = Astro.props as { t: Metin };
+const dil = t.dil as Dil;
+const m = t.tur;
+const odalar: OdaAdi[] = ['cati', 'yatak', 'cocuk', 'salon', 'mutfak'];
+const sinir: Record<OdaAdi, string> = { cati: 'M146 190 320 80 494 190Z', yatak: 'M92 206h222v144H92Z', cocuk: 'M322 206h226v144H322Z', salon: 'M92 358h262v144H92Z', mutfak: 'M362 358h186v144H362Z' };
+const durakOda: (OdaAdi | null)[] = [null, 'salon', 'mutfak', 'cocuk', 'cati', 'yatak', null];
+const isaret: Record<OdaAdi, [number, number]> = { salon: [148, 392], mutfak: [538.5, 418], cocuk: [435, 250], cati: [320, 117], yatak: [262, 258] };
+// Uzaktaki evler: sol kenar, genişlik, saçak yüksekliği
+const komsular = [[-560, 150, 262], [-390, 120, 342], [-250, 170, 212], [-60, 110, 312], [70, 140, 182], [230, 120, 272], [370, 170, 162], [560, 130, 302], [710, 160, 222], [890, 120, 332], [1030, 170, 252]];
+// Altın açıyla dağılan yıldızlı gece ışığı
+const yildizlar = Array.from({ length: 34 }, (_, i) => { const r = 16 * Math.sqrt(i + 1), a = i * 2.39996; return { x: (435 + r * Math.cos(a) * 1.05).toFixed(1), y: (272 + r * Math.sin(a) * 1.05).toFixed(1), o: 0.6 + (i % 4) * 0.22 }; });
+const gokYildiz = [[8, 30], [17, 14], [27, 36], [39, 10], [52, 26], [63, 12], [74, 34], [86, 20], [93, 42], [12, 52], [90, 58]];
+---
+<Sablon t={t} sayfa="tur">
+  <section class="tur" data-tur aria-label={m.etiket}>
+    <div class="sahne" data-sahne>
+      <div class="gok" data-gok aria-hidden="true">{gokYildiz.map(([x, y]) => <i style={`left:${x}%;top:${y}%`}></i>)}</div>
+      <svg class="ay" data-ay viewBox="0 0 88 88" aria-hidden="true"><path d="M44 6a38 38 0 1 0 37 47A32 32 0 0 1 44 6Z" fill="#f6e3d7" /></svg>
+      <svg class="ev" data-ev-svg viewBox="-300 20 1240 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <Haleler />
+        <defs>{odalar.map((ad) => <clipPath id={`k-${ad}`}><path d={sinir[ad]} /></clipPath>)}</defs>
+        <g data-uzak>{komsular.map(([x, g, y], i) => <><path d={`M${x} 512V${y}l${g / 2} -46 ${g / 2} 46V512Z`} fill="#2b1a21" fill-opacity=".2" />{[[22, 30 + (i % 3) * 25], [g - 46, 30 + (i % 2) * 52]].map(([a, b]) => <rect x={x + a} y={y + b} width="24" height="28" rx="3" fill="#ffcf94" fill-opacity=".5" />)}</>)}</g>
+        <rect x="-1600" y="512" width="3900" height="1400" fill="#431d2d" />
+        <path d="M24 512v-70" stroke="#3a1826" stroke-width="7" /><ellipse cx="24" cy="408" rx="34" ry="52" fill="#7e3f52" /><path d="M606 512v-54" stroke="#3a1826" stroke-width="6" /><ellipse cx="606" cy="436" rx="26" ry="38" fill="#7e3f52" />
+        <g class="duman"><circle cx="461" cy="40" r="9" /><circle cx="461" cy="40" r="9" /><circle cx="461" cy="40" r="9" /></g>
+        <path d="M440 130V44h42v106Z" fill="#e7cfc2" /><path d="M50 206 320 34 590 206Z" fill="#b4553f" /><path d="M80 198H560V512H80Z" fill="#fbf1ea" /><path d="M120 196 320 68 520 196Z" fill="#fbf1ea" />
+        {odalar.map((ad) => <g clip-path={`url(#k-${ad})`}><g class="oda"><Oda ad={ad} /></g><g class="oda acik" data-isik={ad} opacity="0"><Oda ad={ad} /></g></g>)}
+        <g><path class="kuyruk" d="M307 449q17 1 15-13" fill="none" stroke="#2b1a21" stroke-width="5" stroke-linecap="round" /><ellipse class="nefes" cx="290" cy="446" rx="20" ry="10" fill="#2b1a21" /><path d="M262 441l1-12 6 5h6l6-5 1 12a10 9 0 0 1-20 0Z" fill="#2b1a21" /><path d="M266 441q2 2 4 0M274 441q2 2 4 0" stroke="#f3a65b" stroke-width="1.3" fill="none" stroke-linecap="round" /></g>
+        <g data-buhar fill="none" stroke="#d98b72" stroke-width="3" stroke-linecap="round"><path class="buhar" d="M507 430q-5-6 0-12" /><path class="buhar" d="M519 430q5-6 0-12" /></g>
+        <rect x="533" y="411" width="11" height="15" rx="3" fill="#fff" /><circle cx="538.5" cy="418" r="2.5" fill="#5a2a3e" />
+        <g data-yildizlar opacity="0" clip-path="url(#k-cocuk)"><g class="don">{yildizlar.map((y) => <path transform={`translate(${y.x} ${y.y}) scale(${y.o.toFixed(2)})`} d="M0-5 1.3-1.3 5 0 1.3 1.3 0 5-1.3 1.3-5 0-1.3-1.3Z" fill="#ffe9c9" />)}</g></g>
+        <g data-uyuyan opacity="0"><path d="M126 303a13 12 0 0 1 26-1q0 5-3 8h-20q-3-3-3-7Z" fill="#2b1a21" /><circle cx="142" cy="304" r="7.5" fill="#e9b48f" /><path d="M140 304q1.5 1.5 3 0M145 304q1.5 1.5 3 0" stroke="#2b1a21" fill="none" stroke-linecap="round" /></g>
+        <circle cx="392" cy="147" r="13" fill="#fbf1ea" /><circle cx="392" cy="147" r="10.5" fill="#2a1622" /><path d="M393 140.5a6.5 6.5 0 1 0 5.5 9.5 5.5 5.5 0 0 1-5.5-9.5Z" fill="#f6e3d7" />
+        <g class="fare"><path d="M342 188q10 2 14-4" fill="none" stroke="#6f5f64" stroke-width="1.5" stroke-linecap="round" /><path d="M324 189q2-10 11-10 9 0 9 10Z" fill="#6f5f64" /><circle cx="331" cy="179.5" r="3.2" fill="#6f5f64" /><circle cx="331" cy="179.5" r="1.7" fill="#e9b48f" /><circle cx="328.5" cy="184.5" r=".9" fill="#fff" /></g>
+        <circle cx="262" cy="258" r="11" fill="#fff" /><path d="M255.6 264.4a9 9 0 1 1 12.8 0" fill="none" stroke="#f3a65b" stroke-width="2.5" stroke-linecap="round" /><text data-derece x="262.5" y="261" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="8" fill="#2b1a21">21°</text>
+        <g data-kar opacity="0" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M49 203 320 31 591 203" stroke-width="13" /><path d="M438 43h46" stroke-width="9" /></g>
+        {odalar.map((ad) => <g class="isaret" data-isaret={ad}><circle cx={isaret[ad][0]} cy={isaret[ad][1]} r="13" /><circle cx={isaret[ad][0]} cy={isaret[ad][1]} r="13" /><circle class="hedef" cx={isaret[ad][0]} cy={isaret[ad][1]} r="20" /></g>)}
+      </svg>
+      <canvas data-tuval aria-hidden="true"></canvas>
+      <div class="kart">
+        <div class="ust"><span class="saat" data-saat>18.15</span><span class="isi" data-isi>{doldur(m.evIsi, { n: 19 })}</span>
+          <button type="button" class="ikon-dugme hareket" data-hareket aria-label={m.durdur}><Ikon ad="pause" /><Ikon ad="play" /></button></div>
+        <div class="metinler">{m.dur.map((d, i) => {
+          const Baslik = i === 0 ? 'h1' : 'h2';
+          const oda = durakOda[i];
+          return <article class:list={{ secili: i === 0 }} data-durak={i}>
+            <Baslik class="baslik">{d.baslik}</Baslik><p class="gri">{d.metin}</p>
+            <div class="eylem">
+              {d.dugme && <Dugme tur={i === 0 ? 'birincil' : 'ikincil'} data-basla={i === 0 ? '' : undefined} data-oda-ac={oda ?? undefined} aria-pressed={oda && oda !== 'yatak' ? 'true' : undefined}>{oda && <Ikon ad={oda === 'yatak' ? 'thermometer' : 'lightbulb'} boy={20} />}{d.dugme}</Dugme>}
+              <a href={yol(d.link.sayfa as Sayfa, dil, d.link.bolum)}>{d.link.ad}</a>
+            </div>
+          </article>;
+        })}</div>
+        <div class="duraklar" role="group" aria-label={m.duraklar}>{m.dur.map((d, i) => <button type="button" data-git={i} aria-label={d.yer} aria-current={i === 0 ? 'step' : undefined}><i></i></button>)}</div>
+      </div>
+    </div>
+  </section>
+</Sablon>
+<style>
+  .tur { --ust-boy: 68px; height: 730vh; }
+  .sahne { position: sticky; top: var(--ust-boy); height: calc(100svh - var(--ust-boy)); min-height: 520px; overflow: hidden; background: #a85a53; }
+  .ev, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  canvas { pointer-events: none; }
+  .gok { position: absolute; inset: 0 0 40%; opacity: 0; } .gok i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ffe9c9; }
+  .ay { position: absolute; left: 0; top: 0; width: 60px; opacity: 0; }
+
+  .kart { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 16px 20px 6px; border-radius: var(--kose-kart-buyuk); background: #fff; }
+  .ust { display: flex; align-items: center; gap: 10px; }
+  .saat { font: 700 34px/40px var(--baslik); font-variant-numeric: tabular-nums; margin-right: auto; }
+  .isi { padding: 6px 12px; border-radius: 12px; background: var(--pudra); font-weight: 700; font-size: 16px; }
+  .hareket :global(svg + svg), .duruyor .hareket :global(svg) { display: none; } .duruyor .hareket :global(svg + svg) { display: block; }
+  .metinler { display: grid; margin-top: 8px; }
+  article { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(16px); transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s; }
+  article.secili { visibility: visible; opacity: 1; transform: none; transition: opacity 0.4s 0.15s, transform 0.5s 0.15s var(--yumusak); }
+  .baslik { font: 700 23px/28px var(--baslik); letter-spacing: -0.01em; }
+  article p { margin-top: 4px; }
+  .eylem { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 10px; }
+  .eylem :global(.dugme) { min-width: 0; min-height: 44px; padding: 0 16px; gap: 8px; }
+  .eylem :global(.dugme.ikincil[aria-pressed='true']) { background: var(--lamba-acik); }
+  .eylem a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--murdum); text-underline-offset: 5px; }
+  .duraklar { display: flex; margin: 2px -3px 0; }
+  .duraklar button { position: relative; flex: 1; height: 44px; padding: 0 3px; }
+  .duraklar button::before, .duraklar i { content: ''; position: absolute; left: 3px; right: 3px; top: 19px; height: 6px; border-radius: 3px; background: var(--pudra); }
+  .duraklar i { background: var(--lamba); transform: scaleX(var(--dolu, 0)); transform-origin: left; }
+
+  .isaret { opacity: 0; pointer-events: none; transition: opacity 0.4s; } .isaret.secili { opacity: 1; pointer-events: auto; cursor: pointer; }
+  .isaret circle { fill: none; stroke: var(--murdum); stroke-width: 1.6; transform-box: fill-box; transform-origin: center; animation: tur-isaret 2.4s ease-out infinite; }
+  .isaret circle + circle { animation-delay: 1.2s; } .isaret .hedef { fill: transparent; stroke: none; animation: none; }
+  .duman circle { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; animation: tur-duman 5s linear infinite; } .duman circle:nth-child(2) { animation-delay: 1.7s; } .duman circle:nth-child(3) { animation-delay: 3.4s; }
+  .kuyruk, .nefes, .fare, .buhar { transform-box: fill-box; }
+  .kuyruk { transform-origin: 0 100%; animation: tur-kuyruk 2.6s ease-in-out infinite; } .nefes { transform-origin: 50% 100%; animation: tur-nefes 3.2s ease-in-out infinite; }
+  .fare { animation: tur-fare 6s ease-in-out infinite; } .buhar { animation: tur-buhar 2.4s ease-in-out infinite; } .don { transform-origin: 435px 272px; animation: tur-don 60s linear infinite; }
+  @keyframes tur-isaret { from { transform: scale(0.35); opacity: 1; } to { transform: scale(1.5); opacity: 0; } }
+  @keyframes tur-duman { 0% { opacity: 0; transform: translateY(6px) scale(0.5); } 18% { opacity: 0.5; } 100% { opacity: 0; transform: translate(34px, -78px) scale(2.5); } }
+  @keyframes tur-kuyruk { 50% { transform: rotate(-24deg); } }
+  @keyframes tur-nefes { 50% { transform: scaleY(1.12); } }
+  @keyframes tur-fare { 0%, 55%, 88%, 100% { transform: none; } 62%, 80% { transform: translateX(9px); } }
+  @keyframes tur-buhar { 50% { transform: translateY(-4px); opacity: 0.4; } }
+  @keyframes tur-don { to { transform: rotate(360deg); } }
+  .duruyor .ev :global(*) { animation-play-state: paused; }
+
+  @media (min-width: 1024px) {
+    .tur { --ust-boy: 88px; }
+    .ay { width: 88px; }
+    .kart { left: max(var(--kenar), (100vw - 1200px) / 2); right: auto; bottom: auto; top: 50%; translate: 0 -50%; width: min(400px, 34vw); padding: 28px 28px 14px; border-radius: var(--kose-panel); }
+    .saat { font-size: 44px; line-height: 48px; } .isi { padding: 8px 14px; }
+    .metinler { margin-top: 20px; }
+    .baslik { font: 700 30px/36px var(--baslik); } article p { margin-top: 10px; }
+    .eylem { margin-top: 18px; } .duraklar { margin-top: 14px; }
+  }
+  @media (max-height: 640px) and (max-width: 1023.98px) { article p { font-size: 16px; line-height: 22px; } .saat { font-size: 26px; line-height: 44px; } }
+  /* Hareketi azalt: kaydırmayla ilerleyen uzun alan yerine tek ekran */
+  @media (prefers-reduced-motion: reduce) { .tur { height: auto; } .sahne { position: relative; top: 0; } .hareket, .duman { display: none; } }
+</style>
+<script>import '../scripts/tur';</script>

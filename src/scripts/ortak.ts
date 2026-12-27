@@ -1,7 +1,7 @@
 import type { Metin } from '../i18n/tr';
 
 /** Sayfanın dilindeki metinler, Sablon.astro içinde JSON olarak gelir. */
-export const t: Pick<Metin, 'dil' | 'ev' | 'sarkit' | 'enerji' | 'kisiler' | 'iletisim' | 'sepet' | 'urun' | 'set' | 'hakkinda' | 'yok'> =
+export const t: Pick<Metin, 'dil' | 'ev' | 'tur' | 'sarkit' | 'enerji' | 'kisiler' | 'iletisim' | 'sepet' | 'urun' | 'set' | 'hakkinda' | 'yok'> =
   JSON.parse(document.getElementById('metinler')!.textContent!);
 
 export const sec = <E extends Element = HTMLElement>(s: string, kok: ParentNode = document) => kok.querySelector<E>(s);

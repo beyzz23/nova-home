@@ -9,6 +9,7 @@ export const tr = {
     ana: { baslik: 'Nova Home: Eviniz, siz gelmeden hazır', aciklama: 'Işık, ısı ve kapı kilidini tek uygulamada toplayan akıllı ev setleri. Duvar kırmadan kurulur, taşınırken sizinle gelir.' },
     urunler: { baslik: 'Akıllı ev ürünleri: ampul, priz, kilit, termostat | Nova Home', aciklama: 'Nova Ampul, Nova Priz, Nova Kilit, Nova Termostat ve Nova Sarkıt. Fiyatları karşılaştırın, tek cihazla başlayın.' },
     sarkit: { baslik: 'Nova Sarkıt akıllı sarkıt lamba | Nova Home', aciklama: 'Gün batımında kendiliğinden yanan, parlaklığı ve ışık rengi ayarlanan sarkıt lamba. Var olan tavan rozetine on dakikada takılır.' },
+    tur: { baslik: 'Evin içinde tur: akşamdan geceye | Nova Home', aciklama: 'Sayfayı kaydırdıkça evin odalarını gezin. Işıkların, prizin ve termostatın akşam boyunca ne yaptığını görün.' },
     enerji: { baslik: 'Enerji takibi: oda oda tüketim | Nova Home', aciklama: 'Evin günlük, haftalık ve aylık elektrik tüketimini oda oda izleyin, bekleme modundaki cihazları tek dokunuşla kapatın.' },
     kisiler: { baslik: 'Evde kim var? | Nova Home', aciklama: 'Kimin çıktığını, kimin döndüğünü ve evin boş kaldığı saatleri görün. Boş evde ısı kendiliğinden düşer.' },
     iletisim: { baslik: 'İletişim ve sık sorulanlar | Nova Home', aciklama: 'Kurulum, sipariş ve iade için Nova Home destek ekibine yazın ya da en çok sorulan soruların yanıtlarına bakın.' },
@@ -55,7 +56,7 @@ export const tr = {
         { ad: 'Aydınlatma', sayfa: 'sarkit', bolum: '' }, { ad: 'Priz ve enerji', sayfa: 'urunler', bolum: 'nova-priz' },
         { ad: 'Kapı ve güvenlik', sayfa: 'urunler', bolum: 'nova-kilit' }, { ad: 'Isıtma', sayfa: 'urunler', bolum: 'nova-termostat' }] },
       { ad: 'Destek', linkler: [
-        { ad: 'Kurulum rehberi', sayfa: 'sarkit', bolum: 'kurulum' }, { ad: 'İade ve garanti', sayfa: 'hakkinda', bolum: 'iade' },
+        { ad: 'Evin içinde tur', sayfa: 'tur', bolum: '' }, { ad: 'Kurulum rehberi', sayfa: 'sarkit', bolum: 'kurulum' }, { ad: 'İade ve garanti', sayfa: 'hakkinda', bolum: 'iade' },
         { ad: 'Sık sorulanlar', sayfa: 'iletisim', bolum: 'sorular' }, { ad: 'İletişim', sayfa: 'iletisim', bolum: '' }] },
       { ad: 'Nova Home', linkler: [
         { ad: 'Hakkımızda', sayfa: 'hakkinda', bolum: '' }, { ad: 'Mağazalar', sayfa: 'hakkinda', bolum: 'magazalar' },
@@ -153,6 +154,19 @@ export const tr = {
       { baslik: 'Uygulamada odayı seçin', metin: 'Lamba kendini bulur. Odaya ekleyin, akşam saatini verin.' } ] },
     teknik: { baslik: 'Teknik\nbilgiler', satirlar: [['Güç', '9 W, 806 lümen'], ['Renk sıcaklığı', '2200 K – 6500 K'], ['Ölçü', 'Ø 32 cm, yükseklik 24 cm'], ['Bağlantı', 'Wi-Fi 2,4 GHz, Matter'], ['Sesli asistan', 'Google Asistan, Siri, Alexa']] },
     birlikte: 'Yanına ne yakışır?',
+  },
+
+  tur: {
+    etiket: 'Evin içinde tur', evIsi: 'Ev {n}°', duraklar: 'Turun durakları', durdur: 'Hareketi durdurun', oynat: 'Hareketi başlatın',
+    dur: [
+      { yer: 'Evin önü', baslik: 'Evin içine girin', metin: 'Sayfayı kaydırın, akşamdan geceye odaları gezin.', link: { ad: 'Turu atlayın, setlere geçin', sayfa: 'ana', bolum: 'setler' }, dugme: 'Tura başlayın' },
+      { yer: 'Salon', baslik: 'Salon siz gelince yanar', metin: 'Telefonunuz eve yaklaşır, salonun ışığı açılır. Karanlıkta düğme aramazsınız.', link: { ad: 'Nova Sarkıt’a bakın', sayfa: 'sarkit', bolum: '' }, dugme: 'Salon ışığı' },
+      { yer: 'Mutfak', baslik: 'Mutfak ne harcadığını söyler', metin: 'Nova Priz tüketimi ölçer. Ocak başındayken telefona bakmanız gerekmez.', link: { ad: 'Enerji ekranına bakın', sayfa: 'enerji', bolum: '' }, dugme: 'Mutfak ışığı' },
+      { yer: 'Çocuk odası', baslik: 'Çocuk odası yavaşça kararır', metin: 'Nova Ampul uyku saatinde kısılır, duvarda yıldızlı gece ışığı kalır.', link: { ad: 'Nova Ampul’e bakın', sayfa: 'urunler', bolum: 'nova-ampul' }, dugme: 'Çocuk odası ışığı' },
+      { yer: 'Çatı arası', baslik: 'Çatıda unutulan ışık kalmaz', metin: 'Kimsenin olmadığı katta ışık açık kaldıysa uygulama haber verir, oradan kapatırsınız.', link: { ad: 'Örnek evi deneyin', sayfa: 'ana', bolum: 'odalar' }, dugme: 'Çatı arası ışığı' },
+      { yer: 'Yatak odası', baslik: 'Yatak odası serin kalır', metin: 'Nova Termostat gece ısıyı 18 dereceye indirir, siz kalkmadan yükseltir.', link: { ad: 'Nova Termostat’a bakın', sayfa: 'urunler', bolum: 'nova-termostat' }, dugme: 'Isıyı değiştirin' },
+      { yer: 'Gece', baslik: 'Tek dokunuşla ev uyur', metin: 'Işıklar söner, kapı kilitlenir. Dışarıda kar var, içerisi güvende.', link: { ad: 'Evinize göre set seçin', sayfa: 'ana', bolum: 'setler' }, dugme: '' },
+    ],
   },
 
   enerji: {
