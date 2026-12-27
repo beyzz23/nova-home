@@ -26,8 +26,8 @@ const aktif = { urunler: sayfa === 'urunler' || sayfa === 'sarkit', nasil: sayfa
       <ul>
         <li><button type="button" class:list={{ aktif: aktif.urunler }} aria-expanded="false" aria-controls="mega-menu" data-mega>{t.menu.urunler}</button></li>
         <li><a href={yol('ana', dil, 'setler')}>{t.menu.setler}</a></li>
-        <li><a href={yol('tur', dil)} class:list={{ aktif: aktif.nasil }} aria-current={sayfa === 'tur' ? 'page' : undefined}>{t.menu.nasil}</a></li>
         <li><a href={yol('kisiler', dil)} class:list={{ aktif: aktif.hesap }} aria-current={aktif.hesap ? 'page' : undefined}>{t.menu.kisiler}</a></li>
+        <li><a href={yol('tur', dil)} class:list={{ aktif: aktif.nasil }} aria-current={sayfa === 'tur' ? 'page' : undefined}>{t.menu.nasil}</a></li>
         <li><a href={yol('iletisim', dil)} class:list={{ aktif: aktif.destek }} aria-current={aktif.destek ? 'page' : undefined}>{t.menu.destek}</a></li>
       </ul>
     </nav>
