@@ -31,8 +31,8 @@ const ac = async (yol, en = 1440, boy = 900) => {
   return s;
 };
 const boyut = async (s, en, boy = 900) => { await s.setViewport({ width: en, height: boy }); await s.waitForFunction((g) => innerWidth === g && matchMedia(`(width: ${g}px)`).matches, {}, en); await s.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 120))))); };
-const TR = ['', 'urunler/', 'urunler/nova-sarkit/', 'enerji/', 'evde-kim-var/', 'iletisim/', 'hakkinda/', '404.html'];
-const EN = ['en/', 'en/products/', 'en/products/nova-pendant/', 'en/energy/', 'en/whos-home/', 'en/contact/', 'en/about/', 'en/404/'];
+const TR = ['', 'urunler/', 'urunler/nova-sarkit/', 'ev-turu/', 'enerji/', 'evde-kim-var/', 'iletisim/', 'hakkinda/', '404.html'];
+const EN = ['en/', 'en/products/', 'en/products/nova-pendant/', 'en/house-tour/', 'en/energy/', 'en/whos-home/', 'en/contact/', 'en/about/', 'en/404/'];
 const axe = readFileSync(join(import.meta.dirname, '../node_modules/axe-core/axe.min.js'), 'utf8');
 
 async function sayfaKontrol(yol) {
@@ -113,6 +113,25 @@ const akislar = {
     await Promise.all([s.waitForNavigation(), s.click('.sag [data-dil]')]); bak('Dil aynı sayfada değişir', s.url().endsWith('/en/contact/'), s.url());
     await Promise.all([s.waitForNavigation(), s.click('.sag [data-dil]')]); bak('Türkçeye geri döner', s.url().endsWith('/iletisim/'));
     await s.goto(ADRES + 'en/olmayan/'); for (let i = 0; i < 40 && !s.url().endsWith('/en/404/'); i++) await new Promise((r) => setTimeout(r, 100)); bak('İngilizce adreste İngilizce 404', s.url().endsWith('/en/404/'), s.url());
+    await s.browserContext().close();
+  },
+  async animasyonlar() {
+    const s = await ac('');
+    await s.click('[data-gun-oynat]'); bak('Günü oynat sabahla başlar', await s.$eval('[data-ev-panel]', (e) => e.dataset.zaman === 'sabah'));
+    await s.waitForSelector('[data-zaman=gece]', { timeout: 8000 }).catch(() => 0); bak('Gün geceyle biter', await s.$eval('[data-ev-panel]', (e) => e.dataset.zaman === 'gece'));
+    await s.goto(ADRES + 'evde-kim-var/', { waitUntil: 'networkidle0' });
+    await s.focus('[data-gun-cubuk]'); await s.keyboard.press('Home'); bak('06.00: herkes evde', (await s.$$('[data-yer=ic] li')).length === 3);
+    await s.$eval('[data-gun-cubuk]', (e) => { e.value = 12; e.dispatchEvent(new Event('input')); }); bak('12.00: ev boş', (await s.$$('[data-yer=dis] li')).length === 3);
+    for (const az of ['no-preference', 'reduce']) {
+      await s.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: az }]);
+      await s.goto(ADRES + 'ev-turu/', { waitUntil: 'networkidle0' });
+      await s.click('[data-git="1"]');
+      const geldi = await s.waitForFunction(() => document.querySelector('[data-durak="1"]').classList.contains('secili') && Number(document.querySelector('[data-isik=salon]').getAttribute('opacity')) > 0.95, { timeout: 6000 }).then(() => true, () => false);
+      bak(`Tur salona gider ve ışık yanar (${az})`, geldi);
+      await new Promise((r) => setTimeout(r, 700)); await s.click('[data-oda-ac=salon]');
+      bak(`Salon ışığı elle söner (${az})`, await s.waitForFunction(() => Number(document.querySelector('[data-isik=salon]').getAttribute('opacity')) < 0.05, { timeout: 4000 }).then(() => true, () => false));
+    }
+    bak('Hareketi azaltta tur tek ekrandır', await s.$eval('[data-tur]', (e) => e.offsetHeight <= innerHeight));
     await s.browserContext().close();
   },
   async digerleri() {

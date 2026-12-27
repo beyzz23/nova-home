@@ -13,6 +13,7 @@ Türkan Beyza Çifçi, 20261129040
 | Ana sayfa | `/` | `/en/` | web_anasayfa, mobil_anasayfa, mobil_menu |
 | Ürünler | `/urunler/` | `/en/products/` | Stil rehberindeki ürün kartı |
 | Nova Sarkıt | `/urunler/nova-sarkit/` | `/en/products/nova-pendant/` | web_urun_detay, mobil_cihaz_detay |
+| Evin içinde tur | `/ev-turu/` | `/en/house-tour/` | Grafik Animasyon 1 animasyonlu prototipi |
 | Enerji | `/enerji/` | `/en/energy/` | mobil_enerji |
 | Evde kim var? | `/evde-kim-var/` | `/en/whos-home/` | mobil_evdekiler |
 | İletişim | `/iletisim/` | `/en/contact/` | web_iletisim |
@@ -20,6 +21,13 @@ Türkan Beyza Çifçi, 20261129040
 | 404 | `/404.html` | `/en/404/` | web.psd ev_gece durumu |
 
 Adresin sonuna `?grid` eklenince 12 kolonlu ızgara görünür: [örnek](https://beyzz23.github.io/nova-home/?grid)
+
+## Hareketler
+
+- Ana sayfa ilk açıldığında ev kat kat kurulur. Sabah, Akşam ve Gece seçilince ışıklar oda oda değişir, oynat düğmesi günü sırayla gösterir.
+- Evin içinde tur sayfasında kaydırma kamerayı odalar arasında gezdirir. Lambalara, prize ve termostata dokunulabilir.
+- Evde kim var sayfasında saat kaydırıldıkça kişiler ev ile dışarısı arasında yer değiştirir.
+- `prefers-reduced-motion` açıksa animasyonlar kapanır, tur düğmelerle gezilen tek ekrana dönüşür.
 
 ## Kullanılan teknolojiler
 
