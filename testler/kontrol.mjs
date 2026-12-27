@@ -13,7 +13,7 @@ const sunucu = http.createServer((q, r) => {
   let f = join(DIST, yol.startsWith(KOK) ? yol.slice(KOK.length) : '404.html');
   if (yol.endsWith('/')) f = join(f, 'index.html');
   const var_ = existsSync(f) && statSync(f).isFile();
-  r.writeHead(var_ ? 200 : 404, { 'content-type': TIP[extname(var_ ? f : '.html')] ?? 'text/plain' });
+  r.writeHead(var_ ? 200 : 404, { 'content-type': TIP[extname(var_ ? f : '404.html')] ?? 'text/plain' });
   r.end(readFileSync(var_ ? f : join(DIST, '404.html')));
 }).listen(0);
 const ADRES = `http://localhost:${sunucu.address().port}${KOK}`;
@@ -112,7 +112,7 @@ const akislar = {
     const s = await ac('iletisim/');
     await Promise.all([s.waitForNavigation(), s.click('.sag [data-dil]')]); bak('Dil aynı sayfada değişir', s.url().endsWith('/en/contact/'), s.url());
     await Promise.all([s.waitForNavigation(), s.click('.sag [data-dil]')]); bak('Türkçeye geri döner', s.url().endsWith('/iletisim/'));
-    await s.goto(ADRES + 'en/olmayan/'); await s.waitForFunction(() => location.pathname.endsWith('/en/404/'), { timeout: 5000 }).catch(() => 0); bak('İngilizce adreste İngilizce 404', s.url().endsWith('/en/404/'), s.url());
+    await s.goto(ADRES + 'en/olmayan/'); for (let i = 0; i < 40 && !s.url().endsWith('/en/404/'); i++) await new Promise((r) => setTimeout(r, 100)); bak('İngilizce adreste İngilizce 404', s.url().endsWith('/en/404/'), s.url());
     await s.browserContext().close();
   },
   async digerleri() {

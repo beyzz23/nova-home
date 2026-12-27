@@ -29,7 +29,7 @@ const veri = [{ '@type': 'FAQPage', mainEntity: i.sorular.map(([name, text]) => 
           <div class="onay"><label><input type="checkbox" name="onay" id="onay" required aria-describedby="onay-hata" /><i aria-hidden="true"><Ikon ad="check" boy={16} /></i><span><a href={yol('hakkinda', dil, 'gizlilik')}>{f.onay[0]}</a>{f.onay[1]}</span></label><p class="hata" id="onay-hata"></p></div>
           <Dugme type="submit">{f.gonder}</Dugme>
         </form>
-        <div class="tamam" data-tamam tabindex="-1" hidden><span class="ikon"><Ikon ad="check" /></span><h2 class="h3">{f.tamam}</h2><p data-tamam-metin></p><p class="kucuk gri">{f.tamamNot}</p><Dugme tur="ikincil" data-yeni>{f.yeni}</Dugme></div>
+        <div class="tamam" data-tamam tabindex="-1" hidden><div class="tamam-baslik"><span class="ikon"><Ikon ad="check" /></span><h2 class="h3">{f.tamam}</h2></div><p data-tamam-metin></p><p class="kucuk gri">{f.tamamNot}</p><Dugme tur="ikincil" data-yeni>{f.yeni}</Dugme></div>
       </section>
     </div>
     <section class="sorular" id="sorular"><h2 class="satirli">{i.soruBaslik}</h2>
@@ -54,6 +54,7 @@ const veri = [{ '@type': 'FAQPage', mainEntity: i.sorular.map(([name, text]) => 
   .onay input[aria-invalid='true'] + i { border: 2px solid var(--hata); }
   .onay a { text-underline-offset: 3px; position: relative; }
   .hata { font: var(--kucuk); font-weight: 700; color: var(--hata); } .onay .hata:not(:empty) { margin-top: 12px; }
+  .tamam-baslik { display: flex; align-items: center; gap: 16px; }
   .tamam { display: grid; justify-items: start; gap: 14px; } .tamam:focus { outline: none; box-shadow: none; } .tamam .ikon { background: var(--murdum); color: var(--lamba-acik); animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
   @keyframes pop { from { transform: scale(0.4); } }
   .sorular { margin: var(--bolum) 0; scroll-margin-top: 90px; } .sorular > div { margin-top: 12px; }
