@@ -13,7 +13,7 @@ const dil = t.dil as Dil;
 // Mobil tasarımda iç ekranların solunda geri düğmesi vardır.
 const geri: Partial<Record<Sayfa, Sayfa>> = { sarkit: 'urunler', enerji: 'ana', kisiler: 'ana' };
 const geriSayfa = geri[sayfa];
-const aktif = { urunler: sayfa === 'urunler' || sayfa === 'sarkit', nasil: sayfa === 'enerji', destek: sayfa === 'iletisim', hesap: sayfa === 'kisiler' };
+const aktif = { urunler: sayfa === 'urunler' || sayfa === 'sarkit', nasil: sayfa === 'enerji' || sayfa === 'tur', destek: sayfa === 'iletisim', hesap: sayfa === 'kisiler' };
 ---
 <header class:list={['ust-bolum', { kaplama: sayfa === 'sarkit' }]}>
   <div class="kap">
@@ -25,7 +25,7 @@ const aktif = { urunler: sayfa === 'urunler' || sayfa === 'sarkit', nasil: sayfa
       <ul>
         <li><button type="button" class:list={{ aktif: aktif.urunler }} aria-expanded="false" aria-controls="mega-menu" data-mega>{t.menu.urunler}</button></li>
         <li><a href={yol('ana', dil, 'setler')}>{t.menu.setler}</a></li>
-        <li><a href={yol('ana', dil, 'nasil-calisir')} class:list={{ aktif: aktif.nasil }}>{t.menu.nasil}</a></li>
+        <li><a href={yol('tur', dil)} class:list={{ aktif: aktif.nasil }} aria-current={sayfa === 'tur' ? 'page' : undefined}>{t.menu.nasil}</a></li>
         <li><a href={yol('iletisim', dil)} class:list={{ aktif: aktif.destek }} aria-current={aktif.destek ? 'page' : undefined}>{t.menu.destek}</a></li>
       </ul>
     </nav>

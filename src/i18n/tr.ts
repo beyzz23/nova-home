@@ -56,7 +56,7 @@ export const tr = {
         { ad: 'Aydınlatma', sayfa: 'sarkit', bolum: '' }, { ad: 'Priz ve enerji', sayfa: 'urunler', bolum: 'nova-priz' },
         { ad: 'Kapı ve güvenlik', sayfa: 'urunler', bolum: 'nova-kilit' }, { ad: 'Isıtma', sayfa: 'urunler', bolum: 'nova-termostat' }] },
       { ad: 'Destek', linkler: [
-        { ad: 'Evin içinde tur', sayfa: 'tur', bolum: '' }, { ad: 'Kurulum rehberi', sayfa: 'sarkit', bolum: 'kurulum' }, { ad: 'İade ve garanti', sayfa: 'hakkinda', bolum: 'iade' },
+        { ad: 'Kurulum rehberi', sayfa: 'sarkit', bolum: 'kurulum' }, { ad: 'İade ve garanti', sayfa: 'hakkinda', bolum: 'iade' },
         { ad: 'Sık sorulanlar', sayfa: 'iletisim', bolum: 'sorular' }, { ad: 'İletişim', sayfa: 'iletisim', bolum: '' }] },
       { ad: 'Nova Home', linkler: [
         { ad: 'Hakkımızda', sayfa: 'hakkinda', bolum: '' }, { ad: 'Mağazalar', sayfa: 'hakkinda', bolum: 'magazalar' },

@@ -58,7 +58,7 @@ export const en: Metin = {
         { ad: 'Lighting', sayfa: 'sarkit', bolum: '' }, { ad: 'Plugs and energy', sayfa: 'urunler', bolum: 'nova-priz' },
         { ad: 'Doors and security', sayfa: 'urunler', bolum: 'nova-kilit' }, { ad: 'Heating', sayfa: 'urunler', bolum: 'nova-termostat' }] },
       { ad: 'Support', linkler: [
-        { ad: 'House tour', sayfa: 'tur', bolum: '' }, { ad: 'Setup guide', sayfa: 'sarkit', bolum: 'kurulum' }, { ad: 'Returns and warranty', sayfa: 'hakkinda', bolum: 'iade' },
+        { ad: 'Setup guide', sayfa: 'sarkit', bolum: 'kurulum' }, { ad: 'Returns and warranty', sayfa: 'hakkinda', bolum: 'iade' },
         { ad: 'Common questions', sayfa: 'iletisim', bolum: 'sorular' }, { ad: 'Contact', sayfa: 'iletisim', bolum: '' }] },
       { ad: 'Nova Home', linkler: [
         { ad: 'About us', sayfa: 'hakkinda', bolum: '' }, { ad: 'Stores', sayfa: 'hakkinda', bolum: 'magazalar' },
