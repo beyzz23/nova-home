@@ -127,7 +127,7 @@ const akislar = {
     bak('Koyu mod düğmesi seçili', (await s.$eval('.ust-tema', (e) => e.ariaPressed)) === 'true');
     bak('Koyu modda örnek ev uyur', await s.$eval('[data-ev-panel]', (e) => e.dataset.zaman === 'gece'));
     await s.goto(ADRES + 'en/contact/', { waitUntil: 'networkidle0' }); bak('Koyu mod sayfalar arasında korunur', await s.evaluate(() => getComputedStyle(document.body).backgroundColor === 'rgb(29, 17, 24)'));
-    await boyut(s, 390, 844); await s.click('[data-menu-ac]'); await s.click('.menu-tema'); await s.waitForFunction(() => !document.documentElement.dataset.tema, { timeout: 3000 }).catch(() => 0);
+    await boyut(s, 390, 844); await (await s.waitForSelector('[data-menu-ac]', { visible: true })).click(); await (await s.waitForSelector('.menu-tema', { visible: true })).click(); await s.waitForFunction(() => !document.documentElement.dataset.tema, { timeout: 3000 }).catch(() => 0);
     bak('Telefon menüsünden açık moda dönülür', await s.evaluate(() => !document.documentElement.dataset.tema));
     await s.browserContext().close();
   },
