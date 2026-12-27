@@ -8,19 +8,19 @@ const tepe = Math.max(...cubuklar.map((c) => Number(c[1])));
 <ol class:list={['grafik', { degerler }]} style={`--tepe:${enYuksek}px`} aria-label={etiket} data-grafik>
   {cubuklar.map(([ad, deger]) => (
     <li class:list={{ tepe: deger === tepe }}>
-      <span class="deger">{sayi(Number(deger), dil)}</span><i style={`height:${(Number(deger) / tepe) * 100}%`}></i><span class="ad">{ad}</span>
+      <span class="deger">{sayi(Number(deger), dil)}</span><i style={`--oran:${(Number(deger) / tepe).toFixed(3)}`}></i><span class="ad">{ad}</span>
     </li>
   ))}
 </ol>
 <style is:global>
   .grafik { display: flex; justify-content: space-between; gap: 4.5px; font: var(--kucuk); }
-  .grafik li { flex: 1; display: grid; grid-template-rows: calc(var(--tepe) + 26px) auto; justify-items: center; position: relative; color: var(--ikinci-metin); }
-  .grafik i { grid-row: 1; grid-column: 1; align-self: end; width: 100%; max-height: var(--tepe); border-radius: 9px; background: var(--murdum); transform-origin: bottom; transition: height 0.6s var(--yumusak); }
-  .grafik .deger { grid-row: 1; grid-column: 1; align-self: start; }
-  .grafik .ad { grid-row: 2; margin-top: 6px; }
+  .grafik li { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: calc(var(--tepe) + 54px); position: relative; color: var(--ikinci-metin); }
+  .grafik i { flex: none; width: 100%; height: calc(var(--tepe) * var(--oran)); border-radius: 9px; background: var(--murdum); transform-origin: bottom; transition: height 0.6s var(--yumusak); }
+  .grafik .deger { margin-bottom: 4px; }
+  .grafik .ad { margin-top: 6px; }
   .grafik .tepe { color: var(--metin); font-weight: 700; }
   .grafik .tepe i { background: var(--lamba); }
-  .grafik:not(.degerler) li { grid-template-rows: var(--tepe) auto; }
+  .grafik:not(.degerler) li { height: calc(var(--tepe) + 28px); }
   .grafik:not(.degerler) .deger { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   /* Görünür alana girince çubuklar sırayla yükselir */
   .grafik.yuksel i { animation: yuksel 0.7s var(--yumusak) backwards; }

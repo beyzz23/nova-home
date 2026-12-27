@@ -113,7 +113,7 @@ const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', ya
     .dortler { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .kutu { padding: 32px; } .kutu .yazi { padding: 0; }
     .guvenlik :global(.veranda) { height: 380px; }
-    .bant { grid-template-columns: 1.3fr 1fr; } .bant :global(.koltuk) { height: 100%; }
+    .bant { grid-template-columns: 1.3fr 1fr; } .bant :global(.koltuk) { position: relative; height: 100%; } .bant :global(.koltuk img) { position: absolute; inset: 0; }
   }
   @media (min-width: 1024px) {
     .satirli { white-space: pre-line; }
@@ -138,8 +138,8 @@ const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', ya
     .kutu { display: grid; grid-template-columns: 1fr 516fr; grid-template-columns: minmax(0, 556fr) minmax(0, 516fr); align-items: center; padding: 44px 64px; min-height: 476px; }
     .kutu .yazi { align-self: start; padding-top: 40px; }
     .kutu .yazi p { margin: 16px 0 30px; }
-    .kart { margin-top: 0; padding: 32px; }
-    .kart :global(.grafik) { margin-top: 38px; gap: 19px; }
+    .kart { margin-top: 0; padding: 32px; height: 388px; }
+    .kart :global(.grafik) { margin-top: 20px; gap: 19px; }
     .kart :global(.grafik i) { border-radius: 8px; }
     .guvenlik .grid { align-items: center; }
     .guvenlik :global(.veranda) { grid-column: 1 / 7; height: 480px; }

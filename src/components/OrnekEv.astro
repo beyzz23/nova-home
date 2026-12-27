@@ -84,7 +84,7 @@ const buyukHarf = (s: string) => s.charAt(0).toLocaleUpperCase(t.dil) + s.slice(
     .panel { --en: min(640px, 100% - 60px); --en: clamp(480px, 44.5vw, 640px); --ust: 44px; height: 100%; border-radius: var(--kose-hero) 0 0 var(--kose-hero); }
     .cizim, .gok { left: calc(50% - var(--en) / 2 - 14px); }
     .zemin { top: calc(var(--ust) + var(--en) * 0.8); }
-    .etiket { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: var(--kose-dugme); background: #fff; pointer-events: none; }
+    .etiket { position: absolute; display: flex; width: max-content; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: var(--kose-dugme); background: #fff; pointer-events: none; }
     .etiket :global(svg) { color: var(--murdum); }
     .etiket span, .etiket b { display: block; font-size: 14px; line-height: 18px; }
     .etiket b { line-height: 20px; }
