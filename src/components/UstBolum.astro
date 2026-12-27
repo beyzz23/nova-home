@@ -1,0 +1,75 @@
+---
+import Ikon from './Ikon.astro';
+import Logo from './Logo.astro';
+import Dugme from './Dugme.astro';
+import DilSecici from './DilSecici.astro';
+import MegaMenu from './MegaMenu.astro';
+import MobilMenu from './MobilMenu.astro';
+import Bildirim from './Bildirim.astro';
+import { yol, type Metin, type Sayfa, type Dil } from '../i18n';
+interface Props { t: Metin; sayfa: Sayfa }
+const { t, sayfa } = Astro.props;
+const dil = t.dil as Dil;
+// Mobil tasarımda iç ekranların solunda geri düğmesi vardır.
+const geri: Partial<Record<Sayfa, Sayfa>> = { sarkit: 'urunler', enerji: 'ana', kisiler: 'ana' };
+const geriSayfa = geri[sayfa];
+const aktif = { urunler: sayfa === 'urunler' || sayfa === 'sarkit', nasil: sayfa === 'enerji', destek: sayfa === 'iletisim', hesap: sayfa === 'kisiler' };
+---
+<header class:list={['ust-bolum', { kaplama: sayfa === 'sarkit' }]}>
+  <div class="kap">
+    {geriSayfa
+      ? <a class="ikon-dugme mobil-ekran" href={yol(geriSayfa, dil)} aria-label={t.menu.geri} data-geri><Ikon ad="arrow-left" /></a>
+      : <button type="button" class="ikon-dugme mobil-ekran" data-menu-ac aria-haspopup="dialog" aria-label={t.menu.ac}><Ikon ad="menu" /></button>}
+    <a class:list={['logo-link', { 'genis-ekran': geriSayfa }]} href={yol('ana', dil)} aria-label={t.menu.logo}><Logo /></a>
+    <nav class="genis-ekran" aria-label={t.menu.ana}>
+      <ul>
+        <li><button type="button" class:list={{ aktif: aktif.urunler }} aria-expanded="false" aria-controls="mega-menu" data-mega>{t.menu.urunler}</button></li>
+        <li><a href={yol('ana', dil, 'setler')}>{t.menu.setler}</a></li>
+        <li><a href={yol('ana', dil, 'nasil-calisir')} class:list={{ aktif: aktif.nasil }}>{t.menu.nasil}</a></li>
+        <li><a href={yol('iletisim', dil)} class:list={{ aktif: aktif.destek }} aria-current={aktif.destek ? 'page' : undefined}>{t.menu.destek}</a></li>
+      </ul>
+    </nav>
+    <div class="sag">
+      <DilSecici t={t} sayfa={sayfa} class="ust-dil" />
+      <a class="duz-ikon genis-ekran" href={yol('kisiler', dil)} aria-label={t.menu.hesap} aria-current={aktif.hesap ? 'page' : undefined}><Ikon ad="user" /></a>
+      <button type="button" class:list={['duz-ikon', { 'genis-ekran': sayfa === 'ana' || geriSayfa === 'ana' }]} data-sepet-ac aria-haspopup="dialog" aria-label={t.menu.sepet}><Ikon ad="shopping-bag" /><span class="sepet-sayi" data-sepet-sayi hidden></span></button>
+      {sayfa === 'ana' && <Bildirim t={t} />}
+      {geriSayfa && <button type="button" class="ikon-dugme mobil-ekran" data-menu-ac aria-haspopup="dialog" aria-label={t.menu.ac}><Ikon ad="menu" /></button>}
+      <Dugme tur="ikincil" class="yazin genis-ekran" href={yol('iletisim', dil)}>{t.menu.yazin}</Dugme>
+    </div>
+  </div>
+  <MegaMenu t={t} />
+</header>
+<MobilMenu t={t} sayfa={sayfa} />
+<style>
+  .ust-bolum { position: sticky; top: 0; z-index: 20; background: #fff; view-transition-name: ust-bolum; }
+  .kap { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
+  .logo-link { padding-block: 6px; margin-inline: 8px auto; }
+  .sag { display: flex; align-items: center; gap: 8px; }
+  .duz-ikon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; position: relative; border-radius: var(--kose-dugme); background: var(--pudra); color: var(--murdum); }
+  .sepet-sayi { position: absolute; right: -2px; top: -2px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--lamba); color: var(--metin); font: 700 13px/20px var(--govde); text-align: center; }
+  @media (max-width: 379.98px) { .logo-link { width: 32px; overflow: hidden; } }
+  @media (max-width: 1023.98px) {
+    /* Ürün detayında başlık çubuğu fotoğrafın üstünde durur (mobil-ekran3) */
+    .kaplama { position: absolute; inset: 0 0 auto; background: none; }
+    .kaplama :global(.ikon-dugme), .kaplama .duz-ikon, .kaplama :global(.ust-dil) { background: #fff; }
+  }
+  @media (min-width: 1024px) {
+    .kap { min-height: 88px; }
+    .logo-link { margin-inline: 0; }
+    nav { margin-left: 44px; margin-right: auto; }
+    nav ul { display: flex; gap: 32px; }
+    nav a, nav button { display: block; position: relative; padding-block: 8px; font: var(--p); text-decoration: none; }
+    nav .aktif { font-weight: 700; }
+    nav :is(a, button)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -20px; height: 4px; border-radius: 2px; background: var(--lamba); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--yumusak); }
+    nav :is(a, button):hover::after, nav [aria-expanded='true']::after { transform: none; }
+    .sag { gap: 2px; }
+    .duz-ikon { background: none; color: var(--metin); }
+    .duz-ikon:hover, .duz-ikon[aria-current] { background: var(--pudra); }
+    .sag :global(.yazin) { min-width: 140px; min-height: 48px; margin-left: 12px; }
+  }
+</style>
+<script>
+  import '../scripts/menu';
+  import '../scripts/dil';
+</script>

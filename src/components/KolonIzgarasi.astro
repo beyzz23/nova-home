@@ -1,0 +1,13 @@
+---
+/* Adrese ?grid eklenince 12 kolonlu ızgarayı gösterir (web.psd "grid_12_kolon" grubu). */
+---
+<div class="izgara" data-izgara hidden aria-hidden="true"><div class="kap grid">{Array.from({ length: 12 }, () => <i />)}</div></div>
+<style>
+  .izgara { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+  .kap { height: 100%; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  i { background: rgb(243 166 91 / 0.22); }
+  @media (max-width: 1023.98px) { .kap { grid-template-columns: repeat(4, minmax(0, 1fr)); } i:nth-child(n + 5) { display: none; } }
+</style>
+<script>
+  if (new URLSearchParams(location.search).has('grid')) document.querySelector<HTMLElement>('[data-izgara]')!.hidden = false;
+</script>

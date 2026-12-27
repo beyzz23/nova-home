@@ -1,0 +1,42 @@
+---
+import Logo from './Logo.astro';
+import DilSecici from './DilSecici.astro';
+import { yol, type Metin, type Sayfa, type Dil } from '../i18n';
+const { t, sayfa } = Astro.props as { t: Metin; sayfa: Sayfa };
+const dil = t.dil as Dil;
+---
+<footer>
+  <div class="kap">
+    <div class="grid ust">
+      <div class="marka"><Logo acik /><p class="satirli">{t.altlik.metin}</p></div>
+      {t.altlik.gruplar.map((g) => (
+        <nav aria-label={g.ad}><h2>{g.ad}</h2><ul>{g.linkler.map((l) => <li><a href={yol(l.sayfa as Sayfa, dil, l.bolum)}>{l.ad}</a></li>)}</ul></nav>
+      ))}
+    </div>
+    <div class="alt"><p class="kucuk">{t.altlik.telif}</p><p class="kucuk diller"><span aria-current="true">{t.dilAdi}</span><DilSecici t={t} sayfa={sayfa} tur="uzun" /></p></div>
+  </div>
+</footer>
+<style>
+  footer { background: var(--metin); color: var(--altlik-metin); padding: 48px 0 24px; }
+  .marka p { margin-top: 20px; }
+  .ust { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  .marka { grid-column: 1 / -1; }
+  h2 { font: 700 17px/28px var(--govde); letter-spacing: 0; color: #fff; margin-bottom: 4px; }
+  li a { display: block; padding-block: 10px; text-decoration: none; }
+  li a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  :global(footer) :focus-visible { outline-color: var(--lamba); box-shadow: none; }
+  .alt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--altlik-cizgi); }
+  .diller { display: flex; align-items: center; gap: 16px; }
+  .diller span[aria-current] { color: #fff; }
+  @media (min-width: 640px) { .ust { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) {
+    footer { padding: 64px 0 29px; }
+    .satirli { white-space: pre-line; }
+    /* Tasarımda marka 5, link grupları kalan 7 kolonu paylaşır */
+    .ust { grid-template-columns: 486fr 214fr 214fr 214fr; }
+    .marka { grid-column: auto; }
+    h2 { margin-bottom: 10px; }
+    li a { padding-block: 0; line-height: 34px; }
+    .alt { margin-top: 44px; padding-top: 11px; }
+  }
+</style>

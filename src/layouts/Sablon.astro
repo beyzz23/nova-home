@@ -1,0 +1,78 @@
+---
+import '../styles/degiskenler.css';
+import '../styles/temel.css';
+import baslikFont from '../assets/fonts/BricolageGrotesque-Bold.woff2?url';
+import govdeFont from '../assets/fonts/InstrumentSans-Regular.woff2?url';
+import UstBolum from '../components/UstBolum.astro';
+import AltBolum from '../components/AltBolum.astro';
+import Sepet from '../components/Sepet.astro';
+import KolonIzgarasi from '../components/KolonIzgarasi.astro';
+import { yol, dosya, tamAdres, type Metin, type Sayfa } from '../i18n';
+
+interface Props { t: Metin; sayfa: Sayfa; veri?: object[] }
+const { t, sayfa, veri = [] } = Astro.props;
+const seo = t.seo[sayfa];
+const adres = { tr: tamAdres(yol(sayfa, 'tr')), en: tamAdres(yol(sayfa, 'en')) };
+const kanonik = adres[t.dil as 'tr' | 'en'];
+const gorsel = tamAdres(dosya(`paylasim-${t.dil}.jpg`));
+const anaAdres = tamAdres(yol('ana', t.dil as 'tr' | 'en'));
+
+const grafik = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': anaAdres + '#kurum', name: 'Nova Home', url: anaAdres, logo: tamAdres(dosya('simge.svg')), description: t.hakkinda.giris },
+    { '@type': 'WebSite', '@id': anaAdres + '#site', name: 'Nova Home', url: anaAdres, inLanguage: t.dil, publisher: { '@id': anaAdres + '#kurum' } },
+    { '@type': sayfa === 'iletisim' ? 'ContactPage' : sayfa === 'hakkinda' ? 'AboutPage' : 'WebPage', '@id': kanonik, url: kanonik, name: seo.baslik, description: seo.aciklama, inLanguage: t.dil, isPartOf: { '@id': anaAdres + '#site' }, primaryImageOfPage: gorsel },
+    ...veri,
+  ],
+};
+// Tarayıcıdaki kodun ihtiyaç duyduğu metinler
+const { dil, ev, sarkit, enerji, kisiler, iletisim, sepet, urun, set, hakkinda, yok } = t;
+const istemci = { dil, ev, sepet, urun, set,
+  sarkit: sayfa === 'sarkit' ? sarkit : undefined, enerji: sayfa === 'enerji' ? enerji : undefined, kisiler: sayfa === 'kisiler' ? kisiler : undefined,
+  iletisim: sayfa === 'iletisim' ? { form: iletisim.form } : undefined, hakkinda: sayfa === 'hakkinda' ? { silindi: hakkinda.silindi } : undefined, yok: sayfa === 'yok' ? yok : undefined };
+const guvenli = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang={t.dil}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.baslik}</title>
+    <meta name="description" content={seo.aciklama} />
+    {sayfa === 'yok' ? <meta name="robots" content="noindex" /> : <>
+      <link rel="canonical" href={kanonik} />
+      <link rel="alternate" hreflang="tr" href={adres.tr} />
+      <link rel="alternate" hreflang="en" href={adres.en} />
+      <link rel="alternate" hreflang="x-default" href={adres.tr} />
+    </>}
+    <meta name="theme-color" content="#5a2a3e" />
+    <link rel="icon" href={dosya('simge.svg')} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nova Home" />
+    <meta property="og:title" content={seo.baslik} />
+    <meta property="og:description" content={seo.aciklama} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:locale" content={t.dil === 'tr' ? 'tr_TR' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={t.dil === 'tr' ? 'en_GB' : 'tr_TR'} />
+    <meta property="og:image" content={gorsel} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.paylasimAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={baslikFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={govdeFont} as="font" type="font/woff2" crossorigin />
+    <slot name="bas" />
+    {sayfa !== 'yok' && <script is:inline type="application/ld+json" set:html={guvenli(grafik)} />}
+  </head>
+  <body>
+    <a class="atla" href="#icerik">{t.icerigeGec}</a>
+    <UstBolum t={t} sayfa={sayfa} />
+    <main id="icerik" tabindex="-1"><slot /></main>
+    <AltBolum t={t} sayfa={sayfa} />
+    <Sepet t={t} />
+    <script is:inline type="application/json" id="metinler" set:html={guvenli(istemci)} />
+    <KolonIzgarasi />
+  </body>
+</html>
+<style>main:focus { outline: none; box-shadow: none; }</style>
