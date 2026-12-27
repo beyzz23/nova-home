@@ -1,0 +1,4 @@
+---
+import { hale } from '../veri/odalar';
+---
+<defs>{Object.entries(hale).map(([ad, [x, y, r]]) => <radialGradient id={`hale-${ad}`} gradientUnits="userSpaceOnUse" cx={x} cy={y} r={r}><stop offset="0" stop-color="#fff3dc" /><stop offset="1" stop-color="#fff3dc" stop-opacity="0" /></radialGradient>)}</defs>

@@ -75,6 +75,7 @@ export const en: Metin = {
     salonDurum: { acik: '{n}° · light on', kapali: '{n}° · light off' },
     giris: 'Front door', kilitli: 'Locked', acik: 'Unlocked',
     senaryolar: 'Scenes', senaryo: { sabah: 'Morning', aksam: 'Evening', gece: 'Night' },
+    gunOynat: 'Play the day', gunDurdur: 'Pause',
     cihazlar: 'Devices',
     cihaz: {
       sarkit: { ad: 'Nova Pendant', acik: 'Living room, {n}%', kapali: 'Living room, off', sayfa: 'sarkit', bolum: '' },

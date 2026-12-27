@@ -30,12 +30,28 @@ export const odaDegistir = (oda: Oda, acik = !durum.odalar.includes(oda)) => {
 const panel = sec('[data-ev-panel]');
 if (panel) {
   hepsi('[data-oda-dugme]', panel).forEach((d) => d.addEventListener('click', () => odaDegistir(d.dataset.odaDugme as Oda)));
-  hepsi('[data-senaryo]').forEach((d) => d.addEventListener('click', () => {
-    const ad = d.dataset.senaryo as Senaryo;
+  let sirali = 0;
+  const senaryoSec = (ad: Senaryo) => {
+    panel.dataset.sirali = '';
+    clearTimeout(sirali);
+    sirali = window.setTimeout(() => delete panel.dataset.sirali, 1200);
     Object.assign(durum, { senaryo: ad, odalar: [...senaryolar[ad].odalar], isi: senaryolar[ad].isi });
     if (ad === 'gece') durum.cihaz = { ...durum.cihaz, kilit: true, priz: false };
     kaydet();
-  }));
+  };
+
+  // Günü oynat: sabah, akşam ve gece art arda gelir
+  const oynat = sec('[data-gun-oynat]');
+  let sayac = 0;
+  const dur = () => { clearTimeout(sayac); sayac = 0; if (oynat) { delete oynat.dataset.caliyor; oynat.setAttribute('aria-label', oynat.dataset.oynat!); } };
+  const sirayla = ([ad, ...kalan]: Senaryo[]) => { senaryoSec(ad); if (kalan.length) sayac = window.setTimeout(() => sirayla(kalan), 2400); else dur(); };
+  oynat?.addEventListener('click', () => {
+    if (sayac) return dur();
+    oynat.dataset.caliyor = '';
+    oynat.setAttribute('aria-label', oynat.dataset.durdur!);
+    sirayla(['sabah', 'aksam', 'gece']);
+  });
+  hepsi('[data-senaryo]').forEach((d) => d.addEventListener('click', () => { dur(); senaryoSec(d.dataset.senaryo as Senaryo); }));
   hepsi('[data-cihaz]').forEach((d) => d.addEventListener('click', () => {
     const ad = d.dataset.cihaz as Cihaz;
     if (ad === 'sarkit') return odaDegistir('salon');

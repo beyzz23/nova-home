@@ -13,6 +13,10 @@ const buyukHarf = (s: string) => s.charAt(0).toLocaleUpperCase(t.dil) + s.slice(
 <div class="ornek-ev">
   <p class="selam mobil-ekran" data-selam>{t.ev.selam.aksam}</p>
   <div class="panel" id="odalar" data-ev-panel data-zaman="aksam">
+    <script is:inline>
+      // Boyamadan önce çalışmalı: evin kurulması oturumda yalnızca bir kez oynar
+      try { if (!sessionStorage.getItem('nova-kuruldu')) { document.currentScript.parentElement.classList.add('kurul'); sessionStorage.setItem('nova-kuruldu', '1'); } } catch { /* kayıt kapalı */ }
+    </script>
     <div class="gok" aria-hidden="true">
       <svg viewBox="0 0 640 200"><circle class="gunes" cx="70" cy="70" r="36" /><path class="ay" d="M130 50a36 36 0 1 0 34 50 30 30 0 0 1-34-50Z" /><g class="yildiz"><circle cx="30" cy="120" r="2.5" /><circle cx="150" cy="60" r="2.5" /><circle cx="540" cy="60" r="2.5" /><circle cx="620" cy="170" r="2.5" /><circle cx="600" cy="20" r="2.5" /></g></svg>
     </div>
@@ -26,7 +30,7 @@ const buyukHarf = (s: string) => s.charAt(0).toLocaleUpperCase(t.dil) + s.slice(
   </div>
   <section class="senaryolar" aria-labelledby="senaryo-baslik">
     <h2 class="h3" id="senaryo-baslik">{t.ev.senaryolar}</h2>
-    <div class="uclu">{senaryolar.map(([ad, ikon]) => <button type="button" data-senaryo={ad} aria-pressed={ad === 'aksam' ? 'true' : 'false'}><Ikon ad={ikon} />{t.ev.senaryo[ad]}</button>)}</div>
+    <div class="uclu">{senaryolar.map(([ad, ikon]) => <button type="button" data-senaryo={ad} aria-pressed={ad === 'aksam' ? 'true' : 'false'}><Ikon ad={ikon} />{t.ev.senaryo[ad]}</button>)}<button type="button" class="oynat genis-ekran" data-gun-oynat data-oynat={t.ev.gunOynat} data-durdur={t.ev.gunDurdur} aria-label={t.ev.gunOynat}><Ikon ad="play" /><Ikon ad="pause" /></button></div>
   </section>
   <section class="cihazlar mobil-ekran" id="cihazlar" aria-labelledby="cihaz-baslik">
     <h2 class="h3" id="cihaz-baslik">{t.ev.cihazlar}</h2>
@@ -62,6 +66,8 @@ const buyukHarf = (s: string) => s.charAt(0).toLocaleUpperCase(t.dil) + s.slice(
   .uclu button { min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; background: var(--acik-pudra); color: var(--metin); font: var(--dugme); transition: background 0.25s; }
   .uclu button:hover { background: var(--pudra); }
   .uclu button[aria-pressed='true'] { background: var(--lamba); }
+  .oynat :global(svg + svg), .oynat[data-caliyor] :global(svg) { display: none; }
+  .oynat[data-caliyor] :global(svg + svg) { display: block; }
   .cihazlar { scroll-margin-top: 70px; }
   .cihazlar ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
   .cihaz { position: relative; min-height: 104px; padding: 12.5px 12.5px 8px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); transition: background 0.25s, border-color 0.25s; }
@@ -93,8 +99,12 @@ const buyukHarf = (s: string) => s.charAt(0).toLocaleUpperCase(t.dil) + s.slice(
     /* Sabah, akşam ve gece durumları (ev_sabah, ev_gece) zemin şeridindeki düğmelerle değişir */
     .senaryolar { position: absolute; left: 0; right: 0; bottom: 18px; display: grid; justify-items: center; pointer-events: none; }
     .senaryolar h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    .uclu { gap: 4px; pointer-events: auto; }
+    .uclu { grid-template-columns: repeat(3, 1fr) 48px; gap: 4px; pointer-events: auto; }
+    .kurul .etiket { animation: etiket-gel 0.45s 1.45s var(--yumusak) backwards; }
+    .kurul .etiket.kapi { animation-delay: 1.6s; }
+    @keyframes etiket-gel { from { opacity: 0; transform: translateY(16px) scale(0.9); } }
     .uclu button { min-height: 48px; padding: 0 18px; background: none; color: var(--murdum-ustu); font-weight: 400; }
+    .uclu .oynat { padding: 0; }
     .uclu button:hover { background: var(--murdum); }
     .uclu button[aria-pressed='true'] { background: var(--murdum); color: var(--lamba-acik); font-weight: 700; }
     .uclu button:focus-visible { outline-color: var(--lamba); box-shadow: none; }

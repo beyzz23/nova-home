@@ -73,6 +73,7 @@ export const tr = {
     salonDurum: { acik: '{n}° · ışık açık', kapali: '{n}° · ışık kapalı' },
     giris: 'Giriş kapısı', kilitli: 'Kilitli', acik: 'Açık',
     senaryolar: 'Senaryolar', senaryo: { sabah: 'Sabah', aksam: 'Akşam', gece: 'Gece' },
+    gunOynat: 'Günü oynatın', gunDurdur: 'Durdurun',
     cihazlar: 'Cihazlar',
     cihaz: {
       sarkit: { ad: 'Nova Sarkıt', acik: 'Salon, %{n}', kapali: 'Salon, kapalı', sayfa: 'sarkit', bolum: '' },
