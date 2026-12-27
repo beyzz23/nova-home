@@ -1,0 +1,69 @@
+# Nova Home
+
+Işık, ısı, priz ve kapı kilidini tek uygulamada toplayan kurgusal bir akıllı ev markasının web sitesi. Grafik Animasyon 1 dersinde Photoshop ile hazırlanan `web.psd` ve `mobil.psd` tasarımları, çalışan, responsive, Türkçe ve İngilizce bir siteye dönüştürüldü.
+
+**Canlı site:** https://beyzz23.github.io/nova-home/
+
+Türkan Beyza Çifci, 20261129040
+
+## Sayfalar
+
+| Sayfa | Türkçe | İngilizce | Tasarım kaynağı |
+| --- | --- | --- | --- |
+| Ana sayfa | `/` | `/en/` | web_anasayfa, mobil_anasayfa, mobil_menu |
+| Ürünler | `/urunler/` | `/en/products/` | Stil rehberindeki ürün kartı |
+| Nova Sarkıt | `/urunler/nova-sarkit/` | `/en/products/nova-pendant/` | web_urun_detay, mobil_cihaz_detay |
+| Enerji | `/enerji/` | `/en/energy/` | mobil_enerji |
+| Evde kim var? | `/evde-kim-var/` | `/en/whos-home/` | mobil_evdekiler |
+| İletişim | `/iletisim/` | `/en/contact/` | web_iletisim |
+| Hakkında | `/hakkinda/` | `/en/about/` | Stil rehberi |
+| 404 | `/404.html` | `/en/404/` | web.psd ev_gece durumu |
+
+Adresin sonuna `?grid` eklenince 12 kolonlu ızgara görünür: [örnek](https://beyzz23.github.io/nova-home/?grid)
+
+## Kullanılan teknolojiler
+
+- [Astro](https://astro.build) 7, statik HTML üretir
+- TypeScript, arayüz kütüphanesi kullanmadan
+- CSS değişkenleri, Grid ve View Transitions
+- Lucide ikonları, Bricolage Grotesque ve Instrument Sans fontları
+- Puppeteer ve axe-core ile otomatik kontrol
+- GitHub Actions ve GitHub Pages ile yayın
+
+## Kurulum
+
+Node.js 22 veya üstü gerekir.
+
+```bash
+git clone https://github.com/beyzz23/nova-home.git
+cd nova-home
+npm install
+npm run dev       # http://localhost:4321
+```
+
+```bash
+npm run build     # dist/ klasörüne derler
+npm test          # taşma, dokunma alanı, erişilebilirlik, link ve akış kontrolleri
+```
+
+Testler Google Chrome kullanır. Farklı bir konumdaysa `CHROME_PATH` ile yolu verin.
+
+## Klasör yapısı
+
+```
+src/
+  styles/degiskenler.css   Stil rehberi: renk, yazı, boşluk, köşe değerleri
+  components/              Bir kez yazılıp tekrar kullanılan parçalar
+  views/                   Sayfaların içeriği
+  layouts/Sablon.astro     head, SEO etiketleri, üst ve alt bölüm
+  i18n/                    Türkçe ve İngilizce metinler, sayfa adresleri
+  scripts/                 Etkileşimler
+  pages/                   Adres üretimi, sitemap, robots, llms.txt
+testler/kontrol.mjs        Otomatik kontroller
+```
+
+## Kaynaklar
+
+Fotoğraflar Open Images veri setinden, CC BY 2.0 lisansıyla alındı. Yazar ve bağlantı listesi sitenin [Hakkında](https://beyzz23.github.io/nova-home/hakkinda/#kaynaklar) sayfasında ve `src/veri/fotograflar.json` dosyasındadır. Fontlar SIL Open Font License 1.1, ikonlar ISC lisanslıdır.
+
+Kod, Claude (Anthropic) yardımıyla yazıldı. Tasarım kontrollerinde impeccable ve frontend-design skill'leri kullanıldı.
