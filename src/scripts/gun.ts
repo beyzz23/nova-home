@@ -49,3 +49,13 @@ oynat.addEventListener('click', () => {
 });
 cubuk.addEventListener('input', () => { dur(); goster(Number(cubuk.value)); });
 goster(Number(cubuk.value));
+
+// Ana sayfada bölüm ekrana girince gün bir kez kendiliğinden oynar; oynat düğmesi durdurur
+if ('kendiliginden' in kok.dataset && !azHareket.matches) {
+  const goz = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    goz.disconnect();
+    if (!kare && Number(cubuk.value) === Number(cubuk.max)) oynat.click();
+  }, { threshold: 0.6 });
+  goz.observe(kok);
+}

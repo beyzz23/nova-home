@@ -55,7 +55,7 @@ const dista = k.liste.filter((x) => x.donus === null);
   .cizgi { position: relative; grid-column: 1 / -1; height: 8px; margin-top: 14px; border-radius: 4px; background: var(--pasif); overflow: hidden; } .evde .cizgi { background: var(--yuzey); }
   .cizgi i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--r); animation: uza 0.8s var(--yumusak) backwards; transform-origin: left; } @keyframes uza { from { transform: scaleX(0); } }
   .bos { display: flex; align-items: center; gap: 14px; min-height: 74px; padding: 12px 16px; border-radius: 18px; background: var(--acik-pudra); } .bos :global(svg) { color: var(--vurgu); flex: none; } .bos b, .bos span { display: block; } .bos b { line-height: 24px; } .bos span { color: var(--kucuk-metin); }
-  .kisi-pencere { margin: auto; width: min(420px, 100% - 32px); padding: 24px; border-radius: var(--kose-panel); } .kisi-pencere[open] { animation: gel 0.3s var(--yumusak); } @keyframes gel { from { opacity: 0; transform: translateY(16px); } }
+  .kisi-pencere { margin: auto; width: min(420px, 100% - 32px); padding: 24px; border-radius: var(--kose-panel); } .kisi-pencere[open] { animation: kisi-gel 0.3s var(--yumusak); } @keyframes kisi-gel { from { opacity: 0; transform: translateY(16px); } }
   .kisi-pencere form { display: grid; gap: 18px; justify-items: start; } .kisi-pencere form > :global(.alan), .ust { width: 100%; } .ust { display: flex; justify-content: space-between; align-items: center; }
   @media (min-width: 1024px) {
     .govde { padding-top: 32px; } h1 { font: var(--h1-ic); } .baslik { justify-content: flex-start; gap: 24px; } .grid { margin-top: 36px; align-items: start; }

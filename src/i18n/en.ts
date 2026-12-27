@@ -119,6 +119,7 @@ export const en: Metin = {
       ],
     },
     urunler: { baslik: 'Start with one device', tumu: 'All products' },
+    evde: { metin: 'Your home knows who left and who is back. When the last person leaves, it turns the heating down.', link: 'Edit people' },
     kiraci: { baslik: 'Renting? No problem.', metin: 'None of our products need wiring or building work.\nTake them down when you move and set them up again in ten minutes.', link: 'See the renter set', alt: 'Two-seat fabric sofa in sunlight on a wooden floor' },
   },
 

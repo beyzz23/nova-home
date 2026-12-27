@@ -3,15 +3,16 @@
 import Avatar from './Avatar.astro';
 import Ikon from './Ikon.astro';
 import type { Metin } from '../i18n';
-interface Props { t: Metin; simdi: number }
-const { t, simdi } = Astro.props;
+interface Props { t: Metin; simdi: number; altBaslik?: boolean; kendiliginden?: boolean }
+const { t, simdi, altBaslik, kendiliginden } = Astro.props;
+const Baslik = altBaslik ? 'h3' : 'h2', YerBaslik = altBaslik ? 'h4' : 'h3';
 const k = t.kisiler, g = k.gun;
 ---
-<section class="gun-akisi" aria-labelledby="gun-baslik" data-gun>
-  <div class="ust"><div><h2 class="h3" id="gun-baslik">{g.baslik}</h2><p class="gri">{g.metin}</p></div><p class="saat" data-gun-saat>18.42</p></div>
+<section class="gun-akisi" aria-labelledby="gun-baslik" data-gun data-kendiliginden={kendiliginden ? '' : undefined}>
+  <div class="ust"><div><Baslik class="h3" id="gun-baslik">{g.baslik}</Baslik><p class="gri">{g.metin}</p></div><p class="saat" data-gun-saat>18.42</p></div>
   <div class="yerler">
-    <div class="yer ev"><h3>{g.ic}</h3><ul data-yer="ic">{k.liste.filter((x) => x.donus !== null).map((x) => <li data-kisi={x.id}><Avatar kisi={x.id} boy={64} /><span data-adli>{x.ad}</span></li>)}</ul></div>
-    <div class="yer"><h3>{g.dis}</h3><ul data-yer="dis">{k.liste.filter((x) => x.donus === null).map((x) => <li data-kisi={x.id}><Avatar kisi={x.id} boy={64} /><span data-adli>{x.ad}</span></li>)}</ul></div>
+    <div class="yer ev"><YerBaslik class="yer-ad">{g.ic}</YerBaslik><ul data-yer="ic">{k.liste.filter((x) => x.donus !== null).map((x) => <li data-kisi={x.id}><Avatar kisi={x.id} boy={64} /><span data-adli>{x.ad}</span></li>)}</ul></div>
+    <div class="yer"><YerBaslik class="yer-ad">{g.dis}</YerBaslik><ul data-yer="dis">{k.liste.filter((x) => x.donus === null).map((x) => <li data-kisi={x.id}><Avatar kisi={x.id} boy={64} /><span data-adli>{x.ad}</span></li>)}</ul></div>
   </div>
   <div class="kumanda">
     <button type="button" class="ikon-dugme" data-gun-oynat aria-label={g.oynat}><Ikon ad="play" /><Ikon ad="pause" /></button>
@@ -28,7 +29,7 @@ const k = t.kisiler, g = k.gun;
   .yer { min-height: 236px; padding: 14px; border-radius: var(--kose-kart); background: var(--yuzey); transition: background 0.5s; }
   .ev { background: var(--parlak-zemin); }
   .gun-akisi[data-bos] .ev { background: var(--pasif); }
-  .yer h3 { font: 700 16px/24px var(--govde); }
+  .yer-ad { font: 700 16px/24px var(--govde); }
   .yer ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .yer li { width: 64px; text-align: center; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
   .kumanda { display: flex; align-items: center; gap: 14px; margin-top: 14px; }

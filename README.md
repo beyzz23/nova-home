@@ -29,6 +29,7 @@ Adresin sonuna `?grid` eklenince 12 kolonlu ızgara görünür: [örnek](https:/
 - Evde kim var sayfasında saat kaydırıldıkça kişiler ev ile dışarısı arasında yer değiştirir.
 - Ana görselde gökyüzü, ev ve etiketler fareyle farklı hızda kayar. Gece seçilince kar yağar.
 - Kaydırdıkça fotoğraflar karanlıktan çıkıp aydınlanır, set kartları fareye doğru eğilir. 404 sayfasında fare el feneri olur.
+- Ana sayfanın sonundaki Evde kim var bölümü ekrana girince günü bir kez oynatır. Bu bölüm PSD'de yoktur, tasarımdaki bölümlerin yeri değişmesin diye en sona eklendi.
 - `prefers-reduced-motion` açıksa animasyonlar kapanır, tur düğmelerle gezilen tek ekrana dönüşür.
 
 ## Kişiselleştirme

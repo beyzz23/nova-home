@@ -127,7 +127,7 @@ const akislar = {
     bak('Koyu mod düğmesi seçili', (await s.$eval('.ust-tema', (e) => e.ariaPressed)) === 'true');
     bak('Koyu modda örnek ev uyur', await s.$eval('[data-ev-panel]', (e) => e.dataset.zaman === 'gece'));
     await s.goto(ADRES + 'en/contact/', { waitUntil: 'networkidle0' }); bak('Koyu mod sayfalar arasında korunur', await s.evaluate(() => getComputedStyle(document.body).backgroundColor === 'rgb(29, 17, 24)'));
-    await boyut(s, 390, 844); await (await s.waitForSelector('[data-menu-ac]', { visible: true })).click(); await (await s.waitForSelector('.menu-tema', { visible: true })).click(); await s.waitForFunction(() => !document.documentElement.dataset.tema, { timeout: 3000 }).catch(() => 0);
+    await boyut(s, 390, 844); await (await s.waitForSelector('[data-menu-ac]', { visible: true })).click(); await s.$eval('#mobil-menu', (m) => Promise.all(m.getAnimations().map((x) => x.finished))); await s.click('.menu-tema'); await s.waitForFunction(() => !document.documentElement.dataset.tema, { timeout: 3000 }).catch(() => 0);
     bak('Telefon menüsünden açık moda dönülür', await s.evaluate(() => !document.documentElement.dataset.tema));
     await s.browserContext().close();
   },
@@ -135,6 +135,8 @@ const akislar = {
     const s = await ac('');
     await s.click('[data-gun-oynat]'); bak('Günü oynat sabahla başlar', await s.$eval('[data-ev-panel]', (e) => e.dataset.zaman === 'sabah'));
     await s.waitForSelector('[data-zaman=gece]', { timeout: 8000 }).catch(() => 0); bak('Gün geceyle biter', await s.$eval('[data-ev-panel]', (e) => e.dataset.zaman === 'gece'));
+    await s.$eval('#evde', (e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    await s.waitForSelector('#evde [data-caliyor]', { timeout: 3000 }).catch(() => 0); bak('Ana sayfada evde kim var kendiliğinden oynar', !!(await s.$('#evde [data-caliyor]')));
     await s.goto(ADRES + 'evde-kim-var/', { waitUntil: 'networkidle0' });
     await s.focus('[data-gun-cubuk]'); await s.keyboard.press('Home'); bak('06.00: herkes evde', (await s.$$('[data-yer=ic] li')).length === 3);
     await s.$eval('[data-gun-cubuk]', (e) => { e.value = 12; e.dispatchEvent(new Event('input')); }); bak('12.00: ev boş', (await s.$$('[data-yer=dis] li')).length === 3);

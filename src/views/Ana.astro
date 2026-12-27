@@ -6,6 +6,7 @@ import Foto from '../components/Foto.astro';
 import Ikon from '../components/Ikon.astro';
 import EnerjiGrafik from '../components/EnerjiGrafik.astro';
 import SetKarti from '../components/SetKarti.astro';
+import GunAkisi from '../components/GunAkisi.astro';
 import UrunKarti from '../components/UrunKarti.astro';
 import { yol, doldur, type Metin, type Dil } from '../i18n';
 import { setler, type UrunId } from '../veri/urunler';
@@ -66,6 +67,13 @@ const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', ya
     <div class="yazi"><h2>{a.kiraci.baslik}</h2><p class="satirli">{a.kiraci.metin}</p><button type="button" data-pencere="set-kiraci" aria-haspopup="dialog">{a.kiraci.link}</button></div>
     <Foto ad="koltuk" alt={a.kiraci.alt} sizes="(min-width: 1024px) 486px, calc(100vw - 48px)" konum="60% 40%" class="koltuk" />
   </div></div></section>
+
+  {/* PSD'de yoktur. Tasarımdaki bölümlerin yeri değişmesin diye en sonda durur. */}
+  <section class="evde" id="evde"><div class="kap">
+    <div class="baslik-satiri"><h2>{t.kisiler.baslik}</h2><a class="tumu" href={yol('kisiler', dil)}>{a.evde.link}<Ikon ad="chevron-right" /></a></div>
+    <p class="gri">{a.evde.metin}</p>
+    <GunAkisi t={t} simdi={18.7} altBaslik kendiliginden />
+  </div></section>
 </Sablon>
 <style>
   .hero { display: flex; flex-direction: column; gap: 40px; width: min(1200px, 100% - 2 * var(--kenar)); margin-inline: auto; }
@@ -100,6 +108,9 @@ const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', ya
   .tumu:hover :global(svg) { transform: translateX(4px); }
   .dortler { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 20px; }
   .kiraci { padding-bottom: var(--bolum); }
+  .evde { padding-bottom: var(--bolum); scroll-margin-top: 100px; }
+  .evde .baslik-satiri + p { margin-top: 8px; }
+  .evde :global(.gun-akisi) { margin-top: var(--baslik-alti); }
   .bant { display: grid; overflow: hidden; background: var(--murdum); color: #fff; border-radius: var(--kose-panel); }
   .bant .yazi { padding: 32px 24px 24px; }
   .bant p { margin-top: 12px; color: var(--murdum-ustu); }

@@ -117,6 +117,7 @@ export const tr = {
       ],
     },
     urunler: { baslik: 'Tek cihazla başlayın', tumu: 'Tüm ürünler' },
+    evde: { metin: 'Kimin çıktığını, kimin döndüğünü ev bilir. Son kişi çıkınca ısıyı düşürür.', link: 'Kişileri düzenleyin' },
     kiraci: { baslik: 'Kiracı mısınız? Sorun değil.', metin: 'Hiçbir ürünümüz kablo ya da tadilat istemez.\nTaşınırken söker, yeni evinizde on dakikada kurarsınız.', link: 'Kiracı setine bakın', alt: 'Ahşap zeminde, güneş alan iki kişilik kumaş koltuk' },
   },
 
