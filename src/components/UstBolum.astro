@@ -27,6 +27,7 @@ const aktif = { urunler: sayfa === 'urunler' || sayfa === 'sarkit', nasil: sayfa
         <li><button type="button" class:list={{ aktif: aktif.urunler }} aria-expanded="false" aria-controls="mega-menu" data-mega>{t.menu.urunler}</button></li>
         <li><a href={yol('ana', dil, 'setler')}>{t.menu.setler}</a></li>
         <li><a href={yol('tur', dil)} class:list={{ aktif: aktif.nasil }} aria-current={sayfa === 'tur' ? 'page' : undefined}>{t.menu.nasil}</a></li>
+        <li><a href={yol('kisiler', dil)} class:list={{ aktif: aktif.hesap }} aria-current={aktif.hesap ? 'page' : undefined}>{t.menu.kisiler}</a></li>
         <li><a href={yol('iletisim', dil)} class:list={{ aktif: aktif.destek }} aria-current={aktif.destek ? 'page' : undefined}>{t.menu.destek}</a></li>
       </ul>
     </nav>
@@ -64,11 +65,13 @@ const aktif = { urunler: sayfa === 'urunler' || sayfa === 'sarkit', nasil: sayfa
     .logo-link { margin-inline: 0; }
     nav { margin-left: 44px; margin-right: auto; }
     nav ul { display: flex; gap: 32px; }
-    nav a, nav button { display: block; position: relative; padding-block: 8px; font: var(--p); text-decoration: none; }
+    nav a, nav button { white-space: nowrap; display: block; position: relative; padding-block: 8px; font: var(--p); text-decoration: none; }
     nav .aktif { font-weight: 700; }
     nav :is(a, button)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -20px; height: 4px; border-radius: 2px; background: var(--lamba); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--yumusak); }
     nav :is(a, button):hover::after, nav [aria-expanded='true']::after { transform: none; }
     .sag { gap: 2px; }
+    /* Dar masaüstünde menü sığsın: Destek bağlantısı zaten aynı sayfaya gider */
+    @media (max-width: 1199.98px) { nav { margin-left: 28px; } nav ul { gap: 24px; } .sag :global(.yazin) { display: none; } }
     .duz-ikon { background: none; color: var(--metin); }
     .duz-ikon:hover, .duz-ikon[aria-current] { background: var(--pudra); }
     .sag :global(.yazin) { min-width: 140px; min-height: 48px; margin-left: 12px; }

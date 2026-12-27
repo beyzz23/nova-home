@@ -19,7 +19,7 @@ export const tr = {
   paylasimAlt: 'Nova Home: akşam ışıkları yanan bir evin kesit çizimi',
 
   menu: {
-    koyuMod: 'Koyu mod',
+    koyuMod: 'Koyu mod', kisiler: 'Evde kim var?',
     ana: 'Ana menü', yol: 'Sayfa yolu', urunler: 'Ürünler', setler: 'Setler', nasil: 'Nasıl çalışır', destek: 'Destek',
     yazin: 'Bize yazın', hesap: 'Ev ve kişiler', sepet: 'Sepeti açın', ac: 'Menüyü açın', kapat: 'Menüyü kapatın', geri: 'Geri dönün', logo: 'Nova Home ana sayfa',
     kategoriler: [
@@ -34,6 +34,7 @@ export const tr = {
       { ikon: 'lightbulb', ad: 'Cihazlar', sayfa: 'ana', bolum: 'cihazlar' },
       { ikon: 'zap', ad: 'Enerji', sayfa: 'enerji', bolum: '' },
       { ikon: 'users', ad: 'Evde kim var?', sayfa: 'kisiler', bolum: '' },
+      { ikon: 'play', ad: 'Ev turu', sayfa: 'tur', bolum: '' },
       { ikon: 'shield-check', ad: 'Güvenlik', sayfa: 'ana', bolum: 'guvenlik' },
       { ikon: 'shopping-bag', ad: 'Mağaza', sayfa: 'urunler', bolum: '' },
       { ikon: 'headphones', ad: 'Destek', sayfa: 'iletisim', bolum: '' },

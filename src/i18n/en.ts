@@ -21,7 +21,7 @@ export const en: Metin = {
   paylasimAlt: 'Nova Home: cutaway drawing of a house with its evening lights on',
 
   menu: {
-    koyuMod: 'Dark mode',
+    koyuMod: 'Dark mode', kisiler: 'Who’s home?',
     ana: 'Main menu', yol: 'Breadcrumb', urunler: 'Products', setler: 'Sets', nasil: 'How it works', destek: 'Support',
     yazin: 'Write to us', hesap: 'Home and people', sepet: 'Open basket', ac: 'Open menu', kapat: 'Close menu', geri: 'Go back', logo: 'Nova Home, home page',
     kategoriler: [
@@ -36,6 +36,7 @@ export const en: Metin = {
       { ikon: 'lightbulb', ad: 'Devices', sayfa: 'ana', bolum: 'cihazlar' },
       { ikon: 'zap', ad: 'Energy', sayfa: 'enerji', bolum: '' },
       { ikon: 'users', ad: 'Who’s home?', sayfa: 'kisiler', bolum: '' },
+      { ikon: 'play', ad: 'House tour', sayfa: 'tur', bolum: '' },
       { ikon: 'shield-check', ad: 'Security', sayfa: 'ana', bolum: 'guvenlik' },
       { ikon: 'shopping-bag', ad: 'Shop', sayfa: 'urunler', bolum: '' },
       { ikon: 'headphones', ad: 'Support', sayfa: 'iletisim', bolum: '' },
