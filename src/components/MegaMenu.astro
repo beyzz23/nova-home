@@ -20,9 +20,9 @@ const { t } = Astro.props as { t: Metin };
 </div>
 <div class="golge" hidden></div>
 <style>
-  .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--zemin); padding: 40px 0; min-height: 372px; animation: ac 0.28s var(--yumusak); }
+  .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--zemin); padding: 40px 0; min-height: 372px; animation: mega-ac 0.28s var(--yumusak); }
   .golge { position: fixed; inset: 88px 0 0; z-index: -1; background: rgb(43 26 33 / 0.45); animation: belir 0.28s; }
-  @keyframes ac { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  @keyframes mega-ac { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
   @keyframes belir { from { opacity: 0; } }
   ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
   li { position: relative; }

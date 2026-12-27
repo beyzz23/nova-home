@@ -31,9 +31,9 @@ const dil = t.dil as Dil;
 <style>
   .mobil-menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: transparent; overflow: hidden; }
   .mobil-menu::backdrop { background: var(--koyu-murdum); }
-  .mobil-menu[open] { animation: kay 0.35s var(--yumusak); }
+  .mobil-menu[open] { animation: menu-kay 0.35s var(--yumusak); }
   .mobil-menu[open]::backdrop { animation: belir 0.25s; }
-  @keyframes kay { from { transform: translateX(-100%); } }
+  @keyframes menu-kay { from { transform: translateX(-100%); } }
   @keyframes belir { from { opacity: 0; } }
   .panel { width: min(334px, 100% - 56px); height: 100%; overflow-y: auto; overscroll-behavior: contain; background: var(--zemin); border-radius: 0 28px 28px 0; padding: 12px 20px 24px 12px; }
   .ust { display: flex; justify-content: space-between; align-items: center; padding-left: 12px; }
