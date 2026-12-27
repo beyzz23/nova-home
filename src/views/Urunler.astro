@@ -1,0 +1,32 @@
+---
+import Sablon from '../layouts/Sablon.astro';
+import YolIzi from '../components/YolIzi.astro';
+import UrunKarti from '../components/UrunKarti.astro';
+import Dugme from '../components/Dugme.astro';
+import { yol, tamAdres, type Metin, type Dil } from '../i18n';
+import { fiyat, type UrunId } from '../veri/urunler';
+const { t } = Astro.props as { t: Metin };
+const dil = t.dil as Dil;
+const idler: UrunId[] = ['sarkit', 'ampul', 'priz', 'kilit', 'termostat'];
+const veri = [{ '@type': 'ItemList', name: t.urunler.baslik, itemListElement: idler.map((id, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: t.urun[id].ad, description: t.urun[id].metin, image: tamAdres(yol('ana', 'tr')) + 'paylasim-' + dil + '.jpg', url: tamAdres(id === 'sarkit' ? yol('sarkit', dil) : yol('urunler', dil, 'nova-' + id)), offers: { '@type': 'Offer', price: fiyat[id], priceCurrency: 'TRY', availability: 'https://schema.org/InStock' } } })) }];
+---
+<Sablon t={t} sayfa="urunler" veri={veri}>
+  <div class="kap">
+    <YolIzi etiket={t.menu.urunler} parcalar={[{ ad: t.iletisim.anaSayfa, href: yol('ana', dil) }, { ad: t.menu.urunler }]} />
+    <h1>{t.urunler.baslik}</h1><p class="gri giris">{t.urunler.metin}</p>
+    <h2 class="gizli-metin">{t.ana.urunler.tumu}</h2>
+    <div class="grid kartlar">{idler.map((id) => <UrunKarti t={t} id={id} satinAl />)}
+      <aside class="cagri"><h3>{t.urunler.setCagri}</h3><Dugme href={yol('ana', dil, 'setler')}>{t.urunler.setLink}</Dugme></aside>
+    </div>
+  </div>
+</Sablon>
+<style>
+  h1 { margin-top: 16px; } .giris { margin-top: 10px; max-width: 34em; }
+  .kartlar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 32px; }
+  .kartlar { margin-bottom: var(--bolum); }
+  .cagri { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 20px 16px; background: var(--murdum); color: #fff; border-radius: var(--kose-kart); }
+  .cagri :global(.dugme) { min-width: 0; padding-inline: 8px; background: #fff; color: var(--murdum); border-color: #fff; }
+  .cagri :global(.dugme:hover) { background: var(--pudra); border-color: var(--pudra); }
+  @media (min-width: 640px) { .kartlar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { h1 { font: var(--h1-ic); margin-top: 32px; } .kartlar { gap: 56px 24px; margin-top: 44px; } .cagri { padding: 32px; } .cagri h3 { font: var(--h2); } .cagri :global(.dugme) { align-self: start; padding-inline: 22px; } }
+</style>

@@ -1,0 +1,147 @@
+---
+import Sablon from '../layouts/Sablon.astro';
+import YolIzi from '../components/YolIzi.astro';
+import Foto from '../components/Foto.astro';
+import Ikon from '../components/Ikon.astro';
+import Dugme from '../components/Dugme.astro';
+import Anahtar from '../components/Anahtar.astro';
+import UrunKarti from '../components/UrunKarti.astro';
+import { yol, doldur, tl, tamAdres, dosya, type Metin, type Dil } from '../i18n';
+import { fiyat, type UrunId } from '../veri/urunler';
+const { t } = Astro.props as { t: Metin };
+const dil = t.dil as Dil;
+const s = t.sarkit;
+const renkler = ['sicak', 'dogal', 'soguk'] as const;
+const adres = tamAdres(yol('sarkit', dil));
+const veri = [
+  { '@type': 'Product', '@id': adres + '#urun', name: s.ad, description: s.ozet, image: tamAdres(dosya(`paylasim-${dil}.jpg`)), brand: { '@type': 'Brand', name: 'Nova Home' }, category: s.yol[1], additionalProperty: s.teknik.satirlar.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })), offers: { '@type': 'Offer', price: fiyat.sarkit, priceCurrency: 'TRY', availability: 'https://schema.org/InStock', url: adres } },
+  { '@type': 'BreadcrumbList', itemListElement: [[s.yol[0], tamAdres(yol('urunler', dil))], [s.ad, adres]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  { '@type': 'HowTo', name: s.kurulum.baslik, totalTime: 'PT10M', step: s.kurulum.adimlar.map((a) => ({ '@type': 'HowToStep', name: a.baslik, text: a.metin })) },
+];
+---
+<Sablon t={t} sayfa="sarkit" veri={veri}>
+  <div class="kap">
+    <YolIzi class="genis-ekran" etiket={s.yol[0]} parcalar={[{ ad: s.yol[0], href: yol('urunler', dil) }, { ad: s.yol[1], href: yol('urunler', dil) }, { ad: s.ad }]} />
+    <article class="grid urun">
+      <div class="galeri">
+        <div class="ana" data-lamba>
+          {s.fotolar.map((f, i) => <div data-foto={i} hidden={i > 0}><Foto ad={f.ad} alt={f.alt} oncelikli={i === 0} sizes="(min-width: 1280px) 690px, (min-width: 1024px) 55vw, 100vw" konum={i === 0 ? '20% 45%' : '50% 50%'} class="buyuk" /></div>)}
+          <i class="renk" aria-hidden="true"></i>
+        </div>
+        <ul class="kucukler" aria-label={s.galeri}>
+          {s.fotolar.map((f, i) => i > 0 && <li><button type="button" data-foto-sec={i} aria-pressed="false" aria-label={f.alt}><Foto ad={f.ad} alt="" sizes="(min-width: 1024px) 214px, 30vw" genislikler={[214, 428, 642]} konum={f.ad === 'mutfak2' ? '50% 20%' : '50% 50%'} class="kucuk-foto" /></button></li>)}
+        </ul>
+      </div>
+
+      <div class="bilgi">
+        <div class="baslik"><h1>{s.ad}</h1><Anahtar acik etiket={s.anahtar} data-sarkit /></div>
+        <p class="gri durum mobil-ekran" data-durum>{s.durum.acik}</p>
+        <div class="fiyat-bolumu"><p class="gri ozet">{s.ozet}</p><p class="fiyat">{tl(fiyat.sarkit, dil)}</p><p class="kucuk gri">{s.kargo}</p></div>
+
+        <div class="kumanda">
+          <div class="parlaklik mobil-ekran">
+            <label for="parlaklik">{s.parlaklik}</label><output for="parlaklik" data-parlaklik>{doldur(s.yuzde, { n: 70 })}</output>
+            <input type="range" id="parlaklik" min="10" max="100" value="70" style="--oran:70%" />
+          </div>
+          <fieldset><legend>{s.renk}</legend>
+            <div class="renkler">{renkler.map((r) => <label><input type="radio" name="renk" value={r} checked={r === 'sicak'} /><i class={r}></i><span>{s.renkler[r]}</span></label>)}</div>
+          </fieldset>
+          <div class="zaman mobil-ekran"><Ikon ad="clock" /><p><b>{s.zaman}</b><span class="kucuk">{s.zamanNot}</span></p><Anahtar acik etiket={s.zaman} data-gun-batimi /></div>
+          <Dugme class="mobil-ekran senaryo" genis data-senaryo-ekle>{s.senaryoEkle}</Dugme>
+        </div>
+
+        <div class="satin-al">
+          <p class="etiket" id="adet-etiket">{s.adet}</p>
+          <div class="satir">
+            <div class="adet-kutu" role="group" aria-labelledby="adet-etiket" data-adet><button type="button" data-fark="-1" aria-label={s.azalt} disabled><Ikon ad="minus" /></button><output aria-live="polite">1</output><button type="button" data-fark="1" aria-label={s.artir}><Ikon ad="plus" /></button></div>
+            <Dugme data-sepete="sarkit" data-adetli>{s.ekle}</Dugme>
+          </div>
+        </div>
+        <ul class="guvence">{s.guvence.map((g) => <li><Ikon ad={g.ikon} />{g.metin}</li>)}</ul>
+        <div class="kutu"><h2>{s.kutu}</h2><p class="gri satirli">{s.kutuMetin}</p></div>
+      </div>
+    </article>
+
+    <section class="kurulum" id="kurulum"><h2>{s.kurulum.baslik}</h2>
+      <ol class="grid ucler">{s.kurulum.adimlar.map((a, i) => <li><span class="h2" aria-hidden="true">{i + 1}</span><h3>{a.baslik}</h3><p class="gri">{a.metin}</p></li>)}</ol>
+    </section>
+    <section class="teknik"><h2 class="satirli">{s.teknik.baslik}</h2>
+      <dl>{s.teknik.satirlar.map(([a, d]) => <div><dt>{a}</dt><dd>{d}</dd></div>)}</dl>
+    </section>
+    <section class="birlikte"><h2>{s.birlikte}</h2>
+      <div class="grid ucler">{(['ampul', 'priz', 'termostat'] as UrunId[]).map((id) => <UrunKarti t={t} id={id} metin={t.urun[id].yan} />)}</div>
+    </section>
+  </div>
+</Sablon>
+<style>
+  /* Telefonda başlık fotoğrafın hemen altındadır, küçük fotoğraflar bilgilerden sonra gelir */
+  .galeri { display: contents; }
+  .ana { margin-inline: calc(-1 * var(--kenar)); position: relative; height: 334px; overflow: hidden; border-radius: 0 0 var(--kose-panel) var(--kose-panel); background: var(--gok-gece); }
+  .ana :global(.buyuk) { height: 100%; } .ana > div { height: 100%; }
+  .ana :global(img) { transition: filter 0.45s; filter: brightness(var(--isik, 1)); }
+  .ana::after { content: ''; position: absolute; inset: 0 0 auto; height: 110px; background: linear-gradient(rgb(43 26 33 / 0.6), rgb(43 26 33 / 0)); }
+  .renk { position: absolute; inset: 0; mix-blend-mode: color; background: var(--ton, transparent); opacity: 0.4; transition: background 0.45s; }
+  .kucukler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; order: 1; }
+  .kucukler button { display: block; width: 100%; height: 84px; border-radius: 16px; overflow: hidden; }
+  .kucukler :global(.kucuk-foto) { height: 100%; } .kucukler :global(img) { transition: transform 0.5s var(--yumusak); }
+  .kucukler button:hover :global(img) { transform: scale(1.06); }
+  .kucukler button[aria-pressed='true'] { outline: 3px solid var(--murdum); outline-offset: 2px; }
+  .bilgi { display: flex; flex-direction: column; }
+  .baslik { display: flex; justify-content: space-between; align-items: center; }
+  .durum { margin-top: 2px; }
+  .fiyat-bolumu { order: 1; margin-top: 36px; }
+  .satin-al { order: 2; margin-top: 24px; } .guvence { order: 3; } .kutu { order: 4; }
+  .urun { row-gap: 20px; }
+  .kumanda { display: grid; gap: 20px; margin-top: 20px; }
+  .parlaklik { display: grid; grid-template-columns: 1fr auto; gap: 10px 0; font-weight: 700; }
+  .parlaklik input { grid-column: 1 / -1; appearance: none; width: 100%; height: 44px; border-radius: var(--kose-dugme); background: linear-gradient(90deg, var(--lamba) var(--oran), var(--pudra) var(--oran)); cursor: pointer; }
+  .parlaklik input::-webkit-slider-thumb { appearance: none; width: 28px; height: 44px; background: linear-gradient(var(--murdum), var(--murdum)) 50% / 4px 24px no-repeat; }
+  .parlaklik input::-moz-range-thumb { width: 28px; height: 44px; border: 0; border-radius: 0; background: linear-gradient(var(--murdum), var(--murdum)) 50% / 4px 24px no-repeat; }
+  fieldset { border: 0; min-width: 0; } legend, .etiket { font-weight: 700; margin-bottom: 8px; }
+  .renkler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .renkler label { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 10px; border-radius: var(--kose-dugme); background: #fff; box-shadow: inset 0 0 0 1.5px var(--secenek-kenar); font-size: 16px; cursor: pointer; transition: box-shadow 0.2s; }
+  .renkler input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .renkler label:hover { box-shadow: inset 0 0 0 1.5px var(--murdum); }
+  .renkler label:has(:checked) { box-shadow: inset 0 0 0 2px var(--murdum); font-weight: 700; }
+  .renkler label:has(:focus-visible) { outline: 3px solid var(--murdum); outline-offset: 2px; }
+  .renkler i { width: 20px; height: 20px; flex: none; border-radius: 50%; }
+  .sicak { background: #ffc07a; } .dogal { background: #ffe9c9; } .soguk { background: #dce7f1; }
+  .zaman { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 8px 14px 8px 16px; border-radius: 18px; background: var(--acik-pudra); }
+  .zaman > :global(svg) { color: var(--murdum); flex: none; } .zaman p { flex: 1; } .zaman b, .zaman span { display: block; } .zaman span { color: var(--kucuk-metin); }
+  .fiyat { font: 700 28px/34px var(--baslik); margin-top: 16px; }
+  .satir { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+  .guvence { display: grid; gap: 12px; margin-top: 28px; } .guvence li { display: flex; gap: 12px; font-size: 16px; line-height: 28px; } .guvence :global(svg) { color: var(--murdum); flex: none; margin-top: 2px; }
+  .kutu { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--cizgi); } .kutu h2 { font: 700 17px/28px var(--govde); letter-spacing: 0; } .kutu p { margin-top: 4px; font-size: 16px; line-height: 26px; }
+  .kurulum, .teknik, .birlikte { margin-top: var(--bolum); } .birlikte { margin-bottom: var(--bolum); }
+  .kurulum { scroll-margin-top: 24px; }
+  .ucler { margin-top: 28px; }
+  .kurulum li { padding: 24px; border-radius: var(--kose-kart); background: var(--acik-pudra); }
+  .kurulum .h2 { color: var(--kiremit); } .kurulum h3 { margin-top: 8px; } .kurulum li p { margin-top: 6px; font-size: 16px; line-height: 26px; max-width: 320px; }
+  dl { margin-top: 16px; } dl div { display: grid; grid-template-columns: 2fr 3fr; gap: 12px; padding: 15px 0; border-bottom: 1px solid var(--cizgi); } dt { color: var(--ikinci-metin); } dd { font-weight: 700; }
+  .birlikte .ucler { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  @media (min-width: 640px) {
+    .ana { height: 460px; } .kucukler button { height: 150px; }
+    .birlikte .ucler, .kurulum .ucler { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    :global(.dugme.senaryo) { justify-self: start; }
+  }
+  @media (min-width: 1024px) {
+    .satirli { white-space: pre-line; }
+    .urun { margin-top: 13px; }
+    .galeri { display: block; grid-column: 1 / 8; }
+    .ana { height: 560px; margin: 0; border-radius: 28px; } .ana::after { display: none; }
+    .kucukler { gap: 24px; margin: 24px 0 0; }
+    .bilgi { grid-column: 8 / -1; padding-left: 54px; }
+    .baslik :global(.anahtar) { display: none; }
+    h1 { font: 700 52px/58px var(--baslik); }
+    .fiyat-bolumu, .satin-al, .guvence, .kutu { order: 0; }
+    .fiyat-bolumu { margin-top: 14px; } .fiyat { font-size: 34px; line-height: 46px; margin-top: 22px; }
+    .kumanda { margin-top: 28px; } .satin-al { margin-top: 26px; } legend, .etiket { margin-bottom: 10px; }
+    .renkler { display: flex; gap: 12px; } .renkler label { min-height: 52px; padding: 0 16px 0 14px; gap: 10px; } .renkler i { width: 24px; height: 24px; }
+    .satir { flex-wrap: nowrap; }
+    .kurulum, .teknik, .birlikte { margin-top: 104px; } .ucler { margin-top: 36px; }
+    .birlikte .ucler, .kurulum .ucler { gap: 24px; }
+    .kurulum li { padding: 30px 32px 32px; } .kurulum h3 { margin-top: 10px; }
+    .teknik { display: grid; grid-template-columns: 384fr 792fr; gap: 24px; } dl { margin: 0; } dl div { grid-template-columns: 282fr 510fr; gap: 0; }
+  }
+</style>
+<script>import '../scripts/sarkit';</script>
