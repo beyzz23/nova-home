@@ -1,0 +1,21 @@
+---
+/* Bütün sayfalar buradan, iki dilde üretilir. Adresler i18n/rotalar.ts dosyasındadır. */
+import { diller, metinler, rotalar, type Dil, type Sayfa } from '../i18n';
+import Ana from '../views/Ana.astro';
+import Urunler from '../views/Urunler.astro';
+import Sarkit from '../views/Sarkit.astro';
+import Enerji from '../views/Enerji.astro';
+import Kisiler from '../views/Kisiler.astro';
+import Iletisim from '../views/Iletisim.astro';
+import Hakkinda from '../views/Hakkinda.astro';
+import Yok from '../views/Yok.astro';
+
+export function getStaticPaths() {
+  return diller.flatMap((dil) => (Object.keys(rotalar) as Sayfa[])
+    .filter((sayfa) => !(sayfa === 'yok' && dil === 'tr')) // Türkçe 404 pages/404.astro dosyasındadır
+    .map((sayfa) => ({ params: { yol: [dil === 'en' ? 'en' : '', rotalar[sayfa][dil]].filter(Boolean).join('/') || undefined }, props: { dil, sayfa } })));
+}
+const { dil, sayfa } = Astro.props as { dil: Dil; sayfa: Sayfa };
+const Gorunum = { ana: Ana, urunler: Urunler, sarkit: Sarkit, enerji: Enerji, kisiler: Kisiler, iletisim: Iletisim, hakkinda: Hakkinda, yok: Yok }[sayfa];
+---
+<Gorunum t={metinler(dil)} />
