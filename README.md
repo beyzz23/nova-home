@@ -27,7 +27,14 @@ Adresin sonuna `?grid` eklenince 12 kolonlu ızgara görünür: [örnek](https:/
 - Ana sayfa ilk açıldığında ev kat kat kurulur. Sabah, Akşam ve Gece seçilince ışıklar oda oda değişir, oynat düğmesi günü sırayla gösterir.
 - Evin içinde tur sayfasında kaydırma kamerayı odalar arasında gezdirir. Lambalara, prize ve termostata dokunulabilir.
 - Evde kim var sayfasında saat kaydırıldıkça kişiler ev ile dışarısı arasında yer değiştirir.
+- Ana görselde gökyüzü, ev ve etiketler fareyle farklı hızda kayar. Gece seçilince kar yağar.
+- Kaydırdıkça fotoğraflar karanlıktan çıkıp aydınlanır, set kartları fareye doğru eğilir. 404 sayfasında fare el feneri olur.
 - `prefers-reduced-motion` açıksa animasyonlar kapanır, tur düğmelerle gezilen tek ekrana dönüşür.
+
+## Kişiselleştirme
+
+- **Koyu mod:** Üst menüdeki düğmeyle açılır, telefonda menünün içindedir. Tasarım açık renkli olduğu için site açık modda başlar, seçim tarayıcıda saklanır. Renkler `degiskenler.css` içindeki rollerden gelir.
+- **Kişi adları:** Evde kim var sayfasında ada tıklanınca değiştirilir. Yeni ad selamlamada, bildirimlerde ve menüde de görünür. Adlar yalnızca o tarayıcıda durur.
 
 ## Kullanılan teknolojiler
 
