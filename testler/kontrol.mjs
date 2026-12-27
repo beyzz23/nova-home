@@ -1,0 +1,140 @@
+/* Derlenmiş siteyi (dist) Chrome'da açar: taşma, dokunma alanı, erişilebilirlik ve etkileşim kontrolleri.
+   Çalıştırma: npm run build && npm test   (CHROME_PATH ile tarayıcı yolu verilebilir) */
+import http from 'node:http';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { extname, join } from 'node:path';
+import puppeteer from 'puppeteer-core';
+
+const DIST = join(import.meta.dirname, '../dist');
+const TIP = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg' };
+const KOK = (process.env.BASE_PATH ?? '/').replace(/\/*$/, '/');
+const sunucu = http.createServer((q, r) => {
+  const yol = decodeURIComponent(q.url.split('?')[0]);
+  let f = join(DIST, yol.startsWith(KOK) ? yol.slice(KOK.length) : '404.html');
+  if (yol.endsWith('/')) f = join(f, 'index.html');
+  const var_ = existsSync(f) && statSync(f).isFile();
+  r.writeHead(var_ ? 200 : 404, { 'content-type': TIP[extname(var_ ? f : '.html')] ?? 'text/plain' });
+  r.end(readFileSync(var_ ? f : join(DIST, '404.html')));
+}).listen(0);
+const ADRES = `http://localhost:${sunucu.address().port}${KOK}`;
+
+let gecen = 0;
+const kalan = [];
+const bak = (ad, kosul, ek = '') => { if (kosul) gecen++; else kalan.push(`${ad} ${ek}`); };
+const tarayici = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ac = async (yol, en = 1440, boy = 900) => {
+  const s = await (await tarayici.createBrowserContext()).newPage();
+  s.on('pageerror', (e) => kalan.push(`JS hatası ${yol}: ${e.message}`));
+  await s.setViewport({ width: en, height: boy, hasTouch: en < 1024 });
+  await s.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  await s.goto(ADRES + yol, { waitUntil: 'networkidle0' });
+  return s;
+};
+const boyut = async (s, en, boy = 900) => { await s.setViewport({ width: en, height: boy }); await s.waitForFunction((g) => innerWidth === g && matchMedia(`(width: ${g}px)`).matches, {}, en); await s.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 120))))); };
+const TR = ['', 'urunler/', 'urunler/nova-sarkit/', 'enerji/', 'evde-kim-var/', 'iletisim/', 'hakkinda/', '404.html'];
+const EN = ['en/', 'en/products/', 'en/products/nova-pendant/', 'en/energy/', 'en/whos-home/', 'en/contact/', 'en/about/', 'en/404/'];
+const axe = readFileSync(join(import.meta.dirname, '../node_modules/axe-core/axe.min.js'), 'utf8');
+
+async function sayfaKontrol(yol) {
+  const s = await ac(yol, 390, 844);
+  for (const en of [320, 390, 768, 1023, 1024, 1280, 1440, 1920]) {
+    await boyut(s, en);
+    const g = await s.evaluate(() => document.documentElement.scrollWidth);
+    bak(`${yol} ${en}px yatay taşma`, g <= en, `(${g})`);
+  }
+  await boyut(s, 390, 844);
+  // Paragraf içindeki linkler hariç her etkin öğe en az 44 px (::after ile genişleyenler dahil)
+  const kucuk = await s.evaluate(() => [...document.querySelectorAll('a[href], button, input, select, textarea, summary')].filter((e) => e.checkVisibility() && !e.closest('p, label') && !e.classList.contains('atla')).map((e) => {
+    const r = e.getBoundingClientRect(), a = getComputedStyle(e, '::after');
+    const h = a.position === 'absolute' && a.content !== 'none' ? Math.max(r.height, parseFloat(a.height) || 0) : r.height;
+    return [e.textContent.trim().slice(0, 20) || e.getAttribute('aria-label') || e.id, Math.round(r.width), Math.round(h)];
+  }).filter(([, w, h]) => h < 44 || w < 44));
+  bak(`${yol} dokunma alanı`, kucuk.length === 0, JSON.stringify(kucuk));
+  const yapi = await s.evaluate(() => ({ h1: [...document.querySelectorAll('h1')].length, sira: [...document.querySelectorAll('main :is(h1,h2,h3,h4)')].filter((e) => !e.closest('dialog')).map((e) => +e.tagName[1]), altsiz: [...document.images].filter((i) => !i.hasAttribute('alt')).length, dil: document.documentElement.lang, baslik: document.title, aciklama: document.querySelector('meta[name=description]')?.content }));
+  bak(`${yol} tek h1`, yapi.h1 === 1); bak(`${yol} alt metni`, yapi.altsiz === 0);
+  bak(`${yol} title ve description`, yapi.baslik && yapi.aciklama);
+  bak(`${yol} dil`, yapi.dil === (yol.startsWith('en/') ? 'en' : 'tr'));
+  await s.evaluate(axe);
+  for (const en of [390, 1440]) {
+    await boyut(s, en);
+    const v = await s.evaluate(async () => (await axe.run({ runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice'] })).violations.map((x) => `${x.id}: ${x.nodes.slice(0, 3).map((n) => n.target).join(' | ')}`));
+    bak(`${yol} axe ${en}px`, v.length === 0, v.join('\n     '));
+  }
+  // Site içi bütün linkler ve #bölümler var mı?
+  const linkler = await s.evaluate(() => [...new Set([...document.querySelectorAll('a[href]')].filter((a) => a.origin === location.origin).map((a) => a.href))]);
+  await s.browserContext().close();
+  return linkler;
+}
+
+const akislar = {
+  async mobilMenu() {
+    const s = await ac('', 390, 844);
+    await s.click('[data-menu-ac]'); bak('Hamburger menü açılır', await s.$eval('#mobil-menu', (d) => d.open));
+    await s.keyboard.press('Escape'); bak('Esc menüyü kapatır', !(await s.$eval('#mobil-menu', (d) => d.open)));
+    bak('Odak menü düğmesine döner', await s.evaluate(() => document.activeElement.hasAttribute('data-menu-ac')));
+    await s.click('[data-menu-ac]'); await s.click('[data-menu-kapat]'); bak('Kapat düğmesi çalışır', !(await s.$eval('#mobil-menu', (d) => d.open)));
+    await s.click('[data-senaryo=gece]'); bak('Gece senaryosu ışıkları söndürür', (await s.$$('.oda.acik')).length === 0);
+    bak('Durum metni değişir', (await s.$eval('[data-ev-durum]', (e) => e.textContent)) === 'Işıklar kapalı, kapı kilitli', await s.$eval('[data-ev-durum]', (e) => e.textContent));
+    await s.click('[data-cihaz=sarkit]'); bak('Sarkıt anahtarı salonu yakar', (await s.$$('.oda.acik[data-oda=salon]')).length === 1);
+    await s.goto(ADRES + 'urunler/nova-sarkit/', { waitUntil: 'networkidle0' }); bak('Durum ürün sayfasına taşınır', (await s.$eval('[data-sarkit]', (e) => e.ariaChecked)) === 'true');
+    await s.focus('#parlaklik'); await s.keyboard.press('Home'); bak('Parlaklık klavyeyle değişir', (await s.$eval('[data-parlaklik]', (e) => e.textContent)) === '%10');
+    await s.browserContext().close();
+  },
+  async urunMenusu() {
+    const s = await ac('');
+    await s.focus('[data-mega]'); await s.keyboard.press('Enter'); bak('Ürün menüsü Enter ile açılır', !(await s.$eval('#mega-menu', (e) => e.hidden)));
+    await s.keyboard.press('Tab'); bak('Tab ilk karta gider', await s.evaluate(() => !!document.activeElement.closest('#mega-menu')));
+    await s.keyboard.press('Escape'); bak('Esc ürün menüsünü kapatır', await s.$eval('#mega-menu', (e) => e.hidden));
+    await s.click('[data-nokta="1"]'); bak('İkinci slayt görünür', await s.$eval('[data-gorsel="1"]', (e) => e.checkVisibility()) && await s.$eval('[data-slayt="0"]', (e) => !e.checkVisibility()));
+    await s.browserContext().close();
+  },
+  async sepet() {
+    const s = await ac('urunler/nova-sarkit/');
+    await s.click('[data-adet] [data-fark="1"]'); await s.click('[data-adetli]');
+    bak('Sepet 2 sarkıt tutar', (await s.$eval('[data-sepet-toplam] output', (e) => e.textContent)) === '3.780 TL');
+    await s.keyboard.press('Escape'); await s.goto(ADRES + 'en/', { waitUntil: 'networkidle0' });
+    bak('Sepet dil değişince korunur', (await s.$eval('[data-sepet-sayi]', (e) => e.textContent)) === '2');
+    await s.browserContext().close();
+  },
+  async form() {
+    const s = await ac('iletisim/');
+    await s.click('[type=submit]'); bak('Boş form 4 hata gösterir', (await s.$$eval('.form-kutu .hata', (h) => h.filter((x) => x.textContent).length)) === 4);
+    bak('Odak ilk hatalı alana gider', await s.evaluate(() => document.activeElement.id === 'ad'));
+    await s.type('#ad', 'Elif Yılmaz'); await s.type('#telefon', '123'); await s.type('#eposta', 'elif@'); await s.type('#mesaj', 'Termostat kombiyi bulmuyor.');
+    bak('Hatalı telefon ve e-posta uyarılır', (await s.$eval('#telefon-hata', (e) => e.textContent)) && (await s.$eval('#eposta-hata', (e) => e.textContent)));
+    await s.type('#eposta', 'ornek.com'); await s.$eval('#telefon', (e) => { e.value = ''; }); await s.click('.onay i'); await s.click('[type=submit]');
+    bak('Gönderirken düğme pasif', await s.$eval('[type=submit]', (e) => e.disabled));
+    await s.waitForSelector('[data-tamam]:not([hidden])', { timeout: 4000 }).catch(() => 0);
+    bak('Başarı mesajı görünür', (await s.$eval('[data-tamam-metin]', (e) => e.textContent)).includes('Elif'));
+    await s.browserContext().close();
+  },
+  async dil() {
+    const s = await ac('iletisim/');
+    await Promise.all([s.waitForNavigation(), s.click('.sag [data-dil]')]); bak('Dil aynı sayfada değişir', s.url().endsWith('/en/contact/'), s.url());
+    await Promise.all([s.waitForNavigation(), s.click('.sag [data-dil]')]); bak('Türkçeye geri döner', s.url().endsWith('/iletisim/'));
+    await s.goto(ADRES + 'en/olmayan/'); await s.waitForFunction(() => location.pathname.endsWith('/en/404/'), { timeout: 5000 }).catch(() => 0); bak('İngilizce adreste İngilizce 404', s.url().endsWith('/en/404/'), s.url());
+    await s.browserContext().close();
+  },
+  async digerleri() {
+    const s = await ac('enerji/', 390, 844);
+    await s.click('[data-donem=ay]'); bak('Enerji dönemi değişir', (await s.$eval('[data-toplam]', (e) => e.textContent)) === '178 kWh');
+    await s.goto(ADRES + 'evde-kim-var/', { waitUntil: 'networkidle0' });
+    await s.click('[data-kisi-ac]'); await s.type('#kisi-ad', '<b>Can'); await s.keyboard.press('Enter');
+    bak('Kişi eklenir, HTML çalışmaz', (await s.$eval('[data-kisiler] li:last-child b', (e) => e.textContent)) === '<b>Can');
+    await s.goto(ADRES, { waitUntil: 'networkidle0' });
+    await s.click('[data-pencere=set-kiraci]'); await s.click('#set-kiraci [data-sepete]'); bak('Set sepete eklenir', (await s.$eval('[data-sepet-toplam] output', (e) => e.textContent)) === '5.890 TL');
+    await s.browserContext().close();
+  },
+};
+
+const linkler = new Set((await Promise.all([...[...TR, ...EN].map(sayfaKontrol), ...Object.values(akislar).map((f) => f())])).flat().filter(Boolean));
+const onbellek = {};
+for (const l of linkler) {
+  const u = new URL(l), id = decodeURIComponent(u.hash.slice(1)); u.hash = '';
+  onbellek[u.href] ??= await fetch(u).then(async (r) => ({ ok: r.ok, metin: await r.text() }));
+  bak(`Link ${l}`, (onbellek[u.href].ok || u.pathname.endsWith('/404/')) && (!id || onbellek[u.href].metin.includes(`id="${id}"`)));
+}
+await tarayici.close(); sunucu.close();
+console.log(`${gecen} kontrol geçti, ${kalan.length} kaldı`);
+kalan.forEach((k) => console.log(' - ' + k));
+process.exit(kalan.length ? 1 : 0);

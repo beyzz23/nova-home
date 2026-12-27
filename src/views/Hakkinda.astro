@@ -10,7 +10,7 @@ const kullanilan = ['lamba', 'mutfak', 'mutfak2', 'sarkit', 'yatak', 'koltuk', '
 ---
 <Sablon t={t} sayfa="hakkinda">
   <div class="kap">
-    <YolIzi etiket={h.baslik} parcalar={[{ ad: t.iletisim.anaSayfa, href: yol('ana', t.dil as Dil) }, { ad: h.baslik }]} />
+    <YolIzi etiket={t.menu.yol} parcalar={[{ ad: t.iletisim.anaSayfa, href: yol('ana', t.dil as Dil) }, { ad: h.baslik }]} />
     <h1>{h.baslik}</h1><p class="giris">{h.giris}</p>
     <div class="bolumler">
       {h.bolumler.map((b) => <section id={b.id}><h2>{b.baslik}</h2><div>{b.metin.map((p) => <p>{p}</p>)}{b.id === 'cerezler' && <Dugme tur="ikincil" data-sil>{h.sil}</Dugme>}</div></section>)}
@@ -23,7 +23,7 @@ const kullanilan = ['lamba', 'mutfak', 'mutfak2', 'sarkit', 'yatak', 'koltuk', '
   .bolumler { margin: 40px 0 var(--bolum); }
   section { display: grid; gap: 12px; padding: 28px 0; border-top: 1px solid var(--cizgi); scroll-margin-top: 90px; }
   section > div { display: grid; gap: 14px; justify-items: start; max-width: 42em; }
-  li a { display: inline-block; padding-block: 8px; text-underline-offset: 4px; }
+  li a { display: inline-block; min-width: 44px; padding-block: 10px; text-underline-offset: 4px; }
   @media (min-width: 1024px) { h1 { font: var(--h1-ic); margin-top: 33px; } .giris { font-size: 19px; line-height: 31px; } .bolumler { margin-top: 72px; } section { grid-template-columns: 384fr 792fr; gap: 24px; padding: 48px 0; } h2 { font: 700 28px/34px var(--baslik); } }
 </style>
 <script>

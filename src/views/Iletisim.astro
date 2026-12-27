@@ -13,7 +13,7 @@ const veri = [{ '@type': 'FAQPage', mainEntity: i.sorular.map(([name, text]) => 
 ---
 <Sablon t={t} sayfa="iletisim" veri={veri}>
   <div class="kap">
-    <YolIzi etiket={i.sayfa} parcalar={[{ ad: i.anaSayfa, href: yol('ana', dil) }, { ad: i.sayfa }]} />
+    <YolIzi etiket={t.menu.yol} parcalar={[{ ad: i.anaSayfa, href: yol('ana', dil) }, { ad: i.sayfa }]} />
     <div class="grid iki">
       <div class="bilgi">
         <h1 class="satirli">{i.baslik}</h1><p class="gri giris">{i.metin}</p>

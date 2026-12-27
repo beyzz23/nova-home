@@ -12,7 +12,7 @@ const veri = [{ '@type': 'ItemList', name: t.urunler.baslik, itemListElement: id
 ---
 <Sablon t={t} sayfa="urunler" veri={veri}>
   <div class="kap">
-    <YolIzi etiket={t.menu.urunler} parcalar={[{ ad: t.iletisim.anaSayfa, href: yol('ana', dil) }, { ad: t.menu.urunler }]} />
+    <YolIzi etiket={t.menu.yol} parcalar={[{ ad: t.iletisim.anaSayfa, href: yol('ana', dil) }, { ad: t.menu.urunler }]} />
     <h1>{t.urunler.baslik}</h1><p class="gri giris">{t.urunler.metin}</p>
     <h2 class="gizli-metin">{t.ana.urunler.tumu}</h2>
     <div class="grid kartlar">{idler.map((id) => <UrunKarti t={t} id={id} satinAl />)}

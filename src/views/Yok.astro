@@ -9,10 +9,10 @@ const y = t.yok;
 const dil = t.dil as Dil;
 ---
 <Sablon t={t} sayfa="yok">
-  {dil === 'tr' && <script is:inline slot="bas" define:vars={{ en: yol('ana', 'en'), hedef: yol('yok', 'en') }}>
+  <Fragment slot="bas">{dil === 'tr' && <script is:inline define:vars={{ en: yol('ana', 'en'), hedef: yol('yok', 'en') }}>
     // Barındırma tek bir 404.html sunar: İngilizce adreslerde İngilizce sürüme geç
     if (location.pathname.startsWith(en)) location.replace(hedef);
-  </script>}
+  </script>}</Fragment>
   <section class="yok">
     <div class="metin"><h1>{y.baslik}</h1><p class="gri" role="status" data-yok-metin>{y.metin}</p><div class="dugmeler"><Dugme href={yol('ana', dil)}>{y.ana}</Dugme><Dugme tur="ikincil" href={yol('urunler', dil)}>{y.urunler}</Dugme></div></div>
     <div class="gece" data-yok><svg class="gok" viewBox="0 0 640 200" aria-hidden="true"><path d="M130 50a36 36 0 1 0 34 50 30 30 0 0 1-34-50Z" fill="#f6e3d7" /><g fill="#ffe9c9"><circle cx="30" cy="120" r="2.5" /><circle cx="150" cy="60" r="2.5" /><circle cx="540" cy="60" r="2.5" /><circle cx="620" cy="170" r="2.5" /><circle cx="600" cy="20" r="2.5" /></g></svg><div class="zemin"></div><div class="cizim"><Ev t={t} acik={[]} /></div></div>
