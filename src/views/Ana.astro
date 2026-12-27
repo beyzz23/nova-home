@@ -1,0 +1,154 @@
+---
+import Sablon from '../layouts/Sablon.astro';
+import OrnekEv from '../components/OrnekEv.astro';
+import Dugme from '../components/Dugme.astro';
+import Foto from '../components/Foto.astro';
+import Ikon from '../components/Ikon.astro';
+import EnerjiGrafik from '../components/EnerjiGrafik.astro';
+import SetKarti from '../components/SetKarti.astro';
+import UrunKarti from '../components/UrunKarti.astro';
+import { yol, doldur, type Metin, type Dil } from '../i18n';
+import { setler, type UrunId } from '../veri/urunler';
+const { t } = Astro.props as { t: Metin };
+const dil = t.dil as Dil;
+const a = t.ana;
+const hafta = t.enerji.donemler.hafta;
+const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', yatak: '50% 50%' };
+---
+<Sablon t={t} sayfa="ana">
+  <section class="hero" aria-label={a.slaytEtiketi} data-slider>
+    <div class="hero-metin">
+      <div class="slayt" data-slayt="0"><h1 class="satirli">{a.baslik}</h1><p class="gri satirli">{a.metin}</p></div>
+      <div class="slayt genis-ekran" data-slayt="1" hidden><h2 class="h1 satirli">{a.baslik2}</h2><p class="gri satirli">{a.metin2}</p></div>
+      <div class="dugmeler"><Dugme href="#setler" genis>{a.setleriInceleyin}</Dugme><Dugme tur="ikincil" href="#nasil-calisir" genis>{a.nasilCalisir}</Dugme></div>
+      <div class="noktalar genis-ekran">{[0, 1].map((i) => <button type="button" data-nokta={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={doldur(a.slayt, { n: i + 1 })}><i /></button>)}</div>
+    </div>
+    <div class="hero-gorsel">
+      <div data-gorsel="0"><OrnekEv t={t} /></div>
+      <div class="lamba genis-ekran" data-gorsel="1" hidden><Foto ad="lamba" alt={a.lambaAlt} sizes="55vw" konum="30% 40%" /></div>
+    </div>
+  </section>
+
+  <section class="bolum gun" id="nasil-calisir"><div class="kap">
+    <h2>{a.gun.baslik}</h2><p class="gri">{a.gun.metin}</p>
+    <div class="grid ucler">{a.gun.anlar.map((g) => (
+      <article><Foto ad={g.foto} alt={g.alt} sizes="(min-width: 1024px) 384px, (min-width: 640px) 31vw, calc(100vw - 48px)" konum={konum[g.foto]} class="an-foto" /><p class="h3 saat">{g.saat}</p><h3>{g.baslik}</h3><p class="gri">{g.metin}</p></article>
+    ))}</div>
+  </div></section>
+
+  <section class="enerji"><div class="kap"><div class="kutu">
+    <div class="yazi"><h2 class="satirli">{a.enerji.baslik}</h2><p class="gri">{a.enerji.metin}</p><Dugme href={yol('enerji', dil)}>{a.enerji.dugme}</Dugme></div>
+    <div class="kart">
+      <div class="ust"><h3>{a.enerji.kart}</h3><p class="h3">{hafta.toplam} kWh</p></div><p class="kucuk gri">{a.enerji.not}</p>
+      <EnerjiGrafik cubuklar={hafta.cubuk} dil={dil} etiket={t.enerji.grafik} degerler enYuksek={115} />
+      <dl>{t.enerji.odalar.map((o, i) => <div><dt class="kucuk gri">{o}</dt><dd>{hafta.oda[i]} kWh</dd></div>)}</dl>
+    </div>
+  </div></div></section>
+
+  <section class="bolum setler" id="setler"><div class="kap">
+    <h2>{a.setler.baslik}</h2><p class="gri">{a.setler.metin}</p>
+    <div class="grid ucler">{setler.map((s) => <SetKarti t={t} set={s} />)}</div>
+  </div></section>
+
+  <section class="guvenlik" id="guvenlik"><div class="kap grid">
+    <Foto ad="veranda" alt={a.guvenlik.alt} sizes="(min-width: 1024px) 588px, calc(100vw - 48px)" konum="40% 50%" class="veranda" />
+    <div class="yazi"><h2 class="satirli">{a.guvenlik.baslik}</h2>
+      <ul>{a.guvenlik.maddeler.map((m) => <li><Ikon ad={m.ikon} /><div><h3>{m.baslik}</h3><p class="gri">{m.metin}</p></div></li>)}</ul>
+    </div>
+  </div></section>
+
+  <section class="bolum" id="urunler"><div class="kap">
+    <div class="baslik-satiri"><h2>{a.urunler.baslik}</h2><a class="tumu" href={yol('urunler', dil)}>{a.urunler.tumu}<Ikon ad="chevron-right" /></a></div>
+    <div class="grid dortler">{(['ampul', 'priz', 'kilit', 'termostat'] as UrunId[]).map((id) => <UrunKarti t={t} id={id} />)}</div>
+  </div></section>
+
+  <section class="kiraci"><div class="kap"><div class="bant">
+    <div class="yazi"><h2>{a.kiraci.baslik}</h2><p class="satirli">{a.kiraci.metin}</p><button type="button" data-pencere="set-kiraci" aria-haspopup="dialog">{a.kiraci.link}</button></div>
+    <Foto ad="koltuk" alt={a.kiraci.alt} sizes="(min-width: 1024px) 486px, calc(100vw - 48px)" konum="60% 40%" class="koltuk" />
+  </div></div></section>
+</Sablon>
+<style>
+  .hero { display: flex; flex-direction: column; gap: 40px; width: min(1200px, 100% - 2 * var(--kenar)); margin-inline: auto; }
+  .hero-gorsel { order: -1; }
+  .hero-metin p { margin-top: 12px; max-width: 36em; }
+  .dugmeler { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .gun .grid, .setler .grid { margin-top: var(--baslik-alti); }
+  .gun :global(.an-foto) { height: 230px; border-radius: var(--kose-kart); }
+  .saat { color: var(--murdum); margin-top: 20px; }
+  .gun h3 { font: 700 18px/28px var(--govde); margin-top: 4px; }
+  .gun h3 + p { margin-top: 4px; font-size: 16px; line-height: 26px; }
+  .enerji, .guvenlik, .kiraci { margin-top: var(--bolum); }
+  .guvenlik { scroll-margin-top: 100px; }
+  .kutu { background: var(--acik-pudra); border-radius: var(--kose-panel); padding: 32px 16px 16px; }
+  .kutu .yazi { padding-inline: 8px; }
+  .kutu .yazi p { margin: 14px 0 24px; max-width: 420px; }
+  .kart { margin-top: 32px; padding: 24px 20px; background: #fff; border-radius: var(--kose-kart-buyuk); }
+  .ust { display: flex; justify-content: space-between; }
+  .kart :global(.grafik) { margin-top: 24px; }
+  dl { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; }
+  dd { font-weight: 700; }
+  .guvenlik :global(.veranda) { height: 280px; border-radius: var(--kose-panel); }
+  .guvenlik ul { display: grid; gap: 22px; margin-top: 28px; }
+  .guvenlik li { display: flex; gap: 18px; }
+  .guvenlik li :global(svg) { color: var(--murdum); flex: none; margin-top: 2px; }
+  .guvenlik h3 { font: 700 18px/28px var(--govde); }
+  .guvenlik li p { font-size: 16px; line-height: 26px; max-width: 380px; }
+  .baslik-satiri { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .tumu { display: flex; align-items: center; gap: 6px; flex: none; min-height: 44px; font-weight: 700; color: var(--murdum); text-decoration: none; }
+  .tumu:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .tumu :global(svg) { transition: transform 0.25s var(--yumusak); }
+  .tumu:hover :global(svg) { transform: translateX(4px); }
+  .dortler { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 20px; }
+  .kiraci { padding-bottom: var(--bolum); }
+  .bant { display: grid; overflow: hidden; background: var(--murdum); color: #fff; border-radius: var(--kose-panel); }
+  .bant .yazi { padding: 32px 24px 24px; }
+  .bant p { margin-top: 12px; color: var(--murdum-ustu); }
+  .bant button { margin-top: 12px; min-height: 44px; font-weight: 700; color: var(--lamba-acik); text-align: left; }
+  .bant button:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .bant button:focus-visible { outline-color: var(--lamba); box-shadow: none; }
+  .bant :global(.koltuk) { height: 200px; }
+  @media (min-width: 640px) {
+    .ucler { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .setler .ucler { grid-template-columns: 1fr; }
+    .dortler { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .kutu { padding: 32px; } .kutu .yazi { padding: 0; }
+    .guvenlik :global(.veranda) { height: 380px; }
+    .bant { grid-template-columns: 1.3fr 1fr; } .bant :global(.koltuk) { height: 100%; }
+  }
+  @media (min-width: 1024px) {
+    .satirli { white-space: pre-line; }
+    .hero { display: grid; grid-template-columns: calc(50% - 60px) 1fr; gap: 0; width: 100%; height: 640px; }
+    .hero-metin { grid-area: 1 / 1; position: relative; padding: 122px 16px 0 max(var(--kenar), (100vw - 1200px) / 2); }
+    .hero-metin p { margin-top: 26px; max-width: none; font-size: 19px; line-height: 31px; white-space: pre-line; }
+    .slayt { min-height: 262px; animation: metin-gel 0.45s var(--yumusak); }
+    @keyframes metin-gel { from { opacity: 0; transform: translateY(12px); } }
+    .hero h1, .hero .h1 { white-space: pre; }
+    .dugmeler { gap: 16px; margin-top: 0; flex-wrap: nowrap; }
+    .noktalar { position: absolute; top: 542px; left: max(var(--kenar), (100vw - 1200px) / 2); display: flex; margin-left: -8px; }
+    .noktalar button { height: 44px; padding: 0 8px; min-width: 24px; }
+    .noktalar i { display: block; width: 8px; height: 8px; border-radius: 4px; background: #c9babd; transition: width 0.35s var(--yumusak), background 0.35s; }
+    .noktalar [aria-pressed='true'] i { width: 28px; background: var(--murdum); }
+    .hero-gorsel { grid-area: 1 / 2; order: 0; position: relative; }
+    .lamba { position: absolute; inset: 0; border-radius: var(--kose-hero) 0 0 var(--kose-hero); overflow: hidden; animation: perde 0.6s var(--yumusak); }
+    .lamba :global(.foto) { height: 100%; }
+    @keyframes perde { from { clip-path: inset(0 0 0 100%); } }
+    .ucler, .setler .ucler { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .gun :global(.an-foto) { height: 300px; }
+    .saat { margin-top: 22px; }
+    .kutu { display: grid; grid-template-columns: 1fr 516fr; grid-template-columns: minmax(0, 556fr) minmax(0, 516fr); align-items: center; padding: 44px 64px; min-height: 476px; }
+    .kutu .yazi { align-self: start; padding-top: 40px; }
+    .kutu .yazi p { margin: 16px 0 30px; }
+    .kart { margin-top: 0; padding: 32px; }
+    .kart :global(.grafik) { margin-top: 38px; gap: 19px; }
+    .kart :global(.grafik i) { border-radius: 8px; }
+    .guvenlik .grid { align-items: center; }
+    .guvenlik :global(.veranda) { grid-column: 1 / 7; height: 480px; }
+    .guvenlik .yazi { grid-column: 7 / -1; padding-left: 78px; }
+    .guvenlik ul { gap: 26px; margin-top: 32px; }
+    .dortler { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+    .bant { grid-template-columns: minmax(0, 714fr) minmax(0, 486fr); min-height: 292px; }
+    .bant .yazi { padding: 62px 24px 40px 64px; }
+    .bant button { margin-top: 14px; }
+  }
+</style>
+<script>import '../scripts/slider';</script>

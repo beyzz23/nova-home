@@ -1,0 +1,104 @@
+---
+/* Ana görsel. Telefonda mobil.psd "mobil_anasayfa" ekranı, masaüstünde web.psd "hero_ev" grubudur. */
+import Ev from './Ev.astro';
+import Ikon from './Ikon.astro';
+import Anahtar from './Anahtar.astro';
+import { yol, doldur, type Metin, type Sayfa, type Dil } from '../i18n';
+const { t } = Astro.props as { t: Metin };
+const acik = ['cati', 'cocuk', 'salon', 'mutfak'];
+const senaryolar = [['sabah', 'sun'], ['aksam', 'lamp'], ['gece', 'moon']] as const;
+const cihazlar = [['sarkit', 'lamp-ceiling', true], ['priz', 'plug', false], ['termostat', 'thermometer', true], ['kilit', 'lock', true]] as const;
+const buyukHarf = (s: string) => s.charAt(0).toLocaleUpperCase(t.dil) + s.slice(1);
+---
+<div class="ornek-ev">
+  <p class="selam mobil-ekran" data-selam>{t.ev.selam.aksam}</p>
+  <div class="panel" id="odalar" data-ev-panel data-zaman="aksam">
+    <div class="gok" aria-hidden="true">
+      <svg viewBox="0 0 640 200"><circle class="gunes" cx="70" cy="70" r="36" /><path class="ay" d="M130 50a36 36 0 1 0 34 50 30 30 0 0 1-34-50Z" /><g class="yildiz"><circle cx="30" cy="120" r="2.5" /><circle cx="150" cy="60" r="2.5" /><circle cx="540" cy="60" r="2.5" /><circle cx="620" cy="170" r="2.5" /><circle cx="600" cy="20" r="2.5" /></g></svg>
+    </div>
+    <div class="zemin"></div>
+    <div class="cizim">
+      <Ev t={t} acik={acik} />
+      <div class="etiket salon genis-ekran"><Ikon ad="sofa" /><p><span class="gri">{t.ev.odalar.salon}</span><b data-salon>{doldur(t.ev.salonDurum.acik, { n: 21 })}</b></p></div>
+      <div class="etiket kapi genis-ekran"><Ikon ad="lock" /><p><span class="gri">{t.ev.giris}</span><b data-kapi>{t.ev.kilitli}</b></p></div>
+    </div>
+    <p class="ozet mobil-ekran" role="status"><b data-ev-durum>{buyukHarf(doldur(t.ev.isikAcik, { n: 4 }))}, {t.ev.kapiKilitli}</b><span data-ev-isi>{doldur(t.ev.isi, { n: 21 })}</span></p>
+  </div>
+  <section class="senaryolar" aria-labelledby="senaryo-baslik">
+    <h2 class="h3" id="senaryo-baslik">{t.ev.senaryolar}</h2>
+    <div class="uclu">{senaryolar.map(([ad, ikon]) => <button type="button" data-senaryo={ad} aria-pressed={ad === 'aksam' ? 'true' : 'false'}><Ikon ad={ikon} />{t.ev.senaryo[ad]}</button>)}</div>
+  </section>
+  <section class="cihazlar mobil-ekran" id="cihazlar" aria-labelledby="cihaz-baslik">
+    <h2 class="h3" id="cihaz-baslik">{t.ev.cihazlar}</h2>
+    <ul>
+      {cihazlar.map(([ad, ikon, a]) => {
+        const c = t.ev.cihaz[ad];
+        return <li class:list={['cihaz', { acik: a }]} data-kart>
+          <Ikon ad={ikon} /><Anahtar acik={a} etiket={doldur(t.ev.cihazAnahtari, { ad: c.ad })} data-cihaz={ad} />
+          <a href={yol(c.sayfa as Sayfa, t.dil as Dil, c.bolum)}>{c.ad}</a><span class="kucuk" data-cihaz-durum>{doldur(a ? c.acik : c.kapali, { n: ad === 'sarkit' ? 70 : 21 })}</span>
+        </li>;
+      })}
+    </ul>
+    <p class="kucuk gri not">{t.ev.ornek}</p>
+  </section>
+</div>
+<style>
+  .selam { font: var(--h1); letter-spacing: -0.01em; margin: 4px 0 16px; }
+  .panel { --en: 240px; --ust: 8px; --zemin-y: calc(var(--ust) + var(--en) * 0.8); position: relative; height: 274px; border-radius: var(--kose-kart-buyuk); overflow: hidden; background: var(--murdum); transition: background 0.8s; scroll-margin-top: 90px; }
+  .panel[data-zaman='sabah'] { background: var(--gok-sabah); }
+  .panel[data-zaman='gece'] { background: var(--gok-gece); }
+  .cizim, .gok { position: absolute; left: calc(50% - var(--en) / 2); width: var(--en); top: var(--ust); }
+  .gok { top: 0; }
+  .gok svg { overflow: visible; }
+  .gunes { fill: var(--lamba-acik); } .ay { fill: var(--pudra); } .yildiz { fill: #ffe9c9; }
+  .gunes, .ay, .yildiz { opacity: 0; transition: opacity 0.6s, transform 0.9s var(--yumusak); }
+  .gunes, .ay { transform: translateY(70px); }
+  [data-zaman='sabah'] .gunes, [data-zaman='gece'] .ay, [data-zaman='gece'] .yildiz { opacity: 1; transform: none; }
+  .zemin { position: absolute; inset: var(--zemin-y) 0 0; background: var(--koyu-murdum); }
+  .ozet { position: absolute; left: 20px; right: 20px; bottom: 30px; display: flex; justify-content: space-between; gap: 12px; color: #fff; font-size: 16px; line-height: 22px; }
+  .ozet span { color: var(--lamba-acik); white-space: nowrap; }
+  .senaryolar h2, .cihazlar h2 { margin: 20px 0 10px; }
+  .uclu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .uclu button { min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; background: var(--acik-pudra); color: var(--metin); font: var(--dugme); transition: background 0.25s; }
+  .uclu button:hover { background: var(--pudra); }
+  .uclu button[aria-pressed='true'] { background: var(--lamba); }
+  .cihazlar { scroll-margin-top: 70px; }
+  .cihazlar ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
+  .cihaz { position: relative; min-height: 104px; padding: 12.5px 12.5px 8px; border: 1.5px solid var(--cizgi); border-radius: var(--kose-kart); transition: background 0.25s, border-color 0.25s; }
+  .cihaz.acik { background: var(--pudra); border-color: var(--pudra); }
+  .cihaz > :global(svg) { color: var(--murdum); }
+  .cihaz :global(.anahtar) { position: absolute; right: 10.5px; top: 2.5px; z-index: 1; }
+  .cihaz a { display: block; margin-top: 12px; font-weight: 700; font-size: 16px; line-height: 22px; text-decoration: none; }
+  .cihaz a::after { content: ''; position: absolute; inset: 0; border-radius: var(--kose-kart); }
+  .cihaz a:focus-visible { outline: none; box-shadow: none; }
+  .cihaz a:focus-visible::after { outline: 3px solid var(--murdum); outline-offset: 2px; }
+  .cihaz span { color: var(--kucuk-metin); }
+  .not { margin-top: 14px; }
+  @media (min-width: 640px) and (max-width: 1023.98px) {
+    .panel { --en: 400px; --ust: 24px; height: 424px; }
+    .cihazlar ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  @media (max-width: 359.98px) { .uclu button { flex-direction: column; gap: 2px; padding: 8px 0; } }
+  @media (min-width: 1024px) {
+    .ornek-ev { position: absolute; inset: 0; }
+    .panel { --en: min(640px, 100% - 60px); --en: clamp(480px, 44.5vw, 640px); --ust: 44px; height: 100%; border-radius: var(--kose-hero) 0 0 var(--kose-hero); }
+    .cizim, .gok { left: calc(50% - var(--en) / 2 - 14px); }
+    .zemin { top: calc(var(--ust) + var(--en) * 0.8); }
+    .etiket { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: var(--kose-dugme); background: #fff; pointer-events: none; }
+    .etiket :global(svg) { color: var(--murdum); }
+    .etiket span, .etiket b { display: block; font-size: 14px; line-height: 18px; }
+    .etiket b { line-height: 20px; }
+    .salon { left: -26px; top: 426px; }
+    .kapi { left: 81.3%; top: 360px; }
+    /* Sabah, akşam ve gece durumları (ev_sabah, ev_gece) zemin şeridindeki düğmelerle değişir */
+    .senaryolar { position: absolute; left: 0; right: 0; bottom: 18px; display: grid; justify-items: center; pointer-events: none; }
+    .senaryolar h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .uclu { gap: 4px; pointer-events: auto; }
+    .uclu button { min-height: 48px; padding: 0 18px; background: none; color: var(--murdum-ustu); font-weight: 400; }
+    .uclu button:hover { background: var(--murdum); }
+    .uclu button[aria-pressed='true'] { background: var(--murdum); color: var(--lamba-acik); font-weight: 700; }
+    .uclu button:focus-visible { outline-color: var(--lamba); box-shadow: none; }
+  }
+  @media (min-width: 1024px) and (max-width: 1399.98px) { .salon { top: 66%; } .kapi { left: auto; right: -20px; top: 56%; } }
+</style>
+<script>import '../scripts/ev';</script>

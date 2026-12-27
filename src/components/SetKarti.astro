@@ -1,0 +1,59 @@
+---
+import Dugme from './Dugme.astro';
+import Ikon from './Ikon.astro';
+import Cizim from './Cizim.astro';
+import { doldur, tl, type Metin, type Dil } from '../i18n';
+import { fiyat, tekTekTutar, type setler } from '../veri/urunler';
+interface Props { t: Metin; set: (typeof setler)[number] }
+const { t, set } = Astro.props;
+const dil = t.dil as Dil;
+const m = t.set[set.id];
+const ayri = tekTekTutar(set.icerik);
+---
+<article class:list={['set', { koyu: set.koyu }]}>
+  <h3>{m.ad}</h3><p class="metin">{m.metin}</p>
+  <dl>{set.icerik.map(([id, n]) => <div><dt>{t.urun[id].ad}</dt><dd>{n}</dd></div>)}</dl>
+  <div class="alt">
+    <p class="fiyat">{tl(set.fiyat, dil)}</p><p class="kucuk metin">{doldur(t.ana.setler.tekTek, { tutar: tl(ayri, dil) })}</p>
+    <Dugme tur={set.koyu ? 'ikincil' : 'birincil'} data-pencere={`set-${set.id}`} aria-haspopup="dialog">{t.ana.setler.dugme}<span class="gizli-metin">: {m.ad}</span></Dugme>
+  </div>
+</article>
+<dialog class="set-pencere" id={`set-${set.id}`} aria-labelledby={`set-${set.id}-ad`}>
+  <div class="ust"><h2 id={`set-${set.id}-ad`}>{m.sepetAdi}</h2><button type="button" class="ikon-dugme" data-kapat aria-label={t.ana.setler.kapat}><Ikon ad="x" /></button></div>
+  <ul>{set.icerik.map(([id, n]) => <li><div class="resim"><Cizim ad={id} boy={56} /></div><p><b>{t.urun[id].ad}</b><span class="kucuk gri">{t.urun[id].metin}</span><span class="kucuk gri">{doldur(t.ana.setler.adet, { n })}</span></p><span>{tl(fiyat[id] * n, dil)}</span></li>)}</ul>
+  <p class="h3 tutar">{tl(set.fiyat, dil)}</p><p class="gri">{doldur(t.ana.setler.kazanc, { tutar: tl(ayri - set.fiyat, dil) })}</p>
+  <Dugme data-sepete={set.id} class="ekle">{t.ana.setler.ekle}</Dugme>
+</dialog>
+<style>
+  .set { display: flex; flex-direction: column; padding: 28px 24px; border-radius: var(--kose-kart-buyuk); background: var(--acik-pudra); }
+  .metin { font-size: 16px; line-height: 25px; margin-top: 4px; color: var(--ikinci-metin); }
+  .kucuk.metin { font: var(--kucuk); margin: 2px 0 18px; }
+  .koyu { background: var(--murdum); color: #fff; }
+  .koyu .metin { color: var(--murdum-ustu); }
+  dl { margin-top: 20px; }
+  dl div { display: flex; justify-content: space-between; padding: 13px 0; font-size: 16px; line-height: 24px; border-bottom: 1px solid var(--cizgi); }
+  .koyu dl div { border-color: var(--set-cizgi); }
+  dd { font-weight: 700; }
+  .alt { margin-top: auto; padding-top: 28px; }
+  .fiyat { font: 700 28px/34px var(--baslik); }
+  .koyu :global(:focus-visible) { outline-color: var(--lamba); }
+  .set-pencere { margin: auto; width: min(520px, 100% - 32px); max-height: calc(100dvh - 32px); padding: 24px; border-radius: var(--kose-panel); overflow-y: auto; }
+  .set-pencere[open] { animation: gel 0.3s var(--yumusak); }
+  @keyframes gel { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
+  .ust { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .ust h2 { font: 700 28px/34px var(--baslik); }
+  li { display: grid; grid-template-columns: 72px 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--cizgi); }
+  li b, li p span { display: block; }
+  .resim { height: 72px; display: grid; place-items: center; background: var(--pudra); border-radius: 16px; }
+  .tutar { margin-top: 20px; }
+  .set-pencere :global(.ekle) { margin-top: 18px; width: 100%; }
+  @media (min-width: 1024px) { .set { padding: 32px; min-height: 492px; } .set-pencere { padding: 32px; } }
+</style>
+<script>
+  import { hepsi, sec, pencere } from '../scripts/ortak';
+  hepsi('[data-pencere]').forEach((d) => {
+    const p = pencere(sec<HTMLDialogElement>('#' + d.dataset.pencere)!);
+    d.addEventListener('click', () => p.showModal());
+    sec('[data-kapat]', p)!.addEventListener('click', () => p.close());
+  });
+</script>

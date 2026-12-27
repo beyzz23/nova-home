@@ -1,0 +1,33 @@
+---
+/* Çubuk grafik. Ana sayfadaki kart ve Enerji ekranı aynı bileşeni kullanır. */
+import { sayi, type Dil } from '../i18n';
+interface Props { cubuklar: (string | number)[][]; dil: Dil; etiket: string; degerler?: boolean; enYuksek: number }
+const { cubuklar, dil, etiket, degerler = false, enYuksek } = Astro.props;
+const tepe = Math.max(...cubuklar.map((c) => Number(c[1])));
+---
+<ol class:list={['grafik', { degerler }]} style={`--tepe:${enYuksek}px`} aria-label={etiket} data-grafik>
+  {cubuklar.map(([ad, deger]) => (
+    <li class:list={{ tepe: deger === tepe }}>
+      <span class="deger">{sayi(Number(deger), dil)}</span><i style={`height:${(Number(deger) / tepe) * 100}%`}></i><span class="ad">{ad}</span>
+    </li>
+  ))}
+</ol>
+<style is:global>
+  .grafik { display: flex; justify-content: space-between; gap: 4.5px; font: var(--kucuk); }
+  .grafik li { flex: 1; display: grid; grid-template-rows: calc(var(--tepe) + 26px) auto; justify-items: center; position: relative; color: var(--ikinci-metin); }
+  .grafik i { grid-row: 1; grid-column: 1; align-self: end; width: 100%; max-height: var(--tepe); border-radius: 9px; background: var(--murdum); transform-origin: bottom; transition: height 0.6s var(--yumusak); }
+  .grafik .deger { grid-row: 1; grid-column: 1; align-self: start; }
+  .grafik .ad { grid-row: 2; margin-top: 6px; }
+  .grafik .tepe { color: var(--metin); font-weight: 700; }
+  .grafik .tepe i { background: var(--lamba); }
+  .grafik:not(.degerler) li { grid-template-rows: var(--tepe) auto; }
+  .grafik:not(.degerler) .deger { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* Görünür alana girince çubuklar sırayla yükselir */
+  .grafik.yuksel i { animation: yuksel 0.7s var(--yumusak) backwards; }
+  .grafik.yuksel li:nth-child(2) i { animation-delay: 60ms; } .grafik.yuksel li:nth-child(3) i { animation-delay: 120ms; } .grafik.yuksel li:nth-child(4) i { animation-delay: 180ms; } .grafik.yuksel li:nth-child(5) i { animation-delay: 240ms; } .grafik.yuksel li:nth-child(6) i { animation-delay: 300ms; } .grafik.yuksel li:nth-child(7) i { animation-delay: 360ms; }
+  @keyframes yuksel { from { transform: scaleY(0); } }
+</style>
+<script>
+  const izle = new IntersectionObserver((k) => k.forEach((g) => { if (g.isIntersecting) { g.target.classList.add('yuksel'); izle.unobserve(g.target); } }), { threshold: 0.4 });
+  document.querySelectorAll('[data-grafik]').forEach((g) => izle.observe(g));
+</script>
