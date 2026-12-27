@@ -1,0 +1,16 @@
+---
+import Ikon from './Ikon.astro';
+interface Props { parcalar: { ad: string; href?: string }[]; etiket: string; class?: string }
+const { parcalar, etiket, class: sinif } = Astro.props;
+---
+<nav class:list={['yol', sinif]} aria-label={etiket}>
+  <ol>{parcalar.map((p, i) => <li>{i > 0 && <Ikon ad="chevron-right" boy={16} />}{p.href ? <a href={p.href}>{p.ad}</a> : <span aria-current="page">{p.ad}</span>}</li>)}</ol>
+</nav>
+<style>
+  .yol { padding-top: 8px; font: var(--kucuk); }
+  ol, li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  a { color: var(--ikinci-metin); text-decoration: none; padding-block: 11px; }
+  a:hover { color: var(--metin); text-decoration: underline; text-underline-offset: 4px; }
+  span { font-weight: 700; }
+  @media (min-width: 1024px) { .yol { padding-top: 9px; } }
+</style>

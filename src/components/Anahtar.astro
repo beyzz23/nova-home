@@ -1,0 +1,13 @@
+---
+interface Props { acik: boolean; etiket: string; [veri: string]: unknown }
+const { acik, etiket, ...diger } = Astro.props;
+---
+<button type="button" class="anahtar" role="switch" aria-checked={String(acik) as 'true' | 'false'} aria-label={etiket} {...diger}><span></span></button>
+<style>
+  /* Görünen anahtar 52 × 32 px, dokunma alanı 44 px yüksek */
+  .anahtar { width: 52px; height: 44px; display: grid; align-items: center; flex: none; }
+  span { display: block; width: 52px; height: 32px; border-radius: 16px; background: var(--anahtar-kapali); transition: background 0.25s; }
+  span::after { content: ''; display: block; width: 24px; height: 24px; margin: 4px; border-radius: 50%; background: #fff; transition: transform 0.3s var(--yumusak), background 0.25s; }
+  [aria-checked='true'] span { background: var(--murdum); }
+  [aria-checked='true'] span::after { transform: translateX(20px); background: var(--lamba-acik); }
+</style>

@@ -1,0 +1,11 @@
+---
+interface Props { kisi: string; boy?: number; halka?: boolean }
+const { kisi, boy = 48, halka = false } = Astro.props;
+const renkler: Record<string, string[]> = { elif: ['#5a2a3e', '#e9b48f', '#2b1a21'], deniz: ['#b4553f', '#d99a73', '#4a2a1c'], ada: ['#f3a65b', '#f0c3a0', '#6b3a22'] };
+const [zemin, ten, sac] = renkler[kisi] ?? ['#4f6f55', '#e9b48f', '#2b1a21'];
+---
+<svg viewBox="0 0 56 56" width={boy} height={boy} aria-hidden="true">
+  <circle cx="28" cy="28" r="28" fill={zemin} /><path d="M12.6 51.3a16 15 0 0 1 30.8 0A28 28 0 0 1 12.6 51.3Z" fill="#fff" fill-opacity=".85" /><path d="M15 25a13 13 0 0 1 26 0v7H15Z" fill={sac} /><circle cx="28" cy="28" r="10" fill={ten} /><path d="M18 25q6-1 9-6 4 5 11 6-1-10-10-10t-10 10Z" fill={sac} /><path d="M25 32q3 3 6 0" stroke="#2b1a21" stroke-width="1.6" fill="none" stroke-linecap="round" />
+  {halka && <circle cx="28" cy="28" r="26.5" fill="none" stroke="#fff" stroke-width="3" />}
+</svg>
+<style>svg { flex: none; }</style>

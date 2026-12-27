@@ -1,0 +1,36 @@
+---
+import Cizim from './Cizim.astro';
+import { yol, tl, type Metin, type Dil } from '../i18n';
+import { fiyat, type UrunId } from '../veri/urunler';
+interface Props { t: Metin; id: UrunId; metin?: string; satinAl?: boolean }
+const { t, id, metin, satinAl = false } = Astro.props;
+const dil = t.dil as Dil;
+const u = t.urun[id];
+const href = id === 'sarkit' ? yol('sarkit', dil) : yol('urunler', dil, 'nova-' + id);
+---
+<article class="urun" id={satinAl ? 'nova-' + id : undefined}>
+  <div class="cizim"><Cizim ad={id} boy={150} /></div>
+  <h3>{satinAl && id !== 'sarkit' ? u.ad : <a href={href}>{u.ad}</a>}</h3>
+  <p class="gri aciklama">{metin ?? u.metin}</p>
+  <p class="fiyat">{tl(fiyat[id], dil)}</p>
+  {satinAl && <button type="button" class="dugme ikincil ekle" data-sepete={id}>{t.urunler.ekle}<span class="gizli-metin">, {u.ad}</span></button>}
+</article>
+<style>
+  .urun { position: relative; scroll-margin-top: 100px; }
+  .cizim { height: 180px; display: grid; place-items: center; background: var(--pudra); border-radius: var(--kose-kart); }
+  .cizim :global(svg) { transition: transform 0.5s var(--yumusak); }
+  .urun:hover .cizim :global(svg) { transform: translateY(-6px) scale(1.04); }
+  .urun:target .cizim { background: var(--lamba-acik); }
+  h3 { margin-top: 20px; }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--kose-kart); }
+  h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  h3 a:focus-visible { outline: none; box-shadow: none; }
+  h3 a:focus-visible::after { outline: 3px solid var(--murdum); outline-offset: 4px; }
+  .aciklama { margin-top: 4px; font-size: 16px; line-height: 25px; }
+  .fiyat { margin-top: 10px; font-weight: 700; }
+  .ekle { margin-top: 16px; position: relative; z-index: 1; }
+  @media (max-width: 1023.98px) { .cizim :global(svg) { width: 116px; height: 116px; } }
+  @media (max-width: 479.98px) { .cizim { height: 140px; } .ekle { min-width: 0; width: 100%; } }
+  @media (min-width: 1024px) { .cizim { height: 236px; } }
+</style>

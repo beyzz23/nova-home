@@ -1,0 +1,12 @@
+---
+import type { UrunId } from '../veri/urunler';
+interface Props { ad: UrunId; boy: number }
+const { ad, boy } = Astro.props;
+---
+<svg viewBox="0 0 120 120" width={boy} height={boy} aria-hidden="true">
+  {ad === 'ampul' && <><path d="M60 14a34 34 0 0 0-20 61c5 4 7 9 7 15h26c0-6 2-11 7-15A34 34 0 0 0 60 14Z" fill="var(--lamba-acik)" /><path d="M48 90h24v8H48zM50 101h20v7H50z" fill="var(--murdum)" /><path d="M55 111h10v4H55z" fill="var(--murdum)" /><path d="M42 48a18 18 0 0 1 14-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" /></>}
+  {ad === 'priz' && <><rect x="20" y="20" width="80" height="80" rx="20" fill="#fff" /><circle cx="60" cy="60" r="28" fill="#f0e4dd" /><circle cx="49" cy="60" r="5" fill="var(--murdum)" /><circle cx="71" cy="60" r="5" fill="var(--murdum)" /><circle cx="88" cy="32" r="4" fill="var(--lamba)" /></>}
+  {ad === 'kilit' && <><rect x="36" y="10" width="48" height="100" rx="24" fill="var(--murdum)" /><circle cx="60" cy="40" r="15" fill="var(--lamba)" /><path d="M60 32v9" stroke="var(--murdum)" stroke-width="4" stroke-linecap="round" /><rect x="52" y="66" width="16" height="32" rx="8" fill="#8a5568" /></>}
+  {ad === 'termostat' && <><circle cx="60" cy="60" r="46" fill="#fff" /><circle cx="60" cy="60" r="36" fill="none" stroke="#ede0d9" stroke-width="7" /><path d="M34.5 85.5A36 36 0 1 1 93 45" fill="none" stroke="var(--lamba)" stroke-width="7" stroke-linecap="round" /><text x="60" y="69" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="700" font-size="25" fill="var(--metin)">21°</text></>}
+  {ad === 'sarkit' && <><path d="M60 0v34" stroke="var(--murdum)" stroke-width="4" /><rect x="50" y="32" width="20" height="12" rx="3" fill="var(--murdum)" /><path d="M60 42c-30 0-48 14-48 32 0 12 8 21 20 25h56c12-4 20-13 20-25 0-18-18-32-48-32Z" fill="var(--lamba-acik)" /><path d="M20 62h80M13 74h94M17 86h86" stroke="var(--lamba)" stroke-width="2" /><path d="M32 99h56" stroke="#fff" stroke-width="5" stroke-linecap="round" /></>}
+</svg>

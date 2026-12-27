@@ -1,0 +1,10 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+interface Props { ad: string; boy?: number; class?: string }
+const { ad, boy = 24, class: sinif } = Astro.props;
+// Lucide ikonları derleme sırasında satır içi SVG olarak eklenir.
+const svg = readFileSync(join(process.cwd(), 'node_modules/lucide-static/icons', `${ad}.svg`), 'utf8');
+const ic = svg.replace(/<!--[\s\S]*?-->/g, '').replace(/<svg[\s\S]*?>/, '').replace('</svg>', '').trim();
+---
+<svg class={sinif} width={boy} height={boy} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ic} />
