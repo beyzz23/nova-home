@@ -209,7 +209,7 @@ export const tr = {
 
   hakkinda: {
     baslik: 'Nova Home hakkında',
-    giris: 'Nova Home; ışık, ısı, priz ve kapı kilidini tek uygulamada toplayan kurgusal bir akıllı ev markasıdır. Türkan Beyza Çifci tarafından Grafik Animasyon 1 dersinde tasarlandı, final projesi olarak çalışan bir web sitesine dönüştürüldü.',
+    giris: 'Nova Home; ışık, ısı, priz ve kapı kilidini tek uygulamada toplayan kurgusal bir akıllı ev markasıdır. Türkan Beyza Çifçi tarafından Grafik Animasyon 1 dersinde tasarlandı, final projesi olarak çalışan bir web sitesine dönüştürüldü.',
     bolumler: [
       { id: 'magazalar', baslik: 'Mağazalar', metin: ['Örnek mağaza: Örnek Mah. Deneme Cad. No: 1, Antalya. Her gün 10.00 – 20.00 arasında açıktır. Adres ve saatler proje için yazılmıştır, gerçek bir mağaza yoktur.'] },
       { id: 'iade', baslik: 'İade ve garanti', metin: ['Ürünler 30 gün içinde iade edilir, kargo ücretsizdir. Bütün cihazlar 2 yıl garantilidir.', 'Bu koşullar tasarımın parçasıdır. Sitede satış yapılmaz.'] },

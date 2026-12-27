@@ -211,7 +211,7 @@ export const en: Metin = {
 
   hakkinda: {
     baslik: 'About Nova Home',
-    giris: 'Nova Home is a fictional smart home brand that brings lights, heating, plugs and the door lock into one app. Türkan Beyza Çifci designed it for the Graphic Animation 1 course and turned it into a working website as a final project.',
+    giris: 'Nova Home is a fictional smart home brand that brings lights, heating, plugs and the door lock into one app. Türkan Beyza Çifçi designed it for the Graphic Animation 1 course and turned it into a working website as a final project.',
     bolumler: [
       { id: 'magazalar', baslik: 'Stores', metin: ['Sample store: Örnek Mah. Deneme Cad. No: 1, Antalya. Open every day 10:00 – 20:00. The address and hours were written for the project, there is no real store.'] },
       { id: 'iade', baslik: 'Returns and warranty', metin: ['Products can be returned within 30 days and delivery is free. Every device has a 2-year warranty.', 'These terms are part of the design. Nothing is sold on this site.'] },

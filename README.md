@@ -4,7 +4,7 @@ Işık, ısı, priz ve kapı kilidini tek uygulamada toplayan kurgusal bir akıl
 
 **Canlı site:** https://beyzz23.github.io/nova-home/
 
-Türkan Beyza Çifci, 20261129040
+Türkan Beyza Çifçi, 20261129040
 
 ## Sayfalar
 
