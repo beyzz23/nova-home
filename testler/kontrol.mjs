@@ -108,7 +108,7 @@ const akislar = {
     await s.click('[data-menu-ac]'); bak('Hamburger menü açılır', await s.$eval('#mobil-menu', (d) => d.open));
     await s.keyboard.press('Escape'); bak('Esc menüyü kapatır', !(await s.$eval('#mobil-menu', (d) => d.open)));
     bak('Odak menü düğmesine döner', await s.evaluate(() => document.activeElement.hasAttribute('data-menu-ac')));
-    await s.click('[data-menu-ac]'); await s.click('[data-menu-kapat]'); bak('Kapat düğmesi çalışır', !(await s.$eval('#mobil-menu', (d) => d.open)));
+    await s.click('[data-menu-ac]'); await s.waitForSelector('[data-menu-kapat]', { visible: true }); await s.$eval('#mobil-menu', (m) => Promise.all(m.getAnimations().map((x) => x.finished))); await s.click('[data-menu-kapat]'); bak('Kapat düğmesi çalışır', !(await s.$eval('#mobil-menu', (d) => d.open)));
     await s.click('[data-senaryo=gece]'); bak('Gece senaryosu ışıkları söndürür', (await s.$$('.oda.acik')).length === 0);
     bak('Durum metni değişir', (await s.$eval('[data-ev-durum]', (e) => e.textContent)) === 'Işıklar kapalı, kapı kilitli', await s.$eval('[data-ev-durum]', (e) => e.textContent));
     await s.click('[data-cihaz=sarkit]'); bak('Sarkıt anahtarı salonu yakar', (await s.$$('.oda.acik[data-oda=salon]')).length === 1);
