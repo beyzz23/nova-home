@@ -95,6 +95,23 @@ export const tr = {
     baslik2: 'Akşamı lambanız\nkarşılasın.',
     metin2: 'Gün batımında kendiliğinden yanan sarkıt lamba.\nParlaklığını saate göre ayarlar, siz unutabilirsiniz.',
     setleriInceleyin: 'Setleri inceleyin', nasilCalisir: 'Nasıl çalışır?', lambaAlt: 'Karanlık odada sıcak beyaz yanan, yatay çizgili cam sarkıt lamba',
+    villa: {
+      baslik: 'Kapı açık, içeri buyurun', metin: 'Bu ev Nova Home ile çalışıyor. Çevresinde dönün, bahçesinde yürüyün, sonra kapıdan girip odalarını gezin.',
+      etiket: 'Üç boyutlu akıllı villa', tuval: 'Üç boyutlu villa. Ok tuşlarıyla dönün ya da yürüyün, artı ve eksiyle yaklaşıp uzaklaşın.',
+      gir: 'Evin İçine Gir', cik: 'Dışarı çıkın', cevre: 'Çevresinde dönün', yuru: 'Bahçede yürüyün', gezinme: 'Gezinme biçimi', odalarEtiketi: 'Odalar',
+      yaklas: 'Yaklaşın', uzaklas: 'Uzaklaşın', tamEkran: 'Tam ekran', kucult: 'Tam ekrandan çıkın', ileri: 'İleri yürüyün', geri: 'Geri yürüyün', sol: 'Sola dönün', sag: 'Sağa dönün',
+      baslat: 'Villayı açın', hazirlaniyor: 'Villa hazırlanıyor', acilmadi: 'Tarayıcınız üç boyutlu villayı açamadı. Görselde evin akşam halini görüyorsunuz.', gorsel: 'Akşam ışıkları yanan, havuzlu ve bahçeli modern villa',
+      ipucu: { dondur: 'Sürükleyerek çevresinde dönün. Eve yaklaşınca giriş düğmesi belirir.', yuru: 'Gitmek istediğiniz yere dokunun ya da W, A, S, D tuşlarıyla yürüyün.', ic: 'Odayı seçin ya da zemine dokunarak yürüyün. Çevreye bakmak için sürükleyin.' },
+      odalar: {
+        hol: { ad: 'Giriş', metin: 'Telefonunuz yaklaşınca Nova Kilit açılır, holün ışığı yanar.' },
+        salon: { ad: 'Salon', metin: 'Nova Sarkıt gün batımında kendiliğinden yanar.' },
+        mutfak: { ad: 'Mutfak', metin: 'Nova Termostat mutfağı kahveden önce ısıtır.' },
+        calisma: { ad: 'Çalışma', metin: 'Nova Priz masadaki cihazların tüketimini ölçer.' },
+        yatak: { ad: 'Yatak odası', metin: 'Tek dokunuşla bütün evin ışıkları söner.' },
+        cocuk: { ad: 'Çocuk odası', metin: 'Nova Ampul uyku saatinde yavaş yavaş kısılır.' },
+        banyo: { ad: 'Banyo', metin: 'Isı sabah yükselir, siz çıkınca düşer.' },
+      },
+    },
     gun: {
       baslik: 'Evde sıradan bir gün', metin: 'Bir kez kurarsınız. Gerisini saat, konum ve hareket halleder.',
       anlar: [
@@ -237,6 +254,7 @@ export const tr = {
       { id: 'cerezler', baslik: 'Çerez tercihleri', metin: ['Site çerez kullanmaz, ziyaretçi ölçümü yapmaz. Tarayıcınızda duran bilgileri aşağıdaki düğmeyle silebilirsiniz.'] },
     ],
     sil: 'Kayıtlı bilgileri silin', silindi: 'Bu tarayıcıdaki Nova Home bilgileri silindi.',
+    kaynakVilla: 'Ana sayfadaki villanın yapısı bu proje için Blender’da modellendi, ışığı Cycles ile hesaplandı. Mobilya, bitki, doku ve gökyüzü dosyaları Poly Haven ve ambientCG arşivlerinden CC0 lisansıyla alındı. Tarayıcıda three.js (MIT) ile çizilir.',
     kaynak: 'Görsel ve font kaynakları', kaynakMetin: 'Fotoğraflar Open Images veri setinden, CC BY 2.0 lisansıyla alındı. Kırpıldı ve WebP/AVIF biçimine dönüştürüldü.', kaynakFont: 'Fontlar: Bricolage Grotesque ve Instrument Sans (SIL Open Font License 1.1). İkonlar: Lucide (ISC). Ev kesiti ve ürün çizimleri bu proje için hazırlandı.', yazar: 'fotoğraf:',
   },
 

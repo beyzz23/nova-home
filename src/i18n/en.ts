@@ -97,6 +97,23 @@ export const en: Metin = {
     baslik2: 'Let the lamp\ngreet the evening.',
     metin2: 'A pendant lamp that switches on at sunset.\nIt dims itself through the night, so you can forget it.',
     setleriInceleyin: 'See the sets', nasilCalisir: 'How it works', lambaAlt: 'Ribbed glass pendant lamp glowing warm white in a dark room',
+    villa: {
+      baslik: 'The door is open, come in', metin: 'This house runs on Nova Home. Circle it, walk around the garden, then go in and look at every room.',
+      etiket: 'Smart villa in 3D', tuval: '3D villa. Use the arrow keys to turn or walk, plus and minus to zoom.',
+      gir: 'Step Inside', cik: 'Go outside', cevre: 'Circle the house', yuru: 'Walk the garden', gezinme: 'How to move', odalarEtiketi: 'Rooms',
+      yaklas: 'Zoom in', uzaklas: 'Zoom out', tamEkran: 'Full screen', kucult: 'Leave full screen', ileri: 'Walk forward', geri: 'Walk back', sol: 'Turn left', sag: 'Turn right',
+      baslat: 'Open the villa', hazirlaniyor: 'Getting the villa ready', acilmadi: 'Your browser could not open the 3D villa. The picture shows the house in the evening.', gorsel: 'Modern villa with a pool and garden, lit up in the evening',
+      ipucu: { dondur: 'Drag to circle the house. Get closer and the way in appears.', yuru: 'Tap where you want to go, or walk with W, A, S and D.', ic: 'Pick a room, or tap the floor to walk. Drag to look around.' },
+      odalar: {
+        hol: { ad: 'Hall', metin: 'Nova Lock opens as your phone gets close, and the hall light comes on.' },
+        salon: { ad: 'Living room', metin: 'Nova Pendant switches itself on at sunset.' },
+        mutfak: { ad: 'Kitchen', metin: 'Nova Thermostat warms the kitchen before coffee.' },
+        calisma: { ad: 'Study', metin: 'Nova Plug measures what the desk uses.' },
+        yatak: { ad: 'Bedroom', metin: 'One tap turns off every light in the house.' },
+        cocuk: { ad: 'Kids’ room', metin: 'Nova Bulb dims slowly at bedtime.' },
+        banyo: { ad: 'Bathroom', metin: 'The heating goes up in the morning and down when you leave.' },
+      },
+    },
     gun: {
       baslik: 'An ordinary day at home', metin: 'You set it up once. Time, location and movement take care of the rest.',
       anlar: [
@@ -239,6 +256,7 @@ export const en: Metin = {
       { id: 'cerezler', baslik: 'Cookie choices', metin: ['The site uses no cookies and does not measure visitors. You can clear what is stored in your browser with the button below.'] },
     ],
     sil: 'Clear stored data', silindi: 'Nova Home data in this browser has been cleared.',
+    kaynakVilla: 'The villa on the home page was modelled for this project in Blender and lit with Cycles. Furniture, plants, textures and skies come from Poly Haven and ambientCG under the CC0 licence. It is drawn in the browser with three.js (MIT).',
     kaynak: 'Image and font credits', kaynakMetin: 'Photos come from the Open Images dataset under the CC BY 2.0 licence. They were cropped and converted to WebP/AVIF.', kaynakFont: 'Fonts: Bricolage Grotesque and Instrument Sans (SIL Open Font License 1.1). Icons: Lucide (ISC). The house cutaway and product drawings were made for this project.', yazar: 'photo by',
   },
 

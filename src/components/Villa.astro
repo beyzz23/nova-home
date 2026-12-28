@@ -1,0 +1,128 @@
+---
+/* Üç boyutlu villa. Sahne, bölüm görününce ve kullanıcı sayfayla ilgilenince yüklenir; o ana kadar afiş görünür. */
+import Ikon from './Ikon.astro';
+import Dugme from './Dugme.astro';
+import { type Metin } from '../i18n';
+const { t } = Astro.props as { t: Metin };
+const v = t.ana.villa;
+const kok = `${import.meta.env.BASE_URL.replace(/\/*$/, '')}/villa/`;
+const zamanlar = [['sabah', 'sun'], ['aksam', 'lamp'], ['gece', 'moon']] as const;
+const odalar = Object.entries(v.odalar);
+const yonler = [['ileri', 'chevron-up'], ['sol', 'chevron-left'], ['geri', 'chevron-down'], ['sag', 'chevron-right']] as const;
+---
+<section class="bolum villa" id="villa" aria-labelledby="villa-baslik"><div class="kap">
+  <div class="ust">
+    <div><h2 id="villa-baslik">{v.baslik}</h2><p class="gri">{v.metin}</p></div>
+    <div class="zaman" role="group" aria-label={t.ev.senaryolar}>{zamanlar.map(([ad, ikon]) => <button type="button" data-villa-zaman={ad} aria-pressed={ad === 'aksam' ? 'true' : 'false'}><Ikon ad={ikon} />{t.ev.senaryo[ad]}</button>)}</div>
+  </div>
+  <div class="sahne" data-villa data-kok={kok} data-kip="dondur" role="group" aria-label={v.etiket}>
+    <picture><source media="(max-width: 639.98px)" srcset={`${kok}afis-dik.webp`} /><img src={`${kok}afis.webp`} alt={v.gorsel} width="1920" height="1056" loading="lazy" decoding="async" data-villa-afis /></picture>
+    <canvas data-villa-tuval tabindex="0" role="application" aria-label={v.tuval} hidden></canvas>
+    <div class="yukleme" data-villa-yukleme hidden><p>{v.hazirlaniyor} <b data-villa-oran></b></p><i><b data-villa-cubuk></b></i></div>
+    <div class="ortada" data-villa-baslat hidden><Dugme>{v.baslat}</Dugme></div>
+    <p class="uyari" data-villa-uyari role="status" hidden>{v.acilmadi}</p>
+    <div class="denetim" data-villa-denetim hidden>
+      <div class="kipler" role="group" aria-label={v.gezinme} data-villa-kipler>
+        <button type="button" data-villa-kip="dondur" aria-pressed="true"><Ikon ad="rotate-3d" />{v.cevre}</button>
+        <button type="button" data-villa-kip="yuru" aria-pressed="false"><Ikon ad="footprints" />{v.yuru}</button>
+      </div>
+      <div class="oda-notu" aria-live="polite" data-villa-notlar>{odalar.map(([ad, o]) => <p data-not={ad} hidden><b>{o.ad}</b><span>{o.metin}</span></p>)}</div>
+      <div class="araclar">
+        <button type="button" data-villa-ekran aria-label={v.tamEkran} data-ac={v.tamEkran} data-kapat={v.kucult} aria-pressed="false"><Ikon ad="maximize" /><Ikon ad="minimize" /></button>
+        <button type="button" data-villa-yaklas="0.82" aria-label={v.yaklas}><Ikon ad="plus" /></button>
+        <button type="button" data-villa-yaklas="1.22" aria-label={v.uzaklas}><Ikon ad="minus" /></button>
+      </div>
+      <div class="yonler">{yonler.map(([ad, ikon]) => <button type="button" class={ad} data-villa-yon={ad} aria-label={v[ad]}><Ikon ad={ikon} /></button>)}</div>
+      <div class="giris" data-villa-giris hidden><Dugme data-villa-gir><Ikon ad="door-open" />{v.gir}</Dugme></div>
+    </div>
+  </div>
+  <div class="alt">
+    <div class="odalar" role="group" aria-label={v.odalarEtiketi} data-villa-odalar hidden>
+      {odalar.map(([ad, o]) => <button type="button" data-villa-oda={ad} aria-pressed="false">{o.ad}</button>)}
+      <button type="button" class="cik" data-villa-cik><Ikon ad="log-out" boy={20} />{v.cik}</button>
+    </div>
+    <p class="kucuk gri ipucu" data-villa-ipuclari>{Object.entries(v.ipucu).map(([k, m]) => <span data-ipucu={k} hidden={k !== 'dondur'}>{m}</span>)}</p>
+  </div>
+</div></section>
+<style>
+  .villa { scroll-margin-top: 20px; }
+  .ust { display: grid; gap: 20px; }
+  .ust p { margin-top: 10px; max-width: 620px; }
+  button { font: var(--dugme); }
+  .zaman { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .zaman button { min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; background: var(--acik-pudra); color: var(--metin); transition: background 0.25s; }
+  .zaman button:hover { background: var(--pudra); }
+  .zaman button[aria-pressed='true'] { background: var(--lamba); color: var(--koyu-yazi); }
+
+  .sahne { position: relative; height: 480px; margin-top: 24px; border-radius: var(--kose-panel); overflow: hidden; background: var(--koyu-murdum); isolation: isolate; }
+  .sahne img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sahne img { transition: opacity 0.7s; }
+  .sahne.acik img { opacity: 0; }
+  canvas { cursor: grab; touch-action: pan-y; outline: none; user-select: none; -webkit-user-select: none; }
+  canvas:active { cursor: grabbing; }
+  .sahne:has(canvas:focus-visible)::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--lamba); border-radius: inherit; pointer-events: none; }
+  [hidden] { display: none !important; }
+
+  .yukleme { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; width: min(280px, 100% - 48px); padding: 14px 18px 16px; border-radius: var(--kose-dugme); background: var(--koyu-murdum); color: #fff; font-size: 16px; line-height: 22px; }
+  .yukleme p { display: flex; justify-content: space-between; gap: 12px; }
+  .yukleme p b { color: var(--lamba-acik); font-variant-numeric: tabular-nums; }
+  .yukleme i { display: block; height: 6px; margin-top: 10px; border-radius: 3px; background: var(--set-cizgi); overflow: hidden; }
+  .yukleme i b { display: block; height: 100%; border-radius: 3px; background: var(--lamba); transform-origin: left; transform: scaleX(0); transition: transform 0.4s; }
+  .ortada { position: absolute; inset: auto 0 24px; display: grid; justify-content: center; }
+  .uyari { position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 12px 16px; border-radius: var(--kose-dugme); background: var(--koyu-murdum); color: #fff; font-size: 16px; line-height: 24px; }
+
+  .denetim { position: absolute; inset: 0; pointer-events: none; }
+  .denetim button { pointer-events: auto; }
+  .kipler, .araclar button, .yonler button, .oda-notu p { background: var(--koyu-murdum); color: var(--murdum-ustu); }
+  .kipler { position: absolute; left: 12px; top: 12px; display: flex; gap: 4px; padding: 4px; border-radius: 18px; }
+  .kipler button { min-height: 44px; min-width: 44px; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-radius: 14px; color: inherit; font-weight: 400; font-size: 14px; }
+  .kipler :global(svg) { display: none; }
+  .kipler button:hover { background: var(--murdum); }
+  .kipler button[aria-pressed='true'] { background: var(--murdum); color: var(--lamba-acik); font-weight: 700; }
+  .denetim button:focus-visible { outline-color: var(--lamba); box-shadow: 0 0 0 2px var(--koyu-murdum); }
+  .araclar { position: absolute; right: 12px; bottom: 12px; display: grid; gap: 6px; }
+  .araclar button, .yonler button { width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--kose-dugme); }
+  .araclar button:hover, .yonler button:hover { background: var(--murdum); }
+  .araclar [data-villa-ekran] :global(svg + svg), .araclar [aria-pressed='true'] :global(svg) { display: none; }
+  .araclar [aria-pressed='true'] :global(svg + svg) { display: block; }
+  .oda-notu { position: absolute; left: 12px; top: 12px; right: 12px; }
+  .oda-notu p { width: fit-content; max-width: 360px; padding: 10px 16px 12px; border-radius: 16px; font-size: 16px; line-height: 22px; animation: belir 0.5s var(--yumusak); }
+  .oda-notu b { display: block; color: var(--lamba-acik); }
+  .giris { position: absolute; left: 0; right: 0; bottom: 20px; display: grid; justify-content: center; animation: belir 0.5s var(--yumusak); }
+  .giris :global(.dugme) { gap: 10px; background: var(--lamba); border-color: var(--lamba); color: var(--koyu-yazi); }
+  .giris :global(.dugme:hover) { background: var(--lamba-acik); border-color: var(--lamba-acik); }
+  @keyframes belir { from { opacity: 0; transform: translateY(12px); } }
+  /* Yön düğmeleri yalnızca dokunmatik ekranda ve yürürken görünür */
+  .yonler { position: absolute; left: 12px; bottom: 12px; display: none; grid-template: '. ileri .' 48px 'sol geri sag' 48px / 48px 48px 48px; gap: 4px; touch-action: none; }
+  .yonler .ileri { grid-area: ileri; } .yonler .sol { grid-area: sol; } .yonler .geri { grid-area: geri; } .yonler .sag { grid-area: sag; }
+  .yonler button { touch-action: none; user-select: none; -webkit-user-select: none; }
+  @media (any-pointer: coarse) { [data-kip='yuru'] .yonler, [data-kip='ic'] .yonler { display: grid; } [data-kip='yuru'] .giris { bottom: 124px; } }
+
+  .alt { margin-top: 14px; }
+  .odalar { display: flex; gap: 6px; margin: 0 calc(-1 * var(--kenar)) 10px; padding: 4px var(--kenar); overflow-x: auto; scrollbar-width: none; }
+  .odalar button { flex: none; min-height: 48px; padding: 0 18px; border-radius: 16px; background: var(--acik-pudra); color: var(--metin); transition: background 0.25s; }
+  .odalar button:hover { background: var(--pudra); }
+  .odalar button[aria-pressed='true'] { background: var(--lamba); color: var(--koyu-yazi); }
+  .odalar .cik { display: flex; align-items: center; gap: 8px; background: var(--dugme-bos); border: 2px solid var(--vurgu); color: var(--vurgu); }
+  .odalar .cik:hover { background: var(--pudra); }
+
+  @media (max-width: 359.98px) { .zaman button { flex-direction: column; gap: 2px; padding: 8px 0; } .kipler button { padding: 0 8px; } }
+  @media (min-width: 640px) { .sahne { height: 520px; } .kipler, .oda-notu { left: 20px; top: 20px; } .araclar { right: 20px; bottom: 20px; } .kipler button { font-size: 16px; padding: 0 16px 0 12px; } .kipler :global(svg) { display: block; } .yonler { left: 20px; bottom: 20px; } }
+  @media (min-width: 1024px) {
+    .ust { grid-template-columns: 1fr auto; align-items: end; gap: 40px; }
+    .zaman button { padding: 0 20px; }
+    .sahne { height: 660px; margin-top: 36px; border-radius: var(--kose-hero); }
+    .kipler, .oda-notu { left: 24px; top: 24px; } .araclar { right: 24px; bottom: 24px; } .giris { bottom: 28px; }
+    .alt { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 18px; }
+    .odalar { margin: 0; padding: 0; overflow: visible; flex-wrap: wrap; }
+  }
+  /* Tam ekran: oda düğmeleri sahnenin üstüne taşınır */
+  .kap:fullscreen { width: 100%; background: #1d1118; }
+  .kap:fullscreen .ust, .kap:fullscreen .ipucu { display: none; }
+  .kap:fullscreen .sahne { height: 100%; margin: 0; border-radius: 0; }
+  .kap:fullscreen canvas { touch-action: none; }
+  .kap:fullscreen .alt { position: absolute; left: 0; right: 80px; bottom: 24px; margin: 0; justify-content: center; }
+  .kap:fullscreen .odalar { margin: 0; padding: 4px 20px; }
+  @media (any-pointer: coarse) { .kap:fullscreen .alt { bottom: 128px; right: 0; } }
+</style>
+<script>import '../scripts/villa';</script>

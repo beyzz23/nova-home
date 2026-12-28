@@ -8,6 +8,7 @@ import EnerjiGrafik from '../components/EnerjiGrafik.astro';
 import SetKarti from '../components/SetKarti.astro';
 import GunAkisi from '../components/GunAkisi.astro';
 import UrunKarti from '../components/UrunKarti.astro';
+import Villa from '../components/Villa.astro';
 import { yol, doldur, type Metin, type Dil } from '../i18n';
 import { setler, type UrunId } from '../veri/urunler';
 const { t } = Astro.props as { t: Metin };
@@ -29,6 +30,8 @@ const konum: Record<string, string> = { mutfak: '50% 50%', sarkit: '50% 50%', ya
       <div class="lamba genis-ekran" data-gorsel="1" hidden><Foto ad="lamba" alt={a.lambaAlt} sizes="55vw" konum="30% 40%" /></div>
     </div>
   </section>
+
+  <Villa t={t} />
 
   <section class="bolum gun" id="nasil-calisir"><div class="kap">
     <h2>{a.gun.baslik}</h2><p class="gri">{a.gun.metin}</p>
