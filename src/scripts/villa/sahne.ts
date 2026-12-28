@@ -318,7 +318,7 @@ export async function kur({ sabit, tuval, kok, kucuk, azHareket, ilerleme, durum
     bas: (ad: string, a: boolean) => { if (a) { hareket.add(ad); giris = true; if (gezi && !gezi.ucus) gezi = null; } else hareket.delete(ad); uyan(); },
     gorunur: (g: boolean) => { gorunur = g; son = 0; if (g) uyan(); },
     acilis: () => { if (!azHareket()) acilis = 6; },
-    ortak, sahne,
+    ortak, sahne, renk: Color,
     /** Video kaydı ve testler için: döngüyü durdurur, zamanı elle ilerletir */
     elle: (dt: number | null, sessiz = false) => { dis_ = dt !== null; if (dt) { adim(dt); if (sessiz) bildir(); else ciz(); } else uyan(); },
     bak: () => ({ yer: [yer.x, -yer.z, yer.y], yon, egim, kip, oda, kat, r: yor.r, geziyor: !!gezi, bos: izgaralar[yer.y > 3 ? 1 : 0].bos(yer.x, -yer.z) }),
