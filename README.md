@@ -13,6 +13,7 @@ Türkan Beyza Çifçi, 20261129040
 | Ana sayfa | `/` | `/en/` | web_anasayfa, mobil_anasayfa, mobil_menu |
 | Ürünler | `/urunler/` | `/en/products/` | Stil rehberindeki ürün kartı |
 | Nova Sarkıt | `/urunler/nova-sarkit/` | `/en/products/nova-pendant/` | web_urun_detay, mobil_cihaz_detay |
+| Evinizi tasarlayın | `/evinizi-tasarlayin/` | `/en/design-your-home/` | Oda sayısı ve dekorasyon seçilen, içinde gezilen 3D ev |
 | Evin içinde tur | `/ev-turu/` | `/en/house-tour/` | Grafik Animasyon 1 animasyonlu prototipi |
 | Enerji | `/enerji/` | `/en/energy/` | mobil_enerji |
 | Evde kim var? | `/evde-kim-var/` | `/en/whos-home/` | mobil_evdekiler |
@@ -80,6 +81,6 @@ testler/kontrol.mjs        Otomatik kontroller
 
 ## Kaynaklar
 
-Fotoğraflar Open Images veri setinden, CC BY 2.0 lisansıyla alındı. Yazar ve bağlantı listesi sitenin [Hakkında](https://beyzz23.github.io/nova-home/hakkinda/#kaynaklar) sayfasında ve `src/veri/fotograflar.json` dosyasındadır. Fontlar SIL Open Font License 1.1, ikonlar ISC lisanslıdır. 3D villadaki mobilya, bitki, doku ve gökyüzü dosyaları Poly Haven ve ambientCG arşivlerinden, CC0 lisansıyla alındı.
+Fotoğraflar Open Images veri setinden, CC BY 2.0 lisansıyla alındı. Yazar ve bağlantı listesi sitenin [Hakkında](https://beyzz23.github.io/nova-home/hakkinda/#kaynaklar) sayfasında ve `src/veri/fotograflar.json` dosyasındadır. Fontlar SIL Open Font License 1.1, ikonlar ISC lisanslıdır. 3D sahnelerdeki hazır mobilya, bitki, doku ve gökyüzü dosyaları Poly Haven ve ambientCG arşivlerinden, CC0 lisansıyla alındı.
 
 Kod, Claude (Anthropic) yardımıyla yazıldı. Tasarım kontrollerinde impeccable ve frontend-design skill'leri kullanıldı.

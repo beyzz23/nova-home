@@ -5,6 +5,7 @@ import Ana from '../views/Ana.astro';
 import Urunler from '../views/Urunler.astro';
 import Sarkit from '../views/Sarkit.astro';
 import Tur from '../views/Tur.astro';
+import Tasarla from '../views/Tasarla.astro';
 import Enerji from '../views/Enerji.astro';
 import Kisiler from '../views/Kisiler.astro';
 import Iletisim from '../views/Iletisim.astro';
@@ -17,6 +18,6 @@ export function getStaticPaths() {
     .map((sayfa) => ({ params: { yol: [dil === 'en' ? 'en' : '', rotalar[sayfa][dil]].filter(Boolean).join('/') || undefined }, props: { dil, sayfa } })));
 }
 const { dil, sayfa } = Astro.props as { dil: Dil; sayfa: Sayfa };
-const Gorunum = { ana: Ana, urunler: Urunler, sarkit: Sarkit, tur: Tur, enerji: Enerji, kisiler: Kisiler, iletisim: Iletisim, hakkinda: Hakkinda, yok: Yok }[sayfa];
+const Gorunum = { ana: Ana, urunler: Urunler, sarkit: Sarkit, tur: Tur, tasarla: Tasarla, enerji: Enerji, kisiler: Kisiler, iletisim: Iletisim, hakkinda: Hakkinda, yok: Yok }[sayfa];
 ---
 <Gorunum t={metinler(dil)} />

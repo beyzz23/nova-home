@@ -10,6 +10,7 @@ export const tr = {
     urunler: { baslik: 'Akıllı ev ürünleri: ampul, priz, kilit, termostat | Nova Home', aciklama: 'Nova Ampul, Nova Priz, Nova Kilit, Nova Termostat ve Nova Sarkıt. Fiyatları karşılaştırın, tek cihazla başlayın.' },
     sarkit: { baslik: 'Nova Sarkıt akıllı sarkıt lamba | Nova Home', aciklama: 'Gün batımında kendiliğinden yanan, parlaklığı ve ışık rengi ayarlanan sarkıt lamba. Var olan tavan rozetine on dakikada takılır.' },
     tur: { baslik: 'Evin içinde tur: akşamdan geceye | Nova Home', aciklama: 'Sayfayı kaydırdıkça evin odalarını gezin. Işıkların, prizin ve termostatın akşam boyunca ne yaptığını görün.' },
+    tasarla: { baslik: 'Evinizi tasarlayın: oda, renk, mobilya | Nova Home', aciklama: 'Oda sayısını seçin, duvarları, zeminleri ve mobilyaları belirleyin, tasarladığınız evin içinde üç boyutlu gezin.' },
     enerji: { baslik: 'Enerji takibi: oda oda tüketim | Nova Home', aciklama: 'Evin günlük, haftalık ve aylık elektrik tüketimini oda oda izleyin, bekleme modundaki cihazları tek dokunuşla kapatın.' },
     kisiler: { baslik: 'Evde kim var? | Nova Home', aciklama: 'Kimin çıktığını, kimin döndüğünü ve evin boş kaldığı saatleri görün. Boş evde ısı kendiliğinden düşer.' },
     iletisim: { baslik: 'İletişim ve sık sorulanlar | Nova Home', aciklama: 'Kurulum, sipariş ve iade için Nova Home destek ekibine yazın ya da en çok sorulan soruların yanıtlarına bakın.' },
@@ -19,7 +20,7 @@ export const tr = {
   paylasimAlt: 'Nova Home: akşam ışıkları yanan bir evin kesit çizimi',
 
   menu: {
-    koyuMod: 'Koyu mod', kisiler: 'Evde kim var?',
+    tasarla: 'Tasarlayın', koyuMod: 'Koyu mod', kisiler: 'Evde kim var?',
     ana: 'Ana menü', yol: 'Sayfa yolu', urunler: 'Ürünler', setler: 'Setler', nasil: 'Nasıl çalışır', destek: 'Destek',
     yazin: 'Bize yazın', hesap: 'Ev ve kişiler', sepet: 'Sepeti açın', ac: 'Menüyü açın', kapat: 'Menüyü kapatın', geri: 'Geri dönün', logo: 'Nova Home ana sayfa',
     kategoriler: [
@@ -34,6 +35,7 @@ export const tr = {
       { ikon: 'lightbulb', ad: 'Cihazlar', sayfa: 'ana', bolum: 'cihazlar' },
       { ikon: 'zap', ad: 'Enerji', sayfa: 'enerji', bolum: '' },
       { ikon: 'users', ad: 'Evde kim var?', sayfa: 'kisiler', bolum: '' },
+      { ikon: 'drafting-compass', ad: 'Evinizi tasarlayın', sayfa: 'tasarla', bolum: '' },
       { ikon: 'play', ad: 'Ev turu', sayfa: 'tur', bolum: '' },
       { ikon: 'shield-check', ad: 'Güvenlik', sayfa: 'ana', bolum: 'guvenlik' },
       { ikon: 'shopping-bag', ad: 'Mağaza', sayfa: 'urunler', bolum: '' },
@@ -96,7 +98,7 @@ export const tr = {
     metin2: 'Gün batımında kendiliğinden yanan sarkıt lamba.\nParlaklığını saate göre ayarlar, siz unutabilirsiniz.',
     setleriInceleyin: 'Setleri inceleyin', nasilCalisir: 'Nasıl çalışır?', lambaAlt: 'Karanlık odada sıcak beyaz yanan, yatay çizgili cam sarkıt lamba',
     villa: {
-      baslik: 'Kapı açık, içeri buyurun', metin: 'Bu ev Nova Home ile çalışıyor. Çevresinde dönün, bahçesinde yürüyün, sonra kapıdan girip odalarını gezin.',
+      tasarla: 'Kendi evinizi tasarlayın', baslik: 'Kapı açık, içeri buyurun', metin: 'Bu ev Nova Home ile çalışıyor. Çevresinde dönün, bahçesinde yürüyün, sonra kapıdan girip odalarını gezin.',
       etiket: 'Üç boyutlu akıllı villa', tuval: 'Üç boyutlu villa. Ok tuşlarıyla dönün ya da yürüyün, artı ve eksiyle yaklaşıp uzaklaşın.',
       gir: 'Evin İçine Gir', cik: 'Dışarı çıkın', cevre: 'Çevresinde dönün', yuru: 'Bahçede yürüyün', gezinme: 'Gezinme biçimi', odalarEtiketi: 'Odalar',
       yaklas: 'Yaklaşın', uzaklas: 'Uzaklaşın', tamEkran: 'Tam ekran', kucult: 'Tam ekrandan çıkın', ileri: 'İleri yürüyün', geri: 'Geri yürüyün', sol: 'Sola dönün', sag: 'Sağa dönün',
@@ -189,6 +191,26 @@ export const tr = {
     ],
   },
 
+  tasarla: {
+    baslik: 'Evinizi siz tasarlayın', metin: 'Kaç oda olacağını seçin, her odayı kendi zevkinize göre döşeyin, sonra kapıdan girip içinde gezin.',
+    sahne: 'Tasarladığınız evin üç boyutlu görünümü', tuval: 'Üç boyutlu ev. Ok tuşlarıyla dönün ya da yürüyün, artı ve eksiyle yaklaşıp uzaklaşın.', hazirlaniyor: 'Eviniz kuruluyor', acilmadi: 'Tarayıcınız üç boyutlu evi açamadı. Seçimlerinizi plan üzerinde yapmaya devam edebilirsiniz.', gorsel: 'Odaları döşenmiş bir evin üstten üç boyutlu görünümü',
+    gorunumler: 'Görünüm', gorunum: { plan: 'Üstten', dis: 'Dışarıdan', ic: 'İçinde gezin' }, zaman: 'Günün saati', zamanlar: { sabah: 'Gündüz', aksam: 'Akşam' },
+    yaklas: 'Yaklaşın', uzaklas: 'Uzaklaşın', ileri: 'İleri yürüyün', geri: 'Geri yürüyün', sol: 'Sola dönün', sag: 'Sağa dönün',
+    ipucu: { plan: 'Döndürmek için sürükleyin, döşemek istediğiniz odaya dokunun.', dis: 'Sürükleyerek evin çevresinde dönün.', ic: 'Zemine dokunarak yürüyün, çevreye bakmak için sürükleyin.' },
+    adimlar: 'Tasarım adımları', adim: { odalar: 'Odalar', dekor: 'Dekorasyon', dis: 'Dış görünüş' },
+    odaSayisi: 'Kaç oda olsun?', toplam: '{n} oda, {m} m²', dolu: 'Ev en çok 10 odalı olabilir.', planEtiketi: 'Kat planı. Döşemek için bir oda seçin.', azalt: '{ad} sayısını azaltın', artir: '{ad} sayısını artırın',
+    tur: { salon: 'Salon', mutfak: 'Mutfak', yemek: 'Yemek odası', yatak: 'Yatak odası', cocuk: 'Çocuk odası', calisma: 'Çalışma odası', banyo: 'Banyo' }, hol: 'Giriş', teras: 'Teras',
+    tarzBaslik: 'Bütün eve bir tarz verin', tarz: { sicak: 'Sıcak', sade: 'Sade', dogal: 'Doğal', koyu: 'Koyu' }, odaBaslik: 'Oda oda döşeyin', odaSec: 'Döşenecek oda',
+    boy: 'Oda büyüklüğü', boylar: ['Küçük', 'Orta', 'Büyük'], yer: 'Odanın yeri', sola: 'Sola alın', saga: 'Sağa alın', karsi: 'Karşıya alın', gir: 'Bu odaya girin',
+    duvar: 'Duvar rengi', zemin: 'Zemin', kumas: 'Kumaş', ahsap: 'Mobilya', esya: 'Eşyalar', cephe: 'Dış cephe', cati: 'Çatı', bahce: 'Bahçe', havuz: 'Havuz', agac: 'Ağaçlar',
+    renk: { beyaz: 'Beyaz', krem: 'Krem', pudra: 'Pudra', kiremit: 'Kiremit', adacayi: 'Adaçayı', cam: 'Çam yeşili', gok: 'Gök mavisi', gece: 'Gece mavisi', murdum: 'Mürdüm', antrasit: 'Antrasit', gri: 'Gri', hardal: 'Hardal', siyah: 'Siyah', ceviz: 'Ceviz', mese: 'Meşe' },
+    zeminler: { mese: 'Açık meşe', parke: 'Meşe parke', koyu: 'Koyu parke', karo: 'Beyaz karo', terra: 'Terrakota', mermer: 'Mermer', beton: 'Beton', hali: 'Halı' },
+    cepheler: { siva: 'Beyaz sıva', sedir: 'Sedir ahşap', tas: 'Taş', beton: 'Brüt beton', murdum: 'Mürdüm sıva' }, catilar: { duz: 'Düz çatı', besik: 'Beşik çatı' },
+    esyalar: { kanepe: 'Kanepe', sehpa: 'Sehpa', tv: 'Televizyon', kitaplik: 'Kitaplık', berjer: 'Berjer', lambader: 'Lambader', hali: 'Halı', tablo: 'Tablo', perde: 'Perde', bitki: 'Bitki', ada: 'Mutfak adası', sarkit: 'Sarkıt', masa: 'Masa', konsol: 'Konsol', yatak: 'Yatak', komodin: 'Komodin', gardirop: 'Gardırop', ayna: 'Aynalı şifonyer', cadir: 'Oyun çadırı', raf: 'Kitap rafı', oyuncak: 'Oyuncaklar', kuvet: 'Küvet', dus: 'Duş', lavabo: 'Lavabo', klozet: 'Klozet', havlu: 'Havlu' },
+    paylas: 'Bağlantıyı kopyalayın', kopyalandi: 'Bağlantı kopyalandı. Açan kişi aynı evi görür.', kopyalanamadi: 'Bağlantı kopyalanamadı. Adres çubuğundaki adresi paylaşabilirsiniz.', indir: 'Resmini indirin', sifirla: 'Baştan başlayın', sifirlandi: 'Ev ilk haline döndü.', dosyaAdi: 'nova-home-evim', geriAl: 'Geri alın', kayit: 'Tasarımınız bu tarayıcıda kendiliğinden saklanır.',
+    gerekli: 'Bu eve ne gerekir?', gerekliMetin: 'Odalarınıza göre hesapladık. Her odaya ışık, girişe kilit, eve tek termostat yeter.', gerekliToplam: 'Toplam', sepete: 'Hepsini sepete ekleyin',
+  },
+
   enerji: {
     baslik: 'Enerji', donemEtiketi: 'Dönem',
     donemler: {
@@ -254,7 +276,7 @@ export const tr = {
       { id: 'cerezler', baslik: 'Çerez tercihleri', metin: ['Site çerez kullanmaz, ziyaretçi ölçümü yapmaz. Tarayıcınızda duran bilgileri aşağıdaki düğmeyle silebilirsiniz.'] },
     ],
     sil: 'Kayıtlı bilgileri silin', silindi: 'Bu tarayıcıdaki Nova Home bilgileri silindi.',
-    kaynakVilla: 'Ana sayfadaki villanın yapısı bu proje için Blender’da modellendi, ışığı Cycles ile hesaplandı. Mobilya, bitki, doku ve gökyüzü dosyaları Poly Haven ve ambientCG arşivlerinden CC0 lisansıyla alındı. Tarayıcıda three.js (MIT) ile çizilir.',
+    kaynakVilla: 'Ana sayfadaki villa ve tasarım sayfasındaki mobilyaların çoğu bu proje için Blender’da modellendi, villanın ışığı Cycles ile hesaplandı. Mobilya, bitki, doku ve gökyüzü dosyaları Poly Haven ve ambientCG arşivlerinden CC0 lisansıyla alındı. Tarayıcıda three.js (MIT) ile çizilir.',
     kaynak: 'Görsel ve font kaynakları', kaynakMetin: 'Fotoğraflar Open Images veri setinden, CC BY 2.0 lisansıyla alındı. Kırpıldı ve WebP/AVIF biçimine dönüştürüldü.', kaynakFont: 'Fontlar: Bricolage Grotesque ve Instrument Sans (SIL Open Font License 1.1). İkonlar: Lucide (ISC). Ev kesiti ve ürün çizimleri bu proje için hazırlandı.', yazar: 'fotoğraf:',
   },
 

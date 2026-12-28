@@ -32,8 +32,8 @@ const ac = async (yol, en = 1440, boy = 900, t = tarayici) => {
   return s;
 };
 const boyut = async (s, en, boy = 900) => { await s.setViewport({ width: en, height: boy }); await s.waitForFunction((g) => innerWidth === g && matchMedia(`(width: ${g}px)`).matches, {}, en); await s.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 120))))); };
-const TR = ['', 'urunler/', 'urunler/nova-sarkit/', 'ev-turu/', 'enerji/', 'evde-kim-var/', 'iletisim/', 'hakkinda/', '404.html'];
-const EN = ['en/', 'en/products/', 'en/products/nova-pendant/', 'en/house-tour/', 'en/energy/', 'en/whos-home/', 'en/contact/', 'en/about/', 'en/404/'];
+const TR = ['', 'urunler/', 'urunler/nova-sarkit/', 'ev-turu/', 'evinizi-tasarlayin/', 'enerji/', 'evde-kim-var/', 'iletisim/', 'hakkinda/', '404.html'];
+const EN = ['en/', 'en/products/', 'en/products/nova-pendant/', 'en/house-tour/', 'en/design-your-home/', 'en/energy/', 'en/whos-home/', 'en/contact/', 'en/about/', 'en/404/'];
 const axe = readFileSync(join(import.meta.dirname, '../node_modules/axe-core/axe.min.js'), 'utf8');
 
 async function sayfaKontrol(yol) {
@@ -101,6 +101,31 @@ const akislar = {
     await s.click('[data-villa-cik]'); const c = await git(14); bak('Villadan dışarı çıkılır', c.kip === 'dondur' && !c.geziyor);
     await s.evaluate(axe);
     const v = await s.evaluate(async () => (await axe.run('#villa', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((x) => `${x.id}: ${x.nodes.map((n) => n.target).join(' | ')}`)); bak('Açık villa axe', !v.length, v.join('\n'));
+    await cizen.close();
+  },
+  async tasarla() {
+    const cizen = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], protocolTimeout: 300000 });
+    const s = await ac('evinizi-tasarlayin/?deneme', 1440, 900, cizen);
+    await s.waitForFunction(() => window.novaEv, { timeout: 120000 });
+    const tikla = (q) => s.$eval(q, (e) => e.click()), git = (sn) => s.evaluate((n) => { for (let i = 0; i < n * 20; i++) novaEv.elle(0.05, true); return novaEv.bak(); }, sn);
+    const metin = (q) => s.$eval(q, (e) => e.textContent), bas = (q) => s.$eval(q, (e) => e.ariaPressed);
+    await git(0.1); bak('Tasarım 5 odayla başlar', (await metin('[data-toplam]')).startsWith('5 oda'));
+    await tikla('[data-tur=yatak] [data-fark="1"]'); bak('Oda eklenir ve plana girer', (await s.$$('[data-plan] button')).length === 6 && (await metin('[data-toplam]')).startsWith('6 oda'));
+    bak('İki yatak odası numaralanır', (await metin('[data-plan]')).includes('Yatak odası 2')); bak('Salon silinemez', await s.$eval('[data-tur=salon] [data-fark="-1"]', (e) => e.disabled));
+    await tikla('[data-plan] [data-oda="1"]'); bak('Plandaki oda dekorasyonu açar', await s.$eval('#panel-dekor', (e) => e.checkVisibility()));
+    await tikla('[name=duvar][value=gece]'); await tikla('[name=zemin][value=mermer]'); bak('Duvar ve zemin seçilir', await s.evaluate(() => { const o = JSON.parse(localStorage.getItem('nova-ev')).odalar[0]; return o.duvar === 'gece' && o.zemin === 'mermer'; }));
+    await tikla('[data-esya=kanepe]'); bak('Kanepe kaldırılır', (await bas('[data-esya=kanepe]')) === 'false'); await tikla('[data-geri-al]'); bak('Geri al kanepeyi getirir', (await bas('[data-esya=kanepe]')) === 'true');
+    await tikla('[data-sekme=dis]'); await tikla('[name=cati][value=besik]'); await tikla('[data-bahce=havuz]'); const d = await git(1); bak('Dış görünüşte ev dışarıdan görünür', d.gorunum === 'dis' && (await bas('[data-bahce=havuz]')) === 'false');
+    // En kalabalık evde her oda çiftinin yolu açık olmalı
+    for (const t of ['yatak', 'yatak', 'cocuk', 'calisma']) await tikla(`[data-tur=${t}] [data-fark="1"]`); bak('En çok 10 oda', await s.$$eval('[data-fark="1"]', (l) => l.every((b) => b.disabled)));
+    await tikla('[data-gorunum-sec=ic]'); let y = await git(20); bak('Kapıdan eve girilir', y.gorunum === 'ic' && !y.geziyor && y.bos, JSON.stringify(y));
+    const kimlik = await s.$$eval('[data-odalar] button', (l) => l.map((b) => +b.dataset.oda)); for (const k of kimlik) { await tikla(`[data-odalar] [data-oda="${k}"]`); y = await git(12); bak(`Tasarlanan evde oda ${k} gezilir`, y.oda === k && !y.geziyor && y.bos, JSON.stringify(y)); }
+    await s.reload({ waitUntil: 'networkidle0' }); bak('Tasarım yenilemede korunur', (await metin('[data-toplam]')).startsWith('10 oda'));
+    await tikla('[data-sifirla]'); bak('Baştan başlanır', (await metin('[data-toplam]')).startsWith('5 oda'));
+    await tikla('[data-hepsi]'); bak('Gereken ürünler sepete girer', (await metin('[data-sepet-toplam] output')) === (await metin('[data-hesap]'))); await s.keyboard.press('Escape');
+    await s.goto(ADRES + 'evinizi-tasarlayin/#ev=' + Buffer.from(JSON.stringify({ odalar: [{ tur: 'salon', sira: 0, boy: 2, duvar: '<b>', yok: ['tv'] }, { tur: 'mutfak', sira: 1 }, { tur: 'banyo', sira: 1 }], cati: 'besik' })).toString('base64url'));
+    bak('Paylaşılan bağlantı evi açar, bozuk değer düzelir', (await metin('[data-toplam]')).startsWith('3 oda') && (await s.$eval('[name=duvar]:checked', (e) => e.value)) === 'krem', await metin('[data-toplam]'));
+    await s.waitForSelector('[data-sahne].acik', { timeout: 120000 }); await s.evaluate(axe); for (const k of ['odalar', 'dekor', 'dis']) { await tikla(`[data-sekme=${k}]`); const v = await s.evaluate(async () => (await axe.run('[data-tasarla]', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((x) => `${x.id}: ${x.nodes.map((n) => n.target).join(' | ')}`)); bak(`Tasarla ${k} axe`, !v.length, v.join('\n')); }
     await cizen.close();
   },
   async mobilMenu() {
@@ -206,9 +231,9 @@ const akislar = {
 // Aynı anda en çok 6 sayfa: fazlası yavaş bilgisayarda ölçümleri şaşırtıyor
 const tek = process.argv.slice(2);
 const isler = tek.length ? tek.map((a) => akislar[a]) : [...[...TR, ...EN].map((y) => () => sayfaKontrol(y)), ...Object.values(akislar)], sonuclar = [];
-const villa = isler.indexOf(akislar.villa); if (!tek.length) isler.splice(villa, 1); // villa işlemciyi doldurur, tek başına ve en son çalışır
+if (!tek.length) for (const a of [akislar.villa, akislar.tasarla]) isler.splice(isler.indexOf(a), 1); // üç boyutlu akışlar işlemciyi doldurur, tek başına ve en son çalışır
 await Promise.all(Array.from({ length: 6 }, async () => { while (isler.length) sonuclar.push(await isler.shift()()); }));
-if (!tek.length) await akislar.villa();
+if (!tek.length) { await akislar.villa(); await akislar.tasarla(); }
 const linkler = new Set(sonuclar.flat().filter(Boolean));
 const onbellek = {};
 for (const l of linkler) {

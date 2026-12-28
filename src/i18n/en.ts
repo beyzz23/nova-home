@@ -12,6 +12,7 @@ export const en: Metin = {
     urunler: { baslik: 'Smart home products: bulb, plug, lock, thermostat | Nova Home', aciklama: 'Nova Bulb, Nova Plug, Nova Lock, Nova Thermostat and Nova Pendant. Compare prices and start with a single device.' },
     sarkit: { baslik: 'Nova Pendant smart pendant lamp | Nova Home', aciklama: 'A pendant lamp that switches on at sunset, with adjustable brightness and light colour. Fits your existing ceiling rose in ten minutes.' },
     tur: { baslik: 'House tour: from evening to night | Nova Home', aciklama: 'Scroll to walk through the house and see what the lights, the plug and the thermostat do over one evening.' },
+    tasarla: { baslik: 'Design your home: rooms, colours, furniture | Nova Home', aciklama: 'Choose the number of rooms, pick walls, floors and furniture, then walk through the home you designed in 3D.' },
     enerji: { baslik: 'Energy use, room by room | Nova Home', aciklama: 'See daily, weekly and monthly electricity use for every room, and switch off devices on standby with one tap.' },
     kisiler: { baslik: 'Who’s home? | Nova Home', aciklama: 'See who has left, who is back and when the house was empty. The heating turns itself down while nobody is in.' },
     iletisim: { baslik: 'Contact and common questions | Nova Home', aciklama: 'Write to Nova Home support about setup, orders or returns, or read answers to the most common questions.' },
@@ -21,7 +22,7 @@ export const en: Metin = {
   paylasimAlt: 'Nova Home: cutaway drawing of a house with its evening lights on',
 
   menu: {
-    koyuMod: 'Dark mode', kisiler: 'Who’s home?',
+    tasarla: 'Design', koyuMod: 'Dark mode', kisiler: 'Who’s home?',
     ana: 'Main menu', yol: 'Breadcrumb', urunler: 'Products', setler: 'Sets', nasil: 'How it works', destek: 'Support',
     yazin: 'Write to us', hesap: 'Home and people', sepet: 'Open basket', ac: 'Open menu', kapat: 'Close menu', geri: 'Go back', logo: 'Nova Home, home page',
     kategoriler: [
@@ -36,6 +37,7 @@ export const en: Metin = {
       { ikon: 'lightbulb', ad: 'Devices', sayfa: 'ana', bolum: 'cihazlar' },
       { ikon: 'zap', ad: 'Energy', sayfa: 'enerji', bolum: '' },
       { ikon: 'users', ad: 'Who’s home?', sayfa: 'kisiler', bolum: '' },
+      { ikon: 'drafting-compass', ad: 'Design your home', sayfa: 'tasarla', bolum: '' },
       { ikon: 'play', ad: 'House tour', sayfa: 'tur', bolum: '' },
       { ikon: 'shield-check', ad: 'Security', sayfa: 'ana', bolum: 'guvenlik' },
       { ikon: 'shopping-bag', ad: 'Shop', sayfa: 'urunler', bolum: '' },
@@ -98,7 +100,7 @@ export const en: Metin = {
     metin2: 'A pendant lamp that switches on at sunset.\nIt dims itself through the night, so you can forget it.',
     setleriInceleyin: 'See the sets', nasilCalisir: 'How it works', lambaAlt: 'Ribbed glass pendant lamp glowing warm white in a dark room',
     villa: {
-      baslik: 'The door is open, come in', metin: 'This house runs on Nova Home. Circle it, walk around the garden, then go in and look at every room.',
+      tasarla: 'Design your own home', baslik: 'The door is open, come in', metin: 'This house runs on Nova Home. Circle it, walk around the garden, then go in and look at every room.',
       etiket: 'Smart villa in 3D', tuval: '3D villa. Use the arrow keys to turn or walk, plus and minus to zoom.',
       gir: 'Step Inside', cik: 'Go outside', cevre: 'Circle the house', yuru: 'Walk the garden', gezinme: 'How to move', odalarEtiketi: 'Rooms',
       yaklas: 'Zoom in', uzaklas: 'Zoom out', tamEkran: 'Full screen', kucult: 'Leave full screen', ileri: 'Walk forward', geri: 'Walk back', sol: 'Turn left', sag: 'Turn right',
@@ -191,6 +193,26 @@ export const en: Metin = {
     ],
   },
 
+  tasarla: {
+    baslik: 'Design your own home', metin: 'Choose how many rooms you want, furnish each one to your taste, then walk in through the front door.',
+    sahne: 'Three-dimensional view of the home you designed', tuval: 'Three-dimensional home. Use the arrow keys to turn or walk, plus and minus to zoom.', hazirlaniyor: 'Building your home', acilmadi: 'Your browser could not open the 3D home. You can keep making choices on the floor plan.', gorsel: 'Three-dimensional view of a furnished home from above',
+    gorunumler: 'View', gorunum: { plan: 'From above', dis: 'From outside', ic: 'Walk inside' }, zaman: 'Time of day', zamanlar: { sabah: 'Daytime', aksam: 'Evening' },
+    yaklas: 'Zoom in', uzaklas: 'Zoom out', ileri: 'Walk forward', geri: 'Walk back', sol: 'Turn left', sag: 'Turn right',
+    ipucu: { plan: 'Drag to turn the home, tap the room you want to furnish.', dis: 'Drag to look around the outside.', ic: 'Tap the floor to walk, drag to look around.' },
+    adimlar: 'Design steps', adim: { odalar: 'Rooms', dekor: 'Decoration', dis: 'Exterior' },
+    odaSayisi: 'How many rooms?', toplam: '{n} rooms, {m} m²', dolu: 'A home can have up to 10 rooms.', planEtiketi: 'Floor plan. Choose a room to furnish.', azalt: 'Fewer: {ad}', artir: 'More: {ad}',
+    tur: { salon: 'Living room', mutfak: 'Kitchen', yemek: 'Dining room', yatak: 'Bedroom', cocuk: 'Children’s room', calisma: 'Study', banyo: 'Bathroom' }, hol: 'Hall', teras: 'Terrace',
+    tarzBaslik: 'Give the whole home a style', tarz: { sicak: 'Warm', sade: 'Plain', dogal: 'Natural', koyu: 'Dark' }, odaBaslik: 'Furnish room by room', odaSec: 'Room to furnish',
+    boy: 'Room size', boylar: ['Small', 'Medium', 'Large'], yer: 'Room position', sola: 'Move left', saga: 'Move right', karsi: 'Move across', gir: 'Enter this room',
+    duvar: 'Wall colour', zemin: 'Floor', kumas: 'Fabric', ahsap: 'Furniture', esya: 'Items', cephe: 'Facade', cati: 'Roof', bahce: 'Garden', havuz: 'Pool', agac: 'Trees',
+    renk: { beyaz: 'White', krem: 'Cream', pudra: 'Powder pink', kiremit: 'Terracotta', adacayi: 'Sage', cam: 'Pine green', gok: 'Sky blue', gece: 'Night blue', murdum: 'Plum', antrasit: 'Charcoal', gri: 'Grey', hardal: 'Mustard', siyah: 'Black', ceviz: 'Walnut', mese: 'Oak' },
+    zeminler: { mese: 'Light oak', parke: 'Oak parquet', koyu: 'Dark parquet', karo: 'White tile', terra: 'Terracotta', mermer: 'Marble', beton: 'Concrete', hali: 'Carpet' },
+    cepheler: { siva: 'White render', sedir: 'Cedar', tas: 'Stone', beton: 'Raw concrete', murdum: 'Plum render' }, catilar: { duz: 'Flat roof', besik: 'Gable roof' },
+    esyalar: { kanepe: 'Sofa', sehpa: 'Coffee table', tv: 'Television', kitaplik: 'Bookcase', berjer: 'Armchair', lambader: 'Floor lamp', hali: 'Rug', tablo: 'Picture', perde: 'Curtains', bitki: 'Plant', ada: 'Kitchen island', sarkit: 'Pendant lights', masa: 'Table', konsol: 'Sideboard', yatak: 'Bed', komodin: 'Bedside tables', gardirop: 'Wardrobe', ayna: 'Dresser and mirror', cadir: 'Play tent', raf: 'Bookshelf', oyuncak: 'Toys', kuvet: 'Bath', dus: 'Shower', lavabo: 'Basin', klozet: 'Toilet', havlu: 'Towel' },
+    paylas: 'Copy the link', kopyalandi: 'Link copied. Whoever opens it sees the same home.', kopyalanamadi: 'The link could not be copied. You can share the address in the address bar.', indir: 'Download a picture', sifirla: 'Start over', sifirlandi: 'The home is back to its first state.', dosyaAdi: 'nova-home-my-home', geriAl: 'Undo', kayit: 'Your design is saved in this browser automatically.',
+    gerekli: 'What does this home need?', gerekliMetin: 'Worked out from your rooms. Every room gets a light, the entrance a lock, and one thermostat covers the home.', gerekliToplam: 'Total', sepete: 'Add everything to the basket',
+  },
+
   enerji: {
     baslik: 'Energy', donemEtiketi: 'Period',
     donemler: {
@@ -256,7 +278,7 @@ export const en: Metin = {
       { id: 'cerezler', baslik: 'Cookie choices', metin: ['The site uses no cookies and does not measure visitors. You can clear what is stored in your browser with the button below.'] },
     ],
     sil: 'Clear stored data', silindi: 'Nova Home data in this browser has been cleared.',
-    kaynakVilla: 'The villa on the home page was modelled for this project in Blender and lit with Cycles. Furniture, plants, textures and skies come from Poly Haven and ambientCG under the CC0 licence. It is drawn in the browser with three.js (MIT).',
+    kaynakVilla: 'The villa on the home page and most of the furniture on the design page were modelled for this project in Blender and lit with Cycles. Furniture, plants, textures and skies come from Poly Haven and ambientCG under the CC0 licence. It is drawn in the browser with three.js (MIT).',
     kaynak: 'Image and font credits', kaynakMetin: 'Photos come from the Open Images dataset under the CC BY 2.0 licence. They were cropped and converted to WebP/AVIF.', kaynakFont: 'Fonts: Bricolage Grotesque and Instrument Sans (SIL Open Font License 1.1). Icons: Lucide (ISC). The house cutaway and product drawings were made for this project.', yazar: 'photo by',
   },
 

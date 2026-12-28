@@ -2,7 +2,7 @@
 /* Üç boyutlu villa. Sahne, bölüm görününce ve kullanıcı sayfayla ilgilenince yüklenir; o ana kadar afiş görünür. */
 import Ikon from './Ikon.astro';
 import Dugme from './Dugme.astro';
-import { type Metin } from '../i18n';
+import { yol, type Dil, type Metin } from '../i18n';
 const { t } = Astro.props as { t: Metin };
 const v = t.ana.villa;
 const kok = `${import.meta.env.BASE_URL.replace(/\/*$/, '')}/villa/`;
@@ -42,6 +42,7 @@ const yonler = [['ileri', 'chevron-up'], ['sol', 'chevron-left'], ['geri', 'chev
       <button type="button" class="cik" data-villa-cik><Ikon ad="log-out" boy={20} />{v.cik}</button>
     </div>
     <p class="kucuk gri ipucu" data-villa-ipuclari>{Object.entries(v.ipucu).map(([k, m]) => <span data-ipucu={k} hidden={k !== 'dondur'}>{m}</span>)}</p>
+    <Dugme tur="ikincil" class="tasarla" href={yol('tasarla', t.dil as Dil)}><Ikon ad="drafting-compass" />{v.tasarla}</Dugme>
   </div>
 </div></section>
 <style>
@@ -106,6 +107,9 @@ const yonler = [['ileri', 'chevron-up'], ['sol', 'chevron-left'], ['geri', 'chev
   .odalar .cik { display: flex; align-items: center; gap: 8px; background: var(--dugme-bos); border: 2px solid var(--vurgu); color: var(--vurgu); }
   .odalar .cik:hover { background: var(--pudra); }
 
+  .alt :global(.tasarla) { gap: 10px; margin-top: 14px; width: 100%; }
+  .kap:fullscreen :global(.tasarla) { display: none; }
+
   @media (max-width: 359.98px) { .zaman button { flex-direction: column; gap: 2px; padding: 8px 0; } .kipler button { padding: 0 8px; } }
   @media (min-width: 640px) { .sahne { height: 520px; } .kipler, .oda-notu { left: 20px; top: 20px; } .araclar { right: 20px; bottom: 20px; } .kipler button { font-size: 16px; padding: 0 16px 0 12px; } .kipler :global(svg) { display: block; } .yonler { left: 20px; bottom: 20px; } }
   @media (min-width: 1024px) {
@@ -115,6 +119,7 @@ const yonler = [['ileri', 'chevron-up'], ['sol', 'chevron-left'], ['geri', 'chev
     .kipler, .oda-notu { left: 24px; top: 24px; } .araclar { right: 24px; bottom: 24px; } .giris { bottom: 28px; }
     .alt { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-top: 18px; }
     .odalar { margin: 0; padding: 0; overflow: visible; flex-wrap: wrap; }
+    .alt :global(.tasarla) { width: auto; margin: 0 0 0 auto; }
   }
   /* Tam ekran: oda düğmeleri sahnenin üstüne taşınır */
   .kap:fullscreen { width: 100%; background: #1d1118; }

@@ -70,7 +70,8 @@ export const gokMalzeme = () => new ShaderMaterial({
     }`,
 });
 
-export const camMalzeme = () => new ShaderMaterial({
+/** icerde: kameranın evin içinde olduğunu anlatan GLSL koşulu */
+export const camMalzeme = (icerde = 'cameraPosition.x > -7.8 && cameraPosition.x < 9.6 && cameraPosition.z < 1.6 && cameraPosition.z > -9.8') => new ShaderMaterial({
   uniforms: ortak, side: DoubleSide, transparent: true, depthWrite: false,
   vertexShader: 'varying vec3 vP, vN; void main() { vec4 p = modelMatrix * vec4(position, 1.); vP = p.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * p; }',
   fragmentShader: `${GOK}
@@ -79,7 +80,7 @@ export const camMalzeme = () => new ShaderMaterial({
       vec3 v = normalize(cameraPosition - vP), n = normalize(vN); if (dot(n, v) < 0.) n = -n;
       float f = .045 + .955 * pow(1. - max(dot(n, v), 0.), 5.); vec3 r = reflect(-v, n);
       vec3 c = r.y > 0. ? gokRengi(r) : gokRengi(vec3(r.x, .02, r.z)) * .35;
-      bool ic = cameraPosition.x > -7.8 && cameraPosition.x < 9.6 && cameraPosition.z < 1.6 && cameraPosition.z > -9.8;
+      bool ic = ${icerde};
       f *= ic ? .18 : 1.; f = min(f * 1.25, .85);
       gl_FragColor = vec4(c, f + .03);
       #include <tonemapping_fragment>
