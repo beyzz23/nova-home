@@ -22,9 +22,9 @@ const ADRES = `http://localhost:${sunucu.address().port}${KOK}`;
 let gecen = 0;
 const kalan = [];
 const bak = (ad, kosul, ek = '') => { if (kosul) gecen++; else kalan.push(`${ad} ${ek}`); };
-const tarayici = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], protocolTimeout: 300000 });
-const ac = async (yol, en = 1440, boy = 900) => {
-  const s = await (await tarayici.createBrowserContext()).newPage();
+const tarayici = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ac = async (yol, en = 1440, boy = 900, t = tarayici) => {
+  const s = await (await t.createBrowserContext()).newPage();
   s.on('pageerror', (e) => kalan.push(`JS hatası ${yol}: ${e.message}`));
   await s.setViewport({ width: en, height: boy, hasTouch: en < 1024 });
   await s.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
@@ -76,7 +76,9 @@ async function sayfaKontrol(yol) {
 const akislar = {
   // Yazılımla çizim yavaş olduğu için döngü durdurulur, zaman elle ilerletilir
   async villa() {
-    const s = await ac('?deneme');
+    // Ekran kartı olmayan makinede WebGL yazılımla çizilir; bu ayar diğer sayfaları yavaşlatmasın diye ayrı tarayıcıda
+    const cizen = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], protocolTimeout: 300000 });
+    const s = await ac('?deneme', 1440, 900, cizen);
     bak('Villa ilgi gelmeden indirilmez', await s.evaluate(() => !performance.getEntriesByType('resource').some((r) => r.name.endsWith('.glb'))));
     await s.$eval('#villa', (e) => e.scrollIntoView({ behavior: 'instant' }));
     await s.waitForFunction(() => window.novaVilla, { timeout: 120000 });
@@ -99,7 +101,7 @@ const akislar = {
     await s.click('[data-villa-cik]'); const c = await git(14); bak('Villadan dışarı çıkılır', c.kip === 'dondur' && !c.geziyor);
     await s.evaluate(axe);
     const v = await s.evaluate(async () => (await axe.run('#villa', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((x) => `${x.id}: ${x.nodes.map((n) => n.target).join(' | ')}`)); bak('Açık villa axe', !v.length, v.join('\n'));
-    await s.browserContext().close();
+    await cizen.close();
   },
   async mobilMenu() {
     const s = await ac('', 390, 844);
