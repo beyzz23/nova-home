@@ -66,6 +66,7 @@ export const gokMalzeme = () => new ShaderMaterial({
       if (uGece > .01 && d.y > .02) { vec2 h = vec2(atan(d.z, d.x) * 60., d.y * 95.); vec2 n = floor(h); float r = ras(n); vec2 o = vec2(ras(n + 3.), ras(n + 7.)) * .6 + .2; c += step(.965, r) * smoothstep(.13, .0, length(h - n - o)) * uGece * (.3 + .7 * ras(n + 11.)) * smoothstep(.02, .25, d.y); }
       gl_FragColor = vec4(c, 1.);
       #include <colorspace_fragment>
+      gl_FragColor.rgb += (ras(gl_FragCoord.xy) - .5) / 160.; // geçişte basamak görünmesin
     }`,
 });
 

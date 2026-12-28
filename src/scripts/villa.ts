@@ -31,8 +31,9 @@ async function baslat() {
     tuval.hidden = false;
     villa = await kur({
       tuval, sabit: deneme, kok: alan.dataset.kok!, kucuk: innerWidth < 900 || (navigator as { deviceMemory?: number }).deviceMemory! <= 4, azHareket: () => sakin.matches, durum,
-      ilerleme: (o) => { const n = Math.min(100, Math.round(o * 108)); oran.textContent = `%${n}`; if (document.documentElement.lang !== 'tr') oran.textContent = `${n}%`; cubuk.style.transform = `scaleX(${n / 100})`; },
+      ilerleme: (o) => { const n = Math.min(100, Math.round(o * 100)); oran.textContent = `%${n}`; if (document.documentElement.lang !== 'tr') oran.textContent = `${n}%`; cubuk.style.transform = `scaleX(${n / 100})`; },
     }, zaman);
+    await Promise.race([villa.ic, new Promise((r) => setTimeout(r, 5000))]); // camlardan boş oda görünmesin
     alan.classList.add('acik');
     goster('[data-villa-yukleme]', false); goster('[data-villa-denetim]', true);
     villa.gorunur(gorunur); villa.acilis();

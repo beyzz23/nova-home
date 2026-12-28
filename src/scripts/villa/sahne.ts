@@ -41,7 +41,7 @@ export async function kur({ sabit, tuval, kok, kucuk, azHareket, ilerleme, durum
   const temizlik: (() => void)[] = [];
 
   // ---- yükleme
-  let gelen = 0; const TOPLAM = 13;
+  let gelen = 0; const TOPLAM = 18;
   const say = <T,>(s: Promise<T>) => s.then((v) => { gelen++; ilerleme(gelen / TOPLAM); return v; });
   const resimler = new ImageBitmapLoader().setOptions({ imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
   const harita = async (ad: string) => {
@@ -129,9 +129,8 @@ export async function kur({ sabit, tuval, kok, kucuk, azHareket, ilerleme, durum
   let kip: Kip = 'dondur', oda: OdaAdi | null = null, kat: 0 | 1 = 0;
   const yer = new Vector3(); let yon = 0, egim = 0;               // birinci şahıs: yon=0 → +y (arka), saat yönü artar
   const YAKIN = 11.5, UZAK = 34;
-  const yor = { a: -0.52, e: 0.2, r: 27, ha: -0.52, he: 0.2, hr: 27 }; // çevrede dönme: a=0 → evin önü (-y)
+  const yor = { a: -0.36, e: 0.17, r: 25, ha: -0.36, he: 0.17, hr: 25 }; // çevrede dönme: a=0 → evin önü (-y)
   let fov = 40, hfov = 40;
-  const basla = { ...yor };
   const yorHedef = (r: number) => { const k = kis((r - YAKIN) / (UZAK - YAKIN - 8), 0, 1); return new Vector3().lerpVectors(V(-1.2, 0.6, 1.9), V(0.9, 0.6, 2.4), k); };
   const yorYer = (a: number, e: number, r: number, c = new Vector3()) => { const h = yorHedef(r); return c.set(h.x + Math.sin(a) * Math.cos(e) * r, h.y + Math.sin(e) * r, h.z + Math.cos(a) * Math.cos(e) * r); };
   const bakis = (v: Vector3) => ({ yon: Math.atan2(v.x, -v.z), egim: Math.atan2(v.y, Math.hypot(v.x, v.z)) });
@@ -307,7 +306,7 @@ export async function kur({ sabit, tuval, kok, kucuk, azHareket, ilerleme, durum
   };
   const go = new ResizeObserver(boyutla); go.observe(tuval); temizlik.push(() => go.disconnect());
   tuval.addEventListener('webglcontextlost', (e) => { e.preventDefault(); gorunur = false; });
-  boyutla(); fov = hfov = disFov(); if (dikey()) { yor.r = yor.hr = basla.r = 32; }
+  boyutla(); fov = hfov = disFov(); if (dikey()) { yor.r = yor.hr = 32; }
   yorYer(yor.a, yor.e, yor.r, yer); adim(0.001); isikAdimi(1); await cizer.compileAsync(sahne, kamera); ciz();
 
   // iç eşyalar dış görünüm ekrandayken arkadan gelir
