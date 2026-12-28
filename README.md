@@ -80,6 +80,6 @@ testler/kontrol.mjs        Otomatik kontroller
 
 ## Kaynaklar
 
-Fotoğraflar Open Images veri setinden, CC BY 2.0 lisansıyla alındı. Yazar ve bağlantı listesi sitenin [Hakkında](https://beyzz23.github.io/nova-home/hakkinda/#kaynaklar) sayfasında ve `src/veri/fotograflar.json` dosyasındadır. Fontlar SIL Open Font License 1.1, ikonlar ISC lisanslıdır.
+Fotoğraflar Open Images veri setinden, CC BY 2.0 lisansıyla alındı. Yazar ve bağlantı listesi sitenin [Hakkında](https://beyzz23.github.io/nova-home/hakkinda/#kaynaklar) sayfasında ve `src/veri/fotograflar.json` dosyasındadır. Fontlar SIL Open Font License 1.1, ikonlar ISC lisanslıdır. 3D villadaki mobilya, bitki, doku ve gökyüzü dosyaları Poly Haven ve ambientCG arşivlerinden, CC0 lisansıyla alındı.
 
 Kod, Claude (Anthropic) yardımıyla yazıldı. Tasarım kontrollerinde impeccable ve frontend-design skill'leri kullanıldı.

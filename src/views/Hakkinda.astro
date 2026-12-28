@@ -14,7 +14,7 @@ const kullanilan = ['lamba', 'mutfak', 'mutfak2', 'sarkit', 'yatak', 'koltuk', '
     <h1>{h.baslik}</h1><p class="giris">{h.giris}</p>
     <div class="bolumler">
       {h.bolumler.map((b) => <section id={b.id}><h2>{b.baslik}</h2><div>{b.metin.map((p) => <p>{p}</p>)}{b.id === 'cerezler' && <Dugme tur="ikincil" data-sil>{h.sil}</Dugme>}</div></section>)}
-      <section id="kaynaklar"><h2>{h.kaynak}</h2><div><p>{h.kaynakMetin}</p><ul>{fotograflar.filter((f) => kullanilan.includes(f.dosya)).map((f) => <li><a href={f.url} rel="noopener">{f.baslik}</a>, {h.yazar} {f.yazar}, <a href={f.lisans} rel="license noopener">CC BY 2.0</a></li>)}</ul><p>{h.kaynakFont}</p></div></section>
+      <section id="kaynaklar"><h2>{h.kaynak}</h2><div><p>{h.kaynakMetin}</p><ul>{fotograflar.filter((f) => kullanilan.includes(f.dosya)).map((f) => <li><a href={f.url} rel="noopener">{f.baslik}</a>, {h.yazar} {f.yazar}, <a href={f.lisans} rel="license noopener">CC BY 2.0</a></li>)}</ul><p>{h.kaynakVilla}</p><p>{h.kaynakFont}</p></div></section>
     </div>
   </div>
 </Sablon>

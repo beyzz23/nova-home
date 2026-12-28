@@ -1,12 +1,13 @@
 /* Derlenmiş siteyi (dist) Chrome'da açar: taşma, dokunma alanı, erişilebilirlik ve etkileşim kontrolleri.
-   Çalıştırma: npm run build && npm test   (CHROME_PATH ile tarayıcı yolu verilebilir) */
+   Çalıştırma: npm run build && npm test   (CHROME_PATH ile tarayıcı yolu verilebilir)
+   Tek akış: npm test villa */
 import http from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import puppeteer from 'puppeteer-core';
 
 const DIST = join(import.meta.dirname, '../dist');
-const TIP = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg' };
+const TIP = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webp': 'image/webp', '.avif': 'image/avif', '.jpg': 'image/jpeg', '.json': 'application/json', '.glb': 'model/gltf-binary' };
 const KOK = (process.env.BASE_PATH ?? '/').replace(/\/*$/, '/');
 const sunucu = http.createServer((q, r) => {
   const yol = decodeURIComponent(q.url.split('?')[0]);
@@ -21,7 +22,7 @@ const ADRES = `http://localhost:${sunucu.address().port}${KOK}`;
 let gecen = 0;
 const kalan = [];
 const bak = (ad, kosul, ek = '') => { if (kosul) gecen++; else kalan.push(`${ad} ${ek}`); };
-const tarayici = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const tarayici = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], protocolTimeout: 300000 });
 const ac = async (yol, en = 1440, boy = 900) => {
   const s = await (await tarayici.createBrowserContext()).newPage();
   s.on('pageerror', (e) => kalan.push(`JS hatası ${yol}: ${e.message}`));
@@ -73,6 +74,33 @@ async function sayfaKontrol(yol) {
 }
 
 const akislar = {
+  // Yazılımla çizim yavaş olduğu için döngü durdurulur, zaman elle ilerletilir
+  async villa() {
+    const s = await ac('?deneme');
+    bak('Villa ilgi gelmeden indirilmez', await s.evaluate(() => !performance.getEntriesByType('resource').some((r) => r.name.endsWith('.glb'))));
+    await s.$eval('#villa', (e) => e.scrollIntoView({ behavior: 'instant' }));
+    await s.waitForFunction(() => window.novaVilla, { timeout: 120000 });
+    const git = (sn) => s.evaluate((n) => { for (let i = 0; i < n * 20; i++) novaVilla.elle(0.05, true); return novaVilla.bak(); }, sn);
+    const gorunur = (q) => s.$eval(q, (e) => e.checkVisibility());
+    await s.evaluate(async () => { novaVilla.elle(0.01); await novaVilla.ic; });
+    bak('Uzaktayken giriş düğmesi yok', !(await gorunur('[data-villa-gir]')));
+    const ilk = await git(0.1);
+    await s.focus('[data-villa-tuval]'); await s.keyboard.down('ArrowRight'); const don = await git(6); await s.keyboard.up('ArrowRight');
+    bak('Ok tuşu villanın çevresinde döndürür', Math.hypot(don.yer[0] - ilk.yer[0], don.yer[1] - ilk.yer[1]) > 5);
+    for (let i = 0; i < 4; i++) await s.click('[data-villa-yaklas="0.82"]');
+    await git(2); bak('Eve yaklaşınca giriş düğmesi belirir', await gorunur('[data-villa-gir]'));
+    await s.click('[data-villa-kip=yuru]'); const y = await git(9); bak('Bahçede yürünür', y.kip === 'yuru' && y.bos && !y.geziyor, JSON.stringify(y));
+    await s.waitForSelector('[data-villa-gir]', { visible: true, timeout: 2000 }).catch(() => 0);
+    await s.evaluate(() => novaVilla.gir()); const h = await git(14); bak('Kamera kapıdan hole girer', h.kip === 'ic' && h.oda === 'hol' && !h.geziyor, JSON.stringify(h));
+    for (const oda of ['salon', 'mutfak', 'calisma', 'yatak', 'cocuk', 'banyo']) {
+      await s.click(`[data-villa-oda=${oda}]`); const d = await git(12);
+      bak(`Villa: ${oda}`, d.oda === oda && !d.geziyor && d.bos && await gorunur(`[data-not=${oda}]`) && (await s.$eval(`[data-villa-oda=${oda}]`, (e) => e.ariaPressed)) === 'true', JSON.stringify(d));
+    }
+    await s.click('[data-villa-cik]'); const c = await git(14); bak('Villadan dışarı çıkılır', c.kip === 'dondur' && !c.geziyor);
+    await s.evaluate(axe);
+    const v = await s.evaluate(async () => (await axe.run('#villa', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((x) => `${x.id}: ${x.nodes.map((n) => n.target).join(' | ')}`)); bak('Açık villa axe', !v.length, v.join('\n'));
+    await s.browserContext().close();
+  },
   async mobilMenu() {
     const s = await ac('', 390, 844);
     await s.click('[data-menu-ac]'); bak('Hamburger menü açılır', await s.$eval('#mobil-menu', (d) => d.open));
@@ -174,8 +202,11 @@ const akislar = {
 };
 
 // Aynı anda en çok 6 sayfa: fazlası yavaş bilgisayarda ölçümleri şaşırtıyor
-const isler = [...[...TR, ...EN].map((y) => () => sayfaKontrol(y)), ...Object.values(akislar)], sonuclar = [];
+const tek = process.argv.slice(2);
+const isler = tek.length ? tek.map((a) => akislar[a]) : [...[...TR, ...EN].map((y) => () => sayfaKontrol(y)), ...Object.values(akislar)], sonuclar = [];
+const villa = isler.indexOf(akislar.villa); if (!tek.length) isler.splice(villa, 1); // villa işlemciyi doldurur, tek başına ve en son çalışır
 await Promise.all(Array.from({ length: 6 }, async () => { while (isler.length) sonuclar.push(await isler.shift()()); }));
+if (!tek.length) await akislar.villa();
 const linkler = new Set(sonuclar.flat().filter(Boolean));
 const onbellek = {};
 for (const l of linkler) {
