@@ -126,6 +126,10 @@ const akislar = {
     await s.goto(ADRES + 'evinizi-tasarlayin/#ev=' + Buffer.from(JSON.stringify({ odalar: [{ tur: 'salon', sira: 0, boy: 2, duvar: '<b>', yok: ['tv'] }, { tur: 'mutfak', sira: 1 }, { tur: 'banyo', sira: 1 }], cati: 'besik' })).toString('base64url'));
     bak('Paylaşılan bağlantı evi açar, bozuk değer düzelir', (await metin('[data-toplam]')).startsWith('3 oda') && (await s.$eval('[name=duvar]:checked', (e) => e.value)) === 'krem', await metin('[data-toplam]'));
     await s.waitForSelector('[data-sahne].acik', { timeout: 120000 }); await s.evaluate(axe); for (const k of ['odalar', 'dekor', 'dis']) { await tikla(`[data-sekme=${k}]`); const v = await s.evaluate(async () => (await axe.run('[data-tasarla]', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] })).violations.map((x) => `${x.id}: ${x.nodes.map((n) => n.target).join(' | ')}`)); bak(`Tasarla ${k} axe`, !v.length, v.join('\n')); }
+    // Ziyaretçi bir şey yapmadan 3D dosyası inmez, evin resmi görünür
+    const kapali = await cizen.createBrowserContext(), n = await kapali.newPage(); await n.setViewport({ width: 390, height: 844 }); let glb = 0; n.on('request', (r) => { if (r.url().includes('mobilya.glb')) glb++; });
+    await n.goto(ADRES + 'evinizi-tasarlayin/', { waitUntil: 'networkidle0' }); await new Promise((r) => setTimeout(r, 1500)); bak('3D dosyası ilgilenmeden inmez', glb === 0 && await n.$eval('[data-afis]', (e) => e.checkVisibility()));
+    await n.mouse.move(100, 400); await n.waitForSelector('[data-sahne].acik', { timeout: 120000 }); bak('İlk harekette 3D ev açılır', glb === 1);
     await cizen.close();
   },
   async mobilMenu() {

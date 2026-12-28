@@ -105,5 +105,8 @@ async function baslat() {
   } catch (h) { console.warn('3D ev açılamadı', h); tuval.hidden = true; sec('[data-uyari]')!.hidden = false; }
   sec('[data-yukleme]')!.hidden = true;
 }
-// Ağır dosyalar, sayfa çizildikten sonra indirilir
-if ('requestIdleCallback' in window) requestIdleCallback(() => baslat(), { timeout: 1200 }); else setTimeout(baslat, 300);
+// Ağır dosyalar ziyaretçi sayfayla ilgilenince indirilir, o ana kadar aynı evin resmi durur. Kayıtlı ya da paylaşılan ev resimden farklıdır, o hemen açılır.
+const ILGI = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown', 'focusin', 'hashchange'] as const;
+const basla = () => { ILGI.forEach((o) => removeEventListener(o, basla)); sec('[data-yukleme]')!.hidden = false; void baslat(); };
+if (deneme || gelen || kayitli()) { if ('requestIdleCallback' in window) requestIdleCallback(basla, { timeout: 1200 }); else setTimeout(basla, 300); }
+else ILGI.forEach((o) => addEventListener(o, basla, { passive: true }));

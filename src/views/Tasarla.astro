@@ -31,7 +31,7 @@ const urunler: UrunId[] = ['sarkit', 'ampul', 'priz', 'termostat', 'kilit'];
           <button type="button" data-yaklas="0.84" aria-label={m.yaklas} disabled><Ikon ad="plus" /></button><button type="button" data-yaklas="1.19" aria-label={m.uzaklas} disabled><Ikon ad="minus" /></button>
         </div>
         <div class="yonler">{yonler.map(([k, ikon]) => <button type="button" class={k} data-yon={k} aria-label={m[k]}><Ikon ad={ikon} /></button>)}</div>
-        <div class="yukleme" data-yukleme><p>{m.hazirlaniyor} <b data-oran></b></p><i><b data-cubuk></b></i></div>
+        <div class="yukleme" data-yukleme hidden><p>{m.hazirlaniyor} <b data-oran></b></p><i><b data-cubuk></b></i></div>
         <p class="uyari" data-uyari role="status" hidden>{m.acilmadi}</p>
       </div>
       <p class="kucuk gri ipucu">{Object.entries(m.ipucu).map(([k, x]) => <span data-ipucu={k} hidden={k !== 'plan'}>{x}</span>)}</p></div>
