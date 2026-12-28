@@ -16,9 +16,11 @@
   "dependencies": {
     "astro": "^7.5.3",
     "lucide-static": "^1.96.0",
-    "sharp": "^0.35.6"
+    "sharp": "^0.35.6",
+    "three": "^0.188.0"
   },
   "devDependencies": {
+    "@types/three": "^0.188.0",
     "axe-core": "^4.14.1",
     "puppeteer-core": "^26.3.0"
   }
