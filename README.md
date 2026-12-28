@@ -10,10 +10,10 @@ Türkan Beyza Çifçi, 20261129040
 
 | Sayfa | Türkçe | İngilizce | Tasarım kaynağı |
 | --- | --- | --- | --- |
-| Ana sayfa | `/` | `/en/` | web_anasayfa, mobil_anasayfa, mobil_menu |
+| Ana sayfa | `/` | `/en/` | web_anasayfa, mobil_anasayfa, mobil_menu, mobil villa ekranı |
 | Ürünler | `/urunler/` | `/en/products/` | Stil rehberindeki ürün kartı |
 | Nova Sarkıt | `/urunler/nova-sarkit/` | `/en/products/nova-pendant/` | web_urun_detay, mobil_cihaz_detay |
-| Evinizi tasarlayın | `/evinizi-tasarlayin/` | `/en/design-your-home/` | Oda sayısı ve dekorasyon seçilen, içinde gezilen 3D ev |
+| Evinizi tasarlayın | `/evinizi-tasarlayin/` | `/en/design-your-home/` | web.psd ve mobil.psd tasarla ekranları |
 | Evin içinde tur | `/ev-turu/` | `/en/house-tour/` | Grafik Animasyon 1 animasyonlu prototipi |
 | Enerji | `/enerji/` | `/en/energy/` | mobil_enerji |
 | Evde kim var? | `/evde-kim-var/` | `/en/whos-home/` | mobil_evdekiler |
@@ -30,7 +30,8 @@ Adresin sonuna `?grid` eklenince 12 kolonlu ızgara görünür: [örnek](https:/
 - Evde kim var sayfasında saat kaydırıldıkça kişiler ev ile dışarısı arasında yer değiştirir.
 - Ana görselde gökyüzü, ev ve etiketler fareyle farklı hızda kayar. Gece seçilince kar yağar.
 - Kaydırdıkça fotoğraflar karanlıktan çıkıp aydınlanır, set kartları fareye doğru eğilir. 404 sayfasında fare el feneri olur.
-- Ana sayfanın sonundaki Evde kim var bölümü ekrana girince günü bir kez oynatır. Bu bölüm PSD'de yoktur, tasarımdaki bölümlerin yeri değişmesin diye en sona eklendi.
+- Ana sayfanın sonundaki Evde kim var bölümü ekrana girince günü bir kez oynatır.
+- Ana sayfadaki üç boyutlu villanın çevresinde dönülür, bahçesinde yürünür, kapısından girilip odaları gezilir.
 - `prefers-reduced-motion` açıksa animasyonlar kapanır, tur düğmelerle gezilen tek ekrana dönüşür.
 
 ## Kişiselleştirme
@@ -41,6 +42,7 @@ Adresin sonuna `?grid` eklenince 12 kolonlu ızgara görünür: [örnek](https:/
 ## Kullanılan teknolojiler
 
 - [Astro](https://astro.build) 7, statik HTML üretir
+- three.js ile 3D sahneler, modeller Blender'da hazırlandı
 - TypeScript, arayüz kütüphanesi kullanmadan
 - CSS değişkenleri, Grid ve View Transitions
 - Lucide ikonları, Bricolage Grotesque ve Instrument Sans fontları
