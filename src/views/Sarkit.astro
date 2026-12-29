@@ -29,7 +29,7 @@ const veri = [
           <i class="renk" aria-hidden="true"></i>
         </div>
         <ul class="kucukler" aria-label={s.galeri}>
-          {s.fotolar.map((f, i) => i > 0 && <li><button type="button" data-foto-sec={i} aria-pressed="false" aria-label={f.alt}><Foto ad={f.ad} alt="" sizes="(min-width: 1024px) 214px, 30vw" genislikler={[214, 428, 642]} konum={f.ad === 'mutfak2' ? '50% 20%' : '50% 50%'} class="kucuk-foto" /></button></li>)}
+          {s.fotolar.map((f, i) => i > 0 && <li><button type="button" data-foto-sec={i} aria-pressed="false"><Foto ad={f.ad} alt={f.alt} sizes="(min-width: 1024px) 214px, 30vw" genislikler={[214, 428, 642]} konum={f.ad === 'mutfak2' ? '50% 20%' : '50% 50%'} class="kucuk-foto" /></button></li>)}
         </ul>
       </div>
 
